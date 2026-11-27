@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Experiment folders on `main` (Brando, 11-27-2026)
+
+For `brando90/lean4ai`, put new work in an experiment folder on `main`. Brando prefers that over a feature branch. Push finished work directly to `main` (agents-config Trigger Rule 81). A host that cannot push to `main` opens a pull request against `main` and says so. Never force-push `main`.
+
 ## Old keys
 
 - Old keys that are revoked or outdated, found in the history or in files, are fine to ignore. Do not raise them as a problem or complaint.

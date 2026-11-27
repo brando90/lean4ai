@@ -4,7 +4,7 @@
 
 **Date:** 11-27-2026
 
-**TLDR:** This prompt makes an agent finish the bookkeeping and the honest writeup of whether informalized Lean proofs improve natural-language math, as two papers rather than one merged submission. Success means the CS 197 paper lists Brando Miranda last, the joint paper lists him first with only the confirmed AWS co-authors, both are aimed at the Stanford Library, and the joint paper is aimed at TMLR only after that deposit. The deliverable is repo updates plus a private-safe draft, not a submission and not a training run. Load-bearing constraint: do not copy Amazon-internal scores, including Model P (Olympus), into the public repo, and do not wait on Soonho Kong for a raw training corpus. The zip he already sent is tables, plots, figures, and evaluation results.
+**TLDR:** This prompt makes an agent finish the bookkeeping and the honest writeup of whether informalized Lean proofs improve natural-language math, as two papers rather than one merged submission. Success means the CS 197 paper lists Brando Miranda last, the joint paper lists him first with only the confirmed AWS co-authors, both are aimed at the Stanford Library, and the joint paper is aimed at TMLR only after that deposit. The deliverable is repo updates plus a private-safe draft, not a submission and not a training run. New work in `brando90/lean4ai` goes in an experiment folder on `main`, which Brando Miranda prefers over a feature branch. Load-bearing constraint: do not copy Amazon-internal scores, including Model P (Olympus), into the public repo, and do not wait on Soonho Kong for a raw training corpus. The zip he already sent is tables, plots, figures, and evaluation results.
 
 Paste everything below this paragraph into a new agent session. Read `~/agents-config/INDEX_RULES.md` before editing the repo.
 
@@ -27,7 +27,7 @@ Keep the 2026 Lean-checked fidelity work. Add new experiments only when they clo
 
 # Decisions locked by Brando Miranda on 11-27-2026
 
-1. **Branch.** Add finished work to `main` by default (agents-config Trigger Rule 81). If the host cannot push to `main`, open a pull request against `main` and say that the host required it. Never force-push `main`.
+1. **Experiment folders on `main`.** In `brando90/lean4ai`, put new work in an experiment folder on `main`. Brando Miranda prefers that over a feature branch (agents-config Trigger Rule 81; restated 11-27-2026). Push directly to `main`. If the host cannot push to `main` and forces a pull-request branch, open that pull request against `main` and say so. Never force-push `main`. Leave historical refs alone (`archive/pre-agi4lean-split-2026-11-01`, `exp/lean-to-nl-modern-pilot`). Do not start a new feature branch for this project.
 2. **CS 197 authorship.** Senior (last) author: Brando Miranda. The student authors already in `main.tex` stay: Ameya Jadhav, Shane Mion, Rishi Padmanabhan. Do not add AWS authors to that paper.
 3. **Joint-paper authorship.** First author: Brando Miranda. Confirmed co-authors: Soonho Kong (AWS) and Zhizhen Qin (AWS). Joseph Rotella (Northeastern University) and Leonardo de Moura are pending. Leave them off the author block until they confirm. Soonho Kong said AWS credit is the two co-author lines. Do not invent a separate acknowledgment sentence.
 4. **Publication order.** Both papers go to the Stanford Library once ready. Only the final joint paper continues to TMLR, and only after the Library deposit.
@@ -110,7 +110,8 @@ Stay in https://github.com/brando90/lean4ai. Do not open a third overlapping rep
 # Definition of done
 
 - The two-paper authorship and the Stanford Library then TMLR order are recorded, and the public files do not contain internship scores.
+- New files for this project are in an experiment folder on `main`, not on a fresh feature branch.
 - No one is waiting on Soonho Kong for a raw corpus. The zip’s tables, plots, figures, and evaluation results are the handoff.
 - No submission, no public release of internship numbers, no training run that violates the Claude terms note, and no mixing of the TII paper into this one.
 
-TL;DR: Two papers on informalized Lean proofs: Brando Miranda is last on the CS 197 paper and first on the joint paper with Soonho Kong and Zhizhen Qin; Stanford Library for both, then TMLR for the joint paper only; the Amazon handoff is the existing zip of tables and figures, and those scores stay out of the public repo.
+TL;DR: Two papers on informalized Lean proofs: Brando Miranda is last on the CS 197 paper and first on the joint paper with Soonho Kong and Zhizhen Qin; Stanford Library for both, then TMLR for the joint paper only; new work goes in an experiment folder on `main`; the Amazon handoff is the existing zip of tables and figures, and those scores stay out of the public repo.

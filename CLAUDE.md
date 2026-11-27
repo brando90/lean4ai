@@ -50,7 +50,7 @@ These supplement the global rules in `~/agents-config/INDEX_RULES.md`:
 - **Typed Python:** Use type hints. No docstrings on every function. Keep code lean.
 - **No hardcoded paths** in scripts — always CLI args or env vars.
 - **Experiment structure:** Follow `~/agents-config/workflows/expts-and-results.md`. Each experiment subfolder gets a `claude_code.md` prompt.
-- **Land on `main`:** Finished work goes to `main` (agents-config Trigger Rule 81; Brando, 11-27-2026: add to `main` by default). A host that cannot push to `main` opens a pull request against `main` and says so. Never force-push `main`.
+- **Experiment folders on `main`:** For `brando90/lean4ai`, new work lives in an experiment folder on `main`, which Brando prefers over a feature branch (agents-config Trigger Rule 81; Brando, 11-27-2026). Push finished work directly to `main`. A host that cannot push to `main` opens a pull request against `main` and says so. Never force-push `main`.
 
 ## Papers (Brando, 11-27-2026)
 

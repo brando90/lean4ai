@@ -12,6 +12,8 @@ Working title: “Does Training on Informalized Lean Proofs Improve Natural-Lang
 
 Status: draft, not submitted. Full LaTeX source is held back because it includes internal collaboration results.
 
+Repo workflow (Brando Miranda, 11-27-2026): this experiment folder lives on `main`. New lean4ai work goes in an experiment folder on `main`, which he prefers over a feature branch. Push directly to `main` unless the host cannot, in which case the pull request targets `main` and the report says so.
+
 ## Goal
 
 Test whether training on informalized Lean 4 proofs improves natural-language math, and whether a Lean-checked fidelity filter can say which informalizations are faithful. The decision this folder records (Brando Miranda, 11-27-2026) is the author split and the publication order, not a new training run.
