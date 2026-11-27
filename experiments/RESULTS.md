@@ -1,10 +1,16 @@
 # lean4ai results, consolidated (Nov 1 2026)
 
+**Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/RESULTS.md>
+
+**TLDR:** Public 2026 Lean-checked results only. The 2024 internship scores, including Model P (Olympus), stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
+
 One place for the lean4ai results that can be public. Every number carries a label:
 **Lean-checked** (Lean 4 decided it), **benchmark score** (answer accuracy against a key), **reading** (a person or model judged text).
 None of these results use differential testing (no DT).
 
 The 2024 internship results (Qwen2-1.5B, Llama3.1-8B, InternLM, DeepSeek-Coder, an Amazon 8B model) are held back until the collaborators approve public release; the full consolidated tables are in a private Doc.
+
+As of 11-27-2026: when Brando referred to the Amazon “data” from Soonho, he meant the tables, plots, figures, and evaluation results Soonho already sent in `BrandoInternship2024.zip` on 11-01-2026, not a raw generated training corpus. Do not wait on Soonho for generated training data, and do not copy internship or Model P (Olympus) numbers from that zip or from the private Doc into this file. Decisions and the agent prompt: `experiments/lean2agi_tmlr_2026/qa.md`, `experiments/lean2agi_tmlr_2026/mega_prompt.md`.
 
 ## Current results (2026)
 

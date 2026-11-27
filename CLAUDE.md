@@ -50,6 +50,15 @@ These supplement the global rules in `~/agents-config/INDEX_RULES.md`:
 - **Typed Python:** Use type hints. No docstrings on every function. Keep code lean.
 - **No hardcoded paths** in scripts — always CLI args or env vars.
 - **Experiment structure:** Follow `~/agents-config/workflows/expts-and-results.md`. Each experiment subfolder gets a `claude_code.md` prompt.
+- **Land on `main`:** Finished work goes to `main` (agents-config Trigger Rule 81; Brando, 11-27-2026: add to `main` by default). A host that cannot push to `main` opens a pull request against `main` and says so. Never force-push `main`.
+
+## Papers (Brando, 11-27-2026)
+
+Two informalization papers. Do not merge the Synthetic Theorem Generation paper (Technology Innovation Institute, TII) into either.
+
+- **CS 197 paper** (`latex_paper/lean4agi_cs197/`, title “Enhancing LLMs for General Reasoning Through Interactive Theorem Prover Integration”): Brando Miranda is the senior (last) author. Stanford Library (Stanford Digital Repository technical report) once the writeup is ready.
+- **Joint Lean-to-natural-language paper** (`experiments/lean2agi_tmlr_2026/`, working title “Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs? Mostly Negative Results, and a Lean-Checked Fidelity Filter”): Brando Miranda is the first author. Soonho Kong (Amazon Web Services, AWS) and Zhizhen Qin (AWS) are confirmed co-authors. Joseph Rotella (Northeastern University) and Leonardo de Moura are pending and stay off the author block until they confirm. Stanford Library technical report once written, then the final version to TMLR (Transactions on Machine Learning Research). Prompt and decisions: `experiments/lean2agi_tmlr_2026/mega_prompt.md` and `experiments/lean2agi_tmlr_2026/qa.md`.
+- Amazon-internal scores, including Model P (Olympus, the Amazon 8B model), stay out of this public repo until Soonho Kong and Zhizhen Qin approve. The zip Soonho Kong sent on 11-01-2026 is tables, plots, figures, and evaluation results, not a raw training corpus.
 
 ## Conventions
 

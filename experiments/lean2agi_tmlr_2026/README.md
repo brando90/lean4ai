@@ -1,16 +1,99 @@
-# lean2agi: does Lean-derived natural-language data help natural-language math? (TMLR draft)
+# Joint Lean-to-natural-language paper: decisions and draft folder (11-27-2026)
 
-Status: draft, not submitted anywhere.
+**Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/lean2agi_tmlr_2026/README.md>
 
-Working title: "Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs? Mostly Negative Results, and a Lean-Checked Fidelity Filter".
+**Date:** 11-27-2026
 
-## What is here
-- `paper/refs.bib`: the bibliography (checked against arXiv titles and authors).
-- `paper/tmlr.sty`, `tmlr.bst`, `fancyhdr.sty`, `math_commands.tex`: the TMLR template files.
-- `paper/fig_roundtrip.pdf`: Lean-checked round-trip outcomes for 200 pairs (167 survive; from `experiments/lean_to_nl_modern_pilot_2026/file_context_roundtrip`, branch `exp/lean-to-nl-modern-pilot`).
+**Google companion (Q&A):** <https://docs.google.com/document/d/1yAL2f4eUFf_W4x7JC_JY1e7RnF7QosHayMbraZ-F3F4/edit>
 
-## What is not here yet
-The full LaTeX source, tables and analysis scripts include results from an internal collaboration and are held back until the collaborators approve public release. The complete draft PDF is shared privately. Once approved, the source goes in `paper/` in this folder.
+**TLDR:** Brando Miranda is first author of the joint Lean-to-natural-language paper. Soonho Kong (AWS) and Zhizhen Qin (AWS) are confirmed. Joseph Rotella and Leonardo de Moura are pending. Both this paper and the CS 197 paper go to the Stanford Library once ready; the final joint paper then goes to TMLR (Transactions on Machine Learning Research). Amazon scores stay out of this public folder.
 
-## Evidence labels used in the paper
-Every number is tagged: Lean-checked (Lean decided it), reading (a person or model judged text), or benchmark score (answer accuracy against a key; neither of the other two).
+Working title: “Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs? Mostly Negative Results, and a Lean-Checked Fidelity Filter”.
+
+Status: draft, not submitted. Full LaTeX source is held back because it includes internal collaboration results.
+
+## Goal
+
+Test whether training on informalized Lean 4 proofs improves natural-language math, and whether a Lean-checked fidelity filter can say which informalizations are faithful. The decision this folder records (Brando Miranda, 11-27-2026) is the author split and the publication order, not a new training run.
+
+## Structure
+
+```
+experiments/lean2agi_tmlr_2026/
+├── README.md
+├── mega_prompt.md          # paste-ready agent prompt, public-safe
+├── qa.md                   # decisions and remaining questions
+└── paper/
+    ├── refs.bib
+    ├── tmlr.sty
+    ├── tmlr.bst
+    ├── fancyhdr.sty
+    ├── math_commands.tex
+    └── fig_roundtrip.pdf   # Lean-checked round trip, 167/200
+```
+
+The CS 197 paper lives at `latex_paper/lean4agi_cs197/`, not in this folder.
+
+## Authorship (11-27-2026)
+
+Confirmed author block for the joint paper, in this order:
+
+1. Brando Miranda — first author
+2. Soonho Kong — AWS (Amazon Web Services)
+3. Zhizhen Qin — AWS
+
+Pending. Do not put them on a submitted author list until they confirm:
+
+- Joseph Rotella, Northeastern University (Soonho Kong, 11-02-2026: ask him)
+- Leonardo de Moura (invited by Brando Miranda on 11-02-2026; no reply was found in the mailboxes searched for the 11-26-2026 source note)
+
+AWS credit: Soonho Kong said it is enough that he and Zhizhen Qin are co-authors. Do not invent a separate AWS acknowledgment sentence.
+
+The CS 197 paper has a different author block: Ameya Jadhav, Shane Mion, Rishi Padmanabhan, and Brando Miranda as senior (last) author. Whether those students, or the June 2024 team (Iddah Mlauzi, Nicolas Reinoza, Irfan Nafi, Vedant Singh), are also authors of this joint paper is still open.
+
+## Publication pipeline (11-27-2026)
+
+1. CS 197 paper (`latex_paper/lean4agi_cs197/`): Stanford Library (Stanford Digital Repository technical report) once ready.
+2. This joint paper: Stanford Library technical report once written.
+3. After that deposit, the final joint paper goes to TMLR.
+
+The Pantograph supervised-fine-tuning plan in `experiments/pantograph_sft_scaling_2026/` is a separate study. Synthetic Theorem Generation in Lean (the TII / Technology Innovation Institute paper) stays out of this folder.
+
+## What Soonho already sent
+
+On 11-01-2026 Soonho Kong emailed `BrandoInternship2024.zip` (also on Google Drive). Brando Miranda clarified on 11-27-2026 that this “data” means the tables, plots, figures, and evaluation results in that zip, not a raw generated training corpus. Do not expect another corpus delivery from Soonho Kong. Do not copy Amazon-internal scores, including Model P (Olympus), into this public tree. Public 2026 numbers stay in `experiments/RESULTS.md`.
+
+## What is in `paper/`
+
+- `paper/refs.bib`: bibliography checked against arXiv titles and authors.
+- `paper/tmlr.sty`, `tmlr.bst`, `fancyhdr.sty`, `math_commands.tex`: TMLR template files, kept for the eventual TMLR version.
+- `paper/fig_roundtrip.pdf`: Lean-checked round-trip outcomes for 200 pairs (167 survive). Code is on branch `exp/lean-to-nl-modern-pilot`.
+
+The full LaTeX source, internship tables, and analysis scripts stay private until Soonho Kong and Zhizhen Qin approve release.
+
+## Method
+
+1. Read `qa.md` before editing the draft or the author block.
+2. Use `mega_prompt.md` for a later agent session. It does not authorize a training run by itself.
+3. Keep every public number labeled Lean-checked, benchmark score, or reading. Compile success is not translation fidelity.
+4. Deposit at the Stanford Library before a TMLR submission. Do not submit in this task.
+
+## Dependencies
+
+- Public results file: `experiments/RESULTS.md`.
+- CS 197 source: `latex_paper/lean4agi_cs197/`.
+- Private tables (not in git): the 11-01-2026 zip and the private consolidated Google Doc named in `qa.md`.
+- No API key is required to read this folder.
+
+## Status
+
+| Step | Status | Notes |
+|------|--------|-------|
+| Author split recorded | Done | 11-27-2026, this README and `qa.md` |
+| Stanford Library then TMLR order recorded | Done | Both papers to the Library; joint paper then to TMLR |
+| “Data” means zip tables, not a raw corpus | Done | 11-27-2026 clarification |
+| Internship scores kept out of git | Done | Still true in `experiments/RESULTS.md` |
+| Joseph Rotella and Leonardo de Moura | TODO | Ask; do not list them yet |
+| Stanford Library deposit | TODO | After each paper is written |
+| TMLR submission of the joint paper | TODO | Only after the Library deposit and collaborator approval |
+| Full LaTeX in `paper/` | Blocked | Waiting on Soonho Kong and Zhizhen Qin |
