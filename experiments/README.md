@@ -1,0 +1,26 @@
+# Experiments Directory (`brando90/lean4ai`)
+
+**Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/README.md>
+
+**Date:** 11-29-2026
+
+**TLDR:** All new work in `brando90/lean4ai` lives in experiment folders directly on `main` rather than feature branches, pull requests, or GitHub issues ([`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md), [`.cursor/rules/`](../.cursor/rules/experiment-folders-on-main.mdc)). Consolidated public results live in [`RESULTS.md`](RESULTS.md); archived PRs/branches/issues live in [`ISSUES.md`](ISSUES.md).
+
+## Policy: Experiment Folders on `main` (Preferred Over Branches and Issues)
+
+- Do new work inside an experiment folder directly on `main`, and push finished work straight to `origin/main` (hosts unable to push open a PR against `main` and say so).
+- Track leftover tasks and closed GitHub issue/PR records in [`ISSUES.md`](ISSUES.md) instead of opening GitHub issues or long-lived feature branches.
+- Name any newly created active experiment folder using the dated numbered pattern (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`), while preserving existing legacy folders below.
+- Never delete `archive/pre-agi4lean-split-2026-11-01` (branch or tag), and never commit unapproved `2024` Amazon Web Services (`AWS`) / proprietary 8B scores.
+
+## Active & Archived Contents
+
+| Path | Purpose | Status |
+|---|---|---|
+| [`RESULTS.md`](RESULTS.md) | Public consolidated metrics (`Lean-checked`, `benchmark score`, `reading`, `no DT`) | Active (`11-29-2026`) |
+| [`ISSUES.md`](ISSUES.md) | Inventory of folded PRs (`#2`–`#6`), branches, and closed GitHub Issue `#1` | Active (`0` open PRs/issues) |
+| [`lean2agi_tmlr_2026/`](lean2agi_tmlr_2026/) | Joint paper governance (`qa.md`, `mega_prompt.md`, `HYPOTHESIS_CRITICAL_AUDIT_11-29-2026.md`) | Active |
+| [`lean_to_nl_modern_pilot_2026/`](lean_to_nl_modern_pilot_2026/) | Mathlib `v4.35.0` round-trip pilot (`167/200`) & staleness audit | Folded from branch `bcce657` (`11-29-2026`) |
+| [`qwen3_repro_2026_11_01/`](qwen3_repro_2026_11_01/) | ProofNet-v3 `Qwen3-Base` compile `pass@k` reproduction | Completed (`11-01-2026`) |
+| [`pantograph_sft_scaling_2026/`](pantograph_sft_scaling_2026/) | Separate planned Pantograph `SFT` scaling study (`00`–`13` subfolders) | Planned (`0` runs) |
+| `march/` & `pass_at_k/` | Early historical scripts/logs | Historical |

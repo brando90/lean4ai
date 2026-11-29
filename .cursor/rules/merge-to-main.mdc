@@ -1,0 +1,15 @@
+---
+description: Merge with main by default and prefer experiment folders over branches and issues; QA is opt-in
+alwaysApply: true
+---
+
+# Merge to main by default, prefer experiment folders over branches and issues
+
+**Doc link:** <https://github.com/brando90/lean4ai/blob/main/.cursor/rules/merge-to-main.mdc>
+
+**TLDR:** Commit and push directly to `origin/main` using experiment folders rather than feature branches, pull requests, or GitHub issues; merge and clean up any stray non-archive branch after verification while preserving `archive/pre-agi4lean-split-2026-11-01`.
+
+- **Merge with `main` by default:** Finished work goes straight to `origin/main` (`brando90/lean4ai`). **Prefer experiment folders on `main` over feature branches, pull requests, and GitHub issues.** A host unable to push directly to `main` opens a pull request against `main` and says so.
+- If any non-`main` branch exists locally or on `origin` **other than the protected `archive/pre-agi4lean-split-2026-11-01` branch/tag**, inspect its diff against `main` so no work is lost, fold/merge it cleanly into `main`, push `main` to `origin`, and delete the merged branch so only `main` and the protected archive ref remain on `origin`. **Never delete `archive/pre-agi4lean-split-2026-11-01` (branch or tag). Never force-push `main`.**
+- Run deterministic checks before pushing: `cmp -s CLAUDE.md AGENTS.md`, `git diff --check`, link checks on edited Markdown docs, and relevant LaTeX/slide/unit checks (`latex_sentence_lines.py --check`, `sync_slide_decks.py --check`).
+- Model-reviewer quality assurance (`light qa`, `mid qa`, `mega qa`) is explicit opt-in only per `agents-config` Hard Rule 3.

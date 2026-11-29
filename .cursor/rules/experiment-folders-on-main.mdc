@@ -1,0 +1,15 @@
+---
+description: Prefer experiment folders on main over feature branches, pull requests, or GitHub issues; keep code and results colocated
+alwaysApply: true
+---
+
+# Experiment folders on main
+
+**Doc link:** <https://github.com/brando90/lean4ai/blob/main/.cursor/rules/experiment-folders-on-main.mdc>
+
+**TLDR:** Prefer experiment folders under `experiments/` on `main` (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` for new active experiments) over feature branches, pull requests, or GitHub issues; merge to `main` by default (see [merge-to-main.mdc](merge-to-main.mdc), [AGENTS.md](../../AGENTS.md), and [CLAUDE.md](../../CLAUDE.md)).
+
+- Put new work in an experiment folder under `experiments/` on `main`, **not** on a feature branch, pull request, or GitHub issue. Name new active folders `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` using local `America/Los_Angeles` dates (`agents-config` Trigger Rule 88 and `skills/experiment-dates`), while keeping existing dated/named folders under `experiments/` intact.
+- Track open leftovers, archived pull requests, merged branches, and archived GitHub issues in [`experiments/ISSUES.md`](../../experiments/ISSUES.md), and update [`experiments/README.md`](../../experiments/README.md) whenever adding, renaming, or archiving an experiment folder.
+- Keep `README.md`, prompts (`claude_code.md`), scripts, logs, and results colocated in each experiment folder, and label every result strictly (`Lean-checked`, `benchmark score`, or `reading`; note `no DT` when applicable).
+- Commit with explicit pathspecs (`git add -- <files>`), never `git add -A`. Keep secrets and unapproved `2024` Amazon Web Services (`AWS`) / proprietary 8B scores out of this public repo.

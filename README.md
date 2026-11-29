@@ -1,5 +1,9 @@
 # Can Lean4 (and thus Formal Methods) Improve Language Models (LMs)?
 
+## Workflow: Experiment Folders on `main` (Preferred Over Branches and GitHub Issues)
+
+New work in `brando90/lean4ai` lives in experiment folders directly on `main` rather than feature branches, pull requests, or GitHub issues (see [`experiments/README.md`](experiments/README.md), [`experiments/ISSUES.md`](experiments/ISSUES.md), [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), and [`.cursor/rules/`](.cursor/rules/experiment-folders-on-main.mdc)). Keep `archive/pre-agi4lean-split-2026-11-01` intact (do not delete tag or branch), and keep unapproved `2024` AWS internship scores out of this public repo.
+
 # Installation
 
 ## 1. Create & Activate the lean4ai Conda Environment

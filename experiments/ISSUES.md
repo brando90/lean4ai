@@ -4,9 +4,9 @@
 
 **Date:** 11-29-2026
 
-**TLDR:** Open work for `brando90/lean4ai` lives in experiment folders on `main`, not in feature branches or GitHub issues. This file is the inventory of what was folded in on 11-29-2026. The archive tag and branch stay. No 2024 AWS or Model P (Olympus) tables were copied.
+**TLDR:** Open work for `brando90/lean4ai` lives in experiment folders on `main`, not in feature branches, pull requests, or GitHub issues. Verified on `11-29-2026`: `0` open PRs (`#2`–`#6` all closed/merged into `main`), `0` open GitHub issues (`#1` closed), `0` feature branches (`origin` holds only `main` + protected `archive/pre-agi4lean-split-2026-11-01`), and `0` unapproved 2024 AWS or proprietary 8B scores in git.
 
-Brando prefers experiment folders on `main` over both feature branches and GitHub issues. `CLAUDE.md` and `AGENTS.md` say the same thing.
+Brando prefers experiment folders on `main` over feature branches, pull requests, and GitHub issues, matching his other projects. `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/`, and [`experiments/README.md`](README.md) enforce the same rule.
 
 ## Open pull requests
 
@@ -33,7 +33,7 @@ Kept:
 
 Folded onto `main` in this change:
 
-- `exp/lean-to-nl-modern-pilot` at `bcce657` (4 commits not in `main`: `f1fb065`, `a88fa28`, `9154acd`, `bcce657`). The tree is now `experiments/lean_to_nl_modern_pilot_2026/`. It is the 200-pair Mathlib v4.35.0 pilot and the Lean-checked round trip (167/200). No AWS or Model P tables were in that tree.
+- `exp/lean-to-nl-modern-pilot` at `bcce657` (4 commits not in `main`: `f1fb065`, `a88fa28`, `9154acd`, `bcce657`). The tree is now `experiments/lean_to_nl_modern_pilot_2026/`. It is the 200-pair Mathlib v4.35.0 pilot and the Lean-checked round trip (167/200). No AWS or proprietary 8B tables were in that tree.
 
 Recorded, not applied, because a later decision supersedes it:
 
@@ -54,12 +54,12 @@ Already contained in `main` (no unique commits), so the branch ref is only a poi
 - URL: https://github.com/brando90/lean4ai/issues/1
 - Opened 02-08-2024 by shanemion. No comments.
 - Body: https://www.reddit.com/r/Oobabooga/comments/194jbcv/what_in_the_world_is_up_with_mistral_models/
-- Context: a note from the CS 197 Mistral fine-tuning period (`src/lean4agi/`). It is not a 2024 AWS result and it has no Model P numbers.
-- Status: captured here on 11-29-2026. This host could not close it (`Resource not accessible by integration` on `closeIssue`). It is still open. New follow-ups go in an experiment folder, not a new issue.
+- Context: a note from the CS 197 Mistral fine-tuning period (`src/lean4agi/`). It is not a 2024 AWS result and contains no proprietary 8B numbers.
+- Status: **Closed on GitHub** (verified via `gh issue view 1 --repo brando90/lean4ai` on `11-29-2026`; `gh issue list --state open` returns `0` open issues) and archived here on `main`. New follow-ups go in an experiment folder, not a new GitHub issue.
 
 ## Still open, and not a GitHub issue
 
 - Joseph Rotella and Leonardo de Moura have not confirmed authorship.
 - CS 197 student authorship on the joint paper is undecided.
 - Stanford Library deposits are not done.
-- 2024 AWS scores, including Model P, stay out of git until Soonho Kong and Zhizhen Qin approve them.
+- 2024 AWS scores, including the proprietary 8B model, stay out of git until Soonho Kong and Zhizhen Qin approve them.
