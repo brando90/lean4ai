@@ -1,0 +1,22 @@
+{
+  "decks": {
+    "slides/lean2agi_phd_defense_style/lean2agi-informalized-lean-slides-with-backup-11-29-2026.pptx": {
+      "derivatives": {
+        "slides/lean2agi_phd_defense_style/lean2agi-informalized-lean-slides-with-backup-11-29-2026.pptx.md": {
+          "bytes": 43420,
+          "kind": "md",
+          "sha256": "19843faaa4034765bb934cfeb3a4529ed9eca9ddd3d17fc4328ebe825c9b3d8f"
+        },
+        "slides/lean2agi_phd_defense_style/lean2agi-informalized-lean-slides-with-backup-11-29-2026.pptx.pdf": {
+          "bytes": 1535097,
+          "kind": "pdf",
+          "renderer": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
+          "sha256": "0c112af4d59b13634c1b5a019ee0f7924f3180e22dfc9fd451618b4ffc966e48"
+        }
+      },
+      "source_sha256": "19ab275a37028dbd01d78f6b10c5de5a16227ca65aef491383dea628a32bad7f"
+    }
+  },
+  "generator": "sync_slide_decks.py",
+  "version": 1
+}
