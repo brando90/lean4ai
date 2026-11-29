@@ -24,7 +24,7 @@ As of 11-27-2026: when Brando referred to the Amazon “data” from Soonho, he 
 | Qwen3-8B-Base | 0.186 | 0.493 | 0.657 | 0.941 | 0.995 | 182/183 | 183/183 |
 
 ### Lean to text to Lean round trip, 200 modern Mathlib statements (Lean-checked)
-167 of 200 survive (83.5%, Wilson 77.7 to 88.0), a lower bound: 116 tier 1, 51 tier 2, 29 fail, 3 timeout, 1 not compiled. Figure: `lean2agi_tmlr_2026/paper/fig_roundtrip.pdf`; code on branch `exp/lean-to-nl-modern-pilot`. Not done: human check, scaling, whether training on such pairs helps natural-language reasoning.
+167 of 200 survive (83.5%, Wilson 77.7 to 88.0), a lower bound: 116 tier 1, 51 tier 2, 29 fail, 3 timeout, 1 not compiled. Figure: `lean2agi_tmlr_2026/paper/fig_roundtrip.pdf`; code: `experiments/lean_to_nl_modern_pilot_2026/` (copied onto `main` from `exp/lean-to-nl-modern-pilot` at `bcce657` on 11-29-2026). Not done: human check, scaling, whether training on such pairs helps natural-language reasoning.
 
 ### Compile versus faithful
 In `brando90/agi4lean`, `experiments/03_passk_small_models` (Lean-checked): the pipeline accepts 94.5% of ProofNet gold statements taken from a different task (99.1% on MiniF2F); exact match with gold is at most 0.3% at pass@1.

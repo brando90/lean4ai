@@ -69,7 +69,7 @@ On 11-01-2026 Soonho Kong emailed `BrandoInternship2024.zip` (also on Google Dri
 
 - `paper/refs.bib`: bibliography checked against arXiv titles and authors.
 - `paper/tmlr.sty`, `tmlr.bst`, `fancyhdr.sty`, `math_commands.tex`: TMLR template files, kept for the eventual TMLR version.
-- `paper/fig_roundtrip.pdf`: Lean-checked round-trip outcomes for 200 pairs (167 survive). Code is on branch `exp/lean-to-nl-modern-pilot`.
+- `paper/fig_roundtrip.pdf`: Lean-checked round-trip outcomes for 200 pairs (167 survive). Code: `experiments/lean_to_nl_modern_pilot_2026/` on `main` (copied from `exp/lean-to-nl-modern-pilot` at `bcce657` on 11-29-2026).
 
 As of 11-29-2026 the public prose is `latex_paper/lean2agi_tmlr_2026/`. Internship score tables and analysis scripts that contain those scores stay private until Soonho Kong and Zhizhen Qin approve release.
 

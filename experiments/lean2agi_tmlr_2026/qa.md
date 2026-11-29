@@ -18,7 +18,7 @@ The Google Doc “Lean to natural-language math project: open items” (https://
 
 **A (TLDR):** Into an experiment folder on `main`.
 
-**Detail.** As of 11-27-2026, Brando Miranda’s preference for `brando90/lean4ai` is experiment folders on `main` over feature branches. Agents-config Trigger Rule 81 says the same thing: push finished work directly to `main`. If the host cannot push to `main` and forces a pull-request branch, open that pull request against `main` and say so. Never force-push `main`. Historical names stay as they are (`archive/pre-agi4lean-split-2026-11-01`, and the round-trip code on `exp/lean-to-nl-modern-pilot`). New experiment work does not get a new feature branch. The project copies of this rule are `CLAUDE.md` and `AGENTS.md`.
+**Detail.** As of 11-27-2026, Brando Miranda’s preference for `brando90/lean4ai` is experiment folders on `main` over feature branches. Agents-config Trigger Rule 81 says the same thing: push finished work directly to `main`. If the host cannot push to `main` and forces a pull-request branch, open that pull request against `main` and say so. Never force-push `main`. As of 11-29-2026 the same preference covers GitHub issues: track work in an experiment folder or in `experiments/ISSUES.md`, not in a new issue. The archive tag and branch `archive/pre-agi4lean-split-2026-11-01` stay. The round-trip code is `experiments/lean_to_nl_modern_pilot_2026/` on `main`. New experiment work does not get a new feature branch. The project copies of this rule are `CLAUDE.md` and `AGENTS.md`.
 
 **Q. Who is the senior author of the CS 197 paper?**
 

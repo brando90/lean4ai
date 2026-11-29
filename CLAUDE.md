@@ -50,7 +50,7 @@ These supplement the global rules in `~/agents-config/INDEX_RULES.md`:
 - **Typed Python:** Use type hints. No docstrings on every function. Keep code lean.
 - **No hardcoded paths** in scripts — always CLI args or env vars.
 - **Experiment structure:** Follow `~/agents-config/workflows/expts-and-results.md`. Each experiment subfolder gets a `claude_code.md` prompt.
-- **Experiment folders on `main`:** For `brando90/lean4ai`, new work lives in an experiment folder on `main`, which Brando prefers over a feature branch (agents-config Trigger Rule 81; Brando, 11-27-2026). Push finished work directly to `main`. A host that cannot push to `main` opens a pull request against `main` and says so. Never force-push `main`.
+- **Experiment folders on `main`:** For `brando90/lean4ai`, new work lives in an experiment folder on `main`. Brando prefers that over both feature branches and GitHub issues, as on his other projects (agents-config Trigger Rule 81; Brando, 11-27-2026 and 11-29-2026). Track leftovers in `experiments/ISSUES.md`. Push finished work directly to `main`. A host that cannot push to `main` opens a pull request against `main` and says so. Never force-push `main`. Do not delete `archive/pre-agi4lean-split-2026-11-01` (tag or branch).
 
 ## Papers (Brando, 11-27-2026)
 

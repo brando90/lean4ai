@@ -27,7 +27,7 @@ Keep the 2026 Lean-checked fidelity work. Add new experiments only when they clo
 
 # Decisions locked by Brando Miranda on 11-27-2026
 
-1. **Experiment folders on `main`.** In `brando90/lean4ai`, put new work in an experiment folder on `main`. Brando Miranda prefers that over a feature branch (agents-config Trigger Rule 81; restated 11-27-2026). Push directly to `main`. If the host cannot push to `main` and forces a pull-request branch, open that pull request against `main` and say so. Never force-push `main`. Leave historical refs alone (`archive/pre-agi4lean-split-2026-11-01`, `exp/lean-to-nl-modern-pilot`). Do not start a new feature branch for this project.
+1. **Experiment folders on `main`.** In `brando90/lean4ai`, put new work in an experiment folder on `main`. Brando Miranda prefers that over a feature branch (agents-config Trigger Rule 81; restated 11-27-2026). Push directly to `main`. If the host cannot push to `main` and forces a pull-request branch, open that pull request against `main` and say so. Never force-push `main`. Leave the archive tag and branch `archive/pre-agi4lean-split-2026-11-01` alone. The round-trip pilot now lives in `experiments/lean_to_nl_modern_pilot_2026/` on `main` (copied from `exp/lean-to-nl-modern-pilot` at `bcce657` on 11-29-2026). Do not start a new feature branch, and do not open a GitHub issue for new work: put it in an experiment folder or in `experiments/ISSUES.md`.
 2. **CS 197 authorship.** Senior (last) author: Brando Miranda. The student authors already in `main.tex` stay: Ameya Jadhav, Shane Mion, Rishi Padmanabhan. Do not add AWS authors to that paper.
 3. **Joint-paper authorship.** First author: Brando Miranda. Confirmed co-authors: Soonho Kong (AWS) and Zhizhen Qin (AWS). Joseph Rotella (Northeastern University) and Leonardo de Moura are pending. Leave them off the author block until they confirm. Soonho Kong said AWS credit is the two co-author lines. Do not invent a separate acknowledgment sentence.
 4. **Publication order.** Both papers go to the Stanford Library once ready. Only the final joint paper continues to TMLR, and only after the Library deposit.
@@ -47,7 +47,7 @@ Keep the 2026 Lean-checked fidelity work. Add new experiments only when they clo
 
 ## Repos
 
-- https://github.com/brando90/lean4ai — primary repo. CS 197 LaTeX: `latex_paper/lean4agi_cs197/`. CS 197 code: `src/lean4agi/`. Public 2026 results: `experiments/RESULTS.md`. This prompt and the Q&A: `experiments/lean2agi_tmlr_2026/`. Pre-split tag: `archive/pre-agi4lean-split-2026-11-01`. Round-trip branch: `exp/lean-to-nl-modern-pilot`.
+- https://github.com/brando90/lean4ai — primary repo. CS 197 LaTeX: `latex_paper/lean4agi_cs197/`. CS 197 code: `src/lean4agi/`. Public 2026 results: `experiments/RESULTS.md`. This prompt and the Q&A: `experiments/lean2agi_tmlr_2026/`. Pre-split tag and branch, do not delete: `archive/pre-agi4lean-split-2026-11-01`. Round-trip code: `experiments/lean_to_nl_modern_pilot_2026/` on `main`.
 - https://github.com/brando90/agi4lean — the autoformalization paper only (“Lean-ing on Quality”). Use it for the compile-versus-faithful result. Do not move the CS 197 informalization code out of lean4ai.
 
 ## Paper drafts and where the private numbers live
@@ -102,7 +102,7 @@ Stay in https://github.com/brando90/lean4ai. Do not open a third overlapping rep
 # Engineering deliverables for a later session (do not start a training run)
 
 1. Point the experiment README at every source above and state public versus private. The 11-27-2026 README, this prompt, and `qa.md` are that index.
-2. A reproduction checklist for: (a) `src/lean4agi`, (b) the public AI4M corpus, (c) `experiments/qwen3_repro_2026_11_01` (the original script did not run as written and was replaced), (d) the 200-statement round trip on `exp/lean-to-nl-modern-pilot`.
+2. A reproduction checklist for: (a) `src/lean4agi`, (b) the public AI4M corpus, (c) `experiments/qwen3_repro_2026_11_01` (the original script did not run as written and was replaced), (d) the 200-statement round trip in `experiments/lean_to_nl_modern_pilot_2026/`.
 3. A written experiment plan for the license-clean runs, with recipe, seeds, controls, and success criteria. Wait for Brando Miranda before spending serious compute.
 4. An author block that matches the 11-27-2026 split, with Joseph Rotella and Leonardo de Moura listed as pending asks, not as authors.
 5. Do not commit Amazon-internal tables, API keys, Model P numbers, or Claude-derived training dumps.

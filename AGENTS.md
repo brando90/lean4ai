@@ -2,7 +2,7 @@
 
 ## Experiment folders on `main` (Brando, 11-27-2026)
 
-For `brando90/lean4ai`, put new work in an experiment folder on `main`. Brando prefers that over a feature branch. Push finished work directly to `main` (agents-config Trigger Rule 81). A host that cannot push to `main` opens a pull request against `main` and says so. Never force-push `main`.
+For `brando90/lean4ai`, put new work in an experiment folder on `main`. Brando prefers that over both feature branches and GitHub issues, as on his other projects (11-29-2026). Track leftovers in `experiments/ISSUES.md`. Push finished work directly to `main` (agents-config Trigger Rule 81). A host that cannot push to `main` opens a pull request against `main` and says so. Never force-push `main`. Do not delete `archive/pre-agi4lean-split-2026-11-01` (tag or branch).
 
 ## Old keys
 
