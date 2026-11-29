@@ -1,87 +1,74 @@
+% !TEX root = ../main.tex
 \section{Experiments and results}
+\label{sec:experiments}
 
-\subsection{Evidence labels and setup}
+\subsection{Evidence labels and evaluation scope}
+\label{sec:labels}
 
-Every number below is Lean-checked, a benchmark score, or a reading.
-Benchmark scores are answer accuracy against a key.
-They are not a Lean check.
-The 2024 corpus runs, where they were described in the private draft, used GSM8K, MATH, OlympiadBench~\citep{he2024olympiadbench}, Putnam-AXIOM and Putnam-$\lambda$~\citep{gulati2025putnamaxiom}, and MMLU subsets~\citep{hendrycks2021mmlu}.
-Models named in that draft include Qwen2-1.5B~\citep{yang2024qwen2}, Llama~3.1~8B~\citep{grattafiori2024llama3}, InternLM2.5-1.8B~\citep{cai2024internlm2}, DeepSeek-Coder-7B~\citep{guo2024deepseekcoder}, Llama~3~8B, and a proprietary 8B decoder-only model.
-The earlier course experiments used Gemma-7B~\citep{mesnard2024gemma}, Mistral-7B~\citep{jiang2023mistral}, and GPT-3.5.
-Hyperparameters for the main Qwen2 and Llama~3.1 corpus runs were not recorded.
-No seed was repeated.
-Those facts are about the design.
-They are not a substitute for the withheld tables.
+Every result reported below carries its evidence label: \textbf{Lean-checked} (Lean~4 verified compilation or proof equivalence), \textbf{benchmark score} (answer accuracy against a reference key), or \textbf{reading} (human or language-model inspection).
+None of the reported evaluations use differential testing (no DT).
+% Provenance: experiments/RESULTS.md and experiments/lean2agi_tmlr_2026/qa.md.
+The 2024 industry internship runs evaluated GSM8K~\citep{cobbe2021gsm8k}, MATH~\citep{hendrycks2021math}, OlympiadBench~\citep{he2024olympiadbench}, Putnam-AXIOM and Putnam-$\lambda$~\citep{gulati2025putnamaxiom}, and MMLU subsets~\citep{hendrycks2021mmlu}.
+Those 2024 runs covered Qwen2-1.5B~\citep{yang2024qwen2}, Llama~3.1~8B~\citep{grattafiori2024llama3}, InternLM2.5-1.8B~\citep{cai2024internlm2}, DeepSeek-Coder-7B~\citep{guo2024deepseekcoder}, Llama~3~8B, and a proprietary 8B decoder-only model.
+Earlier exploratory course experiments trained Gemma-7B~\citep{mesnard2024gemma}, Mistral-7B~\citep{jiang2023mistral}, and GPT-3.5.
+Optimization hyperparameters for the main Qwen2-1.5B and Llama~3.1~8B corpus runs were not recorded, and no random seed was repeated.
 
-\subsection{Held-back 2024 evaluation}
+\subsection{Withheld 2024 industry evaluation}
 \label{sec:heldback}
 
-Table~\ref{tab:heldback} names the runs whose scores stay out of this file.
-The private draft's headline is that the fine-tunes did not show a robust gain on natural-language math, with confounds that block a conclusive causal claim.
-This public source does not restate the accuracies, the standard errors, or the proprietary-model curves.
-Model~P has no control that omits the informalized data, so the private notes already refuse to isolate an effect.
-If approval is refused, those tables should be dropped rather than paraphrased into a number.
+Table~\ref{tab:heldback} records the 2024 fine-tuning evaluations whose numerical scores are omitted from this public manuscript pending written collaborator approval.
+In the private draft record, these fine-tuned models did not establish a consistent gain on natural-language mathematics, and methodological confounds block any causal attribution.
+The proprietary 8B evaluation also lacked a matched control without informalized Lean data, preventing isolation of any Lean-specific effect.
+If written release approval is declined for any withheld table, those entries will be dropped permanently rather than paraphrased.
 
 \begin{table}[t]
 \centering
-\caption{2024 fine-tuning evaluation. Scores are omitted until Soonho Kong and Zhizhen Qin approve them in writing. Model~P is the proprietary 8B model also called Olympus.}
+\caption{\textbf{2024 industry fine-tuning evaluations remain withheld pending written collaborator approval.} \anon{Benchmark accuracies, standard errors, and proprietary 8B curves are omitted from this public manuscript until all collaborators approve public release.}{Benchmark accuracies, standard errors, and curves for the proprietary 8B model are omitted from this public repository until Soonho Kong and Zhizhen Qin approve public release in writing.}}
 \label{tab:heldback}
 \begin{tabular}{ll}
 \toprule
-Run & Public status \\
+Condition / Model family & Public release status \\
 \midrule
-Qwen2-1.5B on the informalized corpora & omitted pending approval \\
-Llama~3.1~8B on the informalized corpora & omitted pending approval \\
-Smaller open-model runs and recipe comparisons & omitted pending approval \\
-Model~P (Olympus), both training setups & omitted pending approval \\
+Qwen2-1.5B on the informalized corpora & Omitted pending approval \\
+Llama~3.1~8B on the informalized corpora & Omitted pending approval \\
+Additional smaller open-weight runs and recipe comparisons & Omitted pending approval \\
+Proprietary 8B model (two training setups) & Omitted pending approval \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{CS~197 writeups}
+\subsection{Public historical course experiments}
+\label{sec:cs197}
 
-The in-repository course paper fine-tuned Gemma-7B and Mistral-7B on a Mistral informalization of LeanDojo proofs (about 251k tokens in \path{src/lean4agi/}) and GPT-3.5 on a Claude informalization (about 101k tokens in the same tree).
-Category-level MATH tables are already in that paper.
-Per-category samples are small, on the order of 6 to 26 tasks, so those differences are not a reliable estimate.
-A second course PDF (14~June~2024; Iddah Mlauzi, Nicolas Reinoza, Irfan Nafi, and Vedant Singh) reports a Llama~3~8B QLoRA run on the public DeepSeekMath informalization and calls the result preliminary.
-An internship journal line about a collaborator checkpoint uses a different MATH pair.
-That pair is part of the held-back evaluation and is not printed here.
-The two pairs must not be treated as one run.
-Whether either student team is an author of this joint paper is still open (see the comments in \path{main.tex}).
+\anon{Two distinct earlier course writeups exist in the public record and are kept separate here.}{Two distinct Stanford CS~197 student writeups exist in the public record and are kept separate here (\path{experiments/lean2agi_tmlr_2026/qa.md}).} \anon{The first course report fine-tuned Gemma-7B and Mistral-7B on a Mistral-7B informalization of LeanDojo proofs (about 251k tokens) and GPT-3.5 on a Claude-3 informalization (about 101k tokens).}{The in-repository CS~197 paper (\path{latex_paper/lean4agi_cs197/}, Ameya Jadhav, Shane Mion, Rishi Padmanabhan, and Brando Miranda) fine-tuned Gemma-7B and Mistral-7B on a Mistral-7B informalization of LeanDojo proofs (250,991 tokens in \path{src/lean4agi/}) and GPT-3.5 on a Claude-3 informalization (101,256 tokens in \path{src/lean4agi/}).} Although category-level MATH tables appear in that report, per-category sample counts are small (on the order of 6 to 26 tasks), so category differences are not reliable.
 
-\subsection{Public 2026 Lean-checked results}
+\anon{A second preliminary course report (June 2024) fine-tuned Llama~3~8B with QLoRA~\citep{dettmers2023qlora} on a public DeepSeekMath-7B-Instruct informalization~\citep{shao2024deepseekmath} of LeanDojo.}{A second CS~197 PDF dated 06-14-2024 (Iddah Mlauzi, Nicolas Reinoza, Irfan Nafi, and Vedant Singh) fine-tuned Llama~3~8B with QLoRA~\citep{dettmers2023qlora} on the public DeepSeekMath-7B-Instruct informalization (\path{AI4M/leandojo-informalized}).}
+% Provenance: experiments/lean2agi_tmlr_2026/mega_prompt.md and qa.md (benchmark score, preliminary).
+On Hendrycks MATH (benchmark score, labeled preliminary by its authors), that report lists 15.2\% baseline, 18.3\% after informalized training, and 10.4\% on raw formal traces; on MMLU college mathematics (benchmark score), it lists 38\% baseline, 41\% informalized, and 34\% formal.
+An unrelated collaborator QLoRA pair in private internship logs used a different evaluation split and stays withheld; the two pairs must not be merged.
+
+\subsection{Public 2026 Lean-checked measurements}
 \label{sec:public}
 
-\paragraph{Round trip.}
-On 200 modern Mathlib statements, 167 survive a Lean-to-text-to-Lean round trip (83.5\%, Wilson interval 77.7 to 88.0).
-The split is 116 tier~1, 51 tier~2, 29 not proved, 3 timeouts, and 1 that did not compile.
-Figure~\ref{fig:roundtrip} is that outcome.
-This is a lower bound.
-It is not a human audit, it was not scaled to the training corpora, and it does not say whether training on the surviving pairs helps natural-language reasoning.
-An earlier model reading of the same pairs was replaced by this Lean check and is not used as a pass rate.
+\paragraph{Compile success versus translation fidelity.}
+% Provenance: brando90/agi4lean experiments/03_passk_small_models/ and experiments/RESULTS.md.
+\anon{In a companion Lean-checked study~\citep{chan2025leaning}, 94.5\% of ProofNet gold statements taken from a different task still pass Lean compilation (99.1\% on MiniF2F), whereas exact match with the true gold statement is at most 0.3\% at pass@1.}{In the companion autoformalization repository (\path{brando90/agi4lean}, \path{experiments/03_passk_small_models/}; see~\citep{chan2025leaning}), 94.5\% of ProofNet gold statements taken from a different task still pass Lean compilation (99.1\% on MiniF2F), whereas exact match with the true gold statement is at most 0.3\% at pass@1 (Lean-checked, no DT).} Compilation therefore checks syntax and type well-formedness rather than semantic faithfulness.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.72\linewidth]{fig_roundtrip.pdf}
-\caption{Lean-checked round-trip outcomes for 200 Mathlib statements (167 survive). Source figure: \texttt{experiments/lean2agi\_tmlr\_2026/paper/fig\_roundtrip.pdf}.}
-\label{fig:roundtrip}
-\end{figure}
-
-\paragraph{ProofNet compile rates.}
-Table~\ref{tab:qwen3} is Qwen3-Base compile pass@$k$ on the ProofNet-v3 test set: 183 tasks, 100 samples each, Lean~4.15 plus Mathlib.
-The runner is \path{experiments/qwen3_repro_2026_11_01/}.
-These are compile rates, not faithful translations, and not a natural-language math result.
-A first batch from 11-01-2026 was retracted because the batched checker attributed errors to the wrong lines, so failing statements were counted as passing.
-Table~\ref{tab:qwen3} replaces it.
-The Pantograph supervised fine-tuning plan in \path{experiments/pantograph_sft_scaling_2026/} has no results.
+\paragraph{ProofNet-v3 compile pass@$k$ with Qwen3-Base.}
+% Provenance: experiments/RESULTS.md and experiments/qwen3_repro_2026_11_01/README.md.
+Table~\ref{tab:qwen3} reports unbiased pass@$k$ compile rates for three Qwen3-Base models evaluated on all 183 test tasks of ProofNet-v3 (\path{UDACA/proofnet-v3-lean4}, $N=100$ samples per task, temperature $0.7$, top-$p$ $0.95$, top-$k$ $50$, max 512 new tokens, Lean~4.15 plus Mathlib, no DT).
+\anon{All 183 gold statements compile under the same checker.}{All 183 gold statements compile under the same checker (runner at \path{experiments/qwen3_repro_2026_11_01/}).} These numbers measure compile pass@$k$ only and must not be cited as natural-language mathematics gains or semantic translation accuracy.
+An earlier morning batch from 11-01-2026 was retracted after discovering a batched line-attribution bug (Appendix~\ref{sec:appendix_repro}).
 
 \begin{table}[t]
 \centering
-\caption{Qwen3-Base pass@$k$ on ProofNet-v3 (Lean-checked compile, not translation correctness). Gold statements compile on all 183 tasks. No differential testing.}
+\caption{\textbf{Qwen3-Base achieves 0.967--0.995 compile pass@100 on ProofNet-v3, but this measures Lean type-checking rather than semantic fidelity.} Evaluated on 183 ProofNet-v3 test tasks ($N=100$ samples per task, Lean~4.15 + Mathlib, Lean-checked, no differential testing).
+Gold statements compile on 183/183 tasks.
+Point estimates are reproduced from the verified 11-01-2026 run; 95\% confidence intervals were not computed in the source record.}
 \label{tab:qwen3}
 \begin{tabular}{lrrrrrr}
 \toprule
-Model & pass@1 & pass@5 & pass@10 & pass@50 & pass@100 & $\geq 1$ pass \\
+Model & pass@1 & pass@5 & pass@10 & pass@50 & pass@100 & Tasks with $\geq 1$ pass \\
 \midrule
 Qwen3-1.7B-Base & 0.156 & 0.428 & 0.582 & 0.891 & 0.967 & 177/183 \\
 Qwen3-4B-Base & 0.234 & 0.589 & 0.756 & 0.977 & 0.989 & 181/183 \\
@@ -89,3 +76,23 @@ Qwen3-8B-Base & 0.186 & 0.493 & 0.657 & 0.941 & 0.995 & 182/183 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Round-trip fidelity filter on Mathlib~v4.35.0.}
+% Provenance: experiments/RESULTS.md and experiments/lean_to_nl_modern_pilot_2026/README.md.
+On 200 modern Mathlib~v4.35.0 declarations unseen in the 2023 LeanDojo benchmark, 167 statements survive the Lean-checked round-trip fidelity filter (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%, no DT).
+The outcome breakdown is 116 Tier~1 (definitional equality), 51 Tier~2 (\texttt{aesop} or \texttt{simp\_all} equivalence), 29 failed equivalence proofs, 3 timeouts, and 1 uncompiled re-formalization (Figure~\ref{fig:roundtrip}).
+Because automated equivalence tactics can time out or fail on true paraphrases, 83.5\% is a conservative lower bound on statement fidelity.
+An earlier model-reading check of the same 200 pairs was superseded by this Lean check and is not counted.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_roundtrip.pdf}
+\caption{\textbf{The Lean-checked round-trip fidelity filter retains 167 of 200 modern Mathlib~v4.35.0 statements (83.5\%, 95\% Wilson CI 77.7--88.0\%, no DT).} Outcomes partition into 116 Tier~1 (definitional equality), 51 Tier~2 (tactic equivalence), 29 unproved equivalences, 3 timeouts, and 1 compile failure.
+\anon{This measures statement preservation as a lower bound rather than downstream training gain.}{Source figure: \texttt{experiments/lean2agi\_tmlr\_2026/paper/fig\_roundtrip.pdf}; code and artifacts in \texttt{experiments/lean\_to\_nl\_modern\_pilot\_2026/}.}}
+\label{fig:roundtrip}
+\end{figure}
+
+\subsection{Planned controlled evaluation (not yet run)}
+\label{sec:planned}
+
+\anon{A planned scaling study remains unstarted (0 runs completed) and is kept separate from this report.}{The separate Pantograph SFT scaling plan (\path{experiments/pantograph_sft_scaling_2026/}) remains unstarted (zero runs completed) and is not part of this manuscript.} Any future modernization experiment for this line of work requires three controls on a license-clean public corpus (such as \path{AI4M/leandojo-informalized} or newly filtered Mathlib~v4.35.0 pairs): an untouched base model, an informalized-Lean fine-tune filtered directly by the Lean-checked round-trip check, and a matched-size natural-language mathematics control trained under identical hyperparameters across multiple seeds.

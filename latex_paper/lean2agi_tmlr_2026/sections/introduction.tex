@@ -1,26 +1,34 @@
+% !TEX root = ../main.tex
 \section{Introduction}
+\label{sec:intro}
 
-Lean~\citep{demoura2021lean4} and Mathlib~\citep{mathlib2020} contain mathematics whose proofs a computer has checked.
-Language models learn math mostly from natural-language text that nobody has checked.
-One concrete route from the library to the model is informalization: a language model reads a Lean declaration, and optionally its proof, and writes a natural-language problem and solution.
-Fine-tuning on that text might improve GSM8K~\citep{cobbe2021gsm8k}, MATH~\citep{hendrycks2021math}, Putnam, and Putnam-$\lambda$~\citep{gulati2025putnamaxiom}.
-It might also fail, because the text is narrow, the recipe is unrecorded, or the informalization does not say what the Lean says.
+Lean~\citep{demoura2021lean4} and Mathlib~\citep{mathlib2020} contain hundreds of thousands of mathematical theorems whose proofs a computer has checked.
+Language models learn mathematics mostly from natural-language text whose reasoning steps are never formally verified.
+Turning verified Lean~4 proofs into natural-language problem--solution text, a process called \emph{informalization}, offers a direct route to convert formal libraries into natural-language training data.
 
-The work has two papers and one question.
-The Stanford CS~197 writeup is \emph{Enhancing LLMs for General Reasoning Through Interactive Theorem Prover Integration}, with source in \path{latex_paper/lean4agi_cs197/}.
-Brando Miranda is the senior (last) author of that paper.
-This manuscript is the joint follow-up.
-Brando Miranda is the first author.
-Soonho Kong and Zhizhen Qin (Amazon Web Services) are the confirmed co-authors.
-It may cite the course experiments.
-It does not replace the CS~197 paper.
+Prior attempts to train language models on informalized proofs rest on two fragile assumptions.
+First, exploratory pipelines assume that prompt-generated English rewrites faithfully preserve the mathematical content of the original Lean statements.
+Second, standard evaluation scripts often treat Lean compilation (\emph{compile pass@k}) as a proxy for semantic translation fidelity, even though a well-typed statement can express a completely unrelated theorem.
 
-The public record splits in two.
-The 2026 Lean-checked measurements are in \path{experiments/RESULTS.md} and are repeated below with the same labels: Lean-checked (Lean decided it), benchmark score (answer accuracy against a key), or reading (a person or a model judged text).
-None of these public results use differential testing.
-The 2024 internship evaluation is real and is not printed here.
-Soonho Kong sent tables, plots, figures, and evaluation writeups on 11-01-2026.
-That package is not a raw training corpus, and it is not a license to copy the scores into this repository.
-Section~\ref{sec:heldback} is the placeholder.
+We challenge both assumptions and document the current public record honestly.
+Exploratory fine-tuning runs across earlier course projects and a 2024 industry evaluation yielded mostly negative or confounded results on natural-language mathematics benchmarks, including GSM8K~\citep{cobbe2021gsm8k}, MATH~\citep{hendrycks2021math}, Putnam-AXIOM and Putnam-$\lambda$~\citep{gulati2025putnamaxiom}, and MMLU subsets~\citep{hendrycks2021mmlu}.
+Meanwhile, Lean-checked controls show that compile checking accepts 94.5\% of ProofNet gold statements taken from mismatched tasks, confirming that compile rates cannot validate translation quality.
 
-A second, separate paper on synthetic theorem generation is out of scope.
+To replace compile-only heuristics and unverified prose readings, we instantiate a \emph{Lean-checked round-trip fidelity filter} on modern Mathlib~v4.35.0.
+Given a Lean~4 declaration and compact surrounding file context, a writer model produces a natural-language statement and proof, and an independent model re-formalizes that natural language back into Lean~4 without seeing the original code.
+Lean then checks whether the original and re-formalized statements are definitionally equal or provably equivalent under automated tactics.
+
+In our 200-statement pilot on Mathlib~v4.35.0, 167 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) survive the Lean-checked round trip.
+Separately, public Qwen3-Base evaluations on ProofNet-v3 (183 test tasks, 100 samples each) reach compile pass@100 rates of 0.967--0.995 while measuring syntax and type-checking rather than semantic equivalence.
+None of these public 2026 measurements use differential testing (no DT), and no controlled downstream training run has yet been performed on the filtered pairs.
+
+\anon{This manuscript records the public-safe state of our joint investigation across two separate tracks.
+A prior course technical report remains distinct from this work, and 2024 industry internship benchmark tables---including those for a proprietary 8B model---are withheld from this version pending collaborator release approval.}{This manuscript records the public-safe state of the joint investigation by Brando Miranda (first author), Soonho Kong (Amazon Web Services, AWS), and Zhizhen Qin (AWS), kept distinct from the prior Stanford CS~197 technical report (\path{latex_paper/lean4agi_cs197/}, where Brando Miranda is senior author).
+The 2024 AWS internship benchmark tables sent in archive form on 11-01-2026---including scores for a proprietary 8B model---are intentionally omitted from this public source pending written collaborator approval (Section~\ref{sec:heldback}).}
+
+We make the following contributions:
+\begin{enumerate}
+\item We separate verified public 2026 Lean-checked measurements from withheld 2024 industry benchmark evaluations and document the exact confounds---missing no-Lean controls, unrecorded recipes, and unresolved corpus licensing---that prevent positive causal claims.
+\item We demonstrate with Lean-checked ProofNet-v3 controls and Qwen3-Base pass@k measurements that compile success does not measure translation fidelity.
+\item We formalize and evaluate a Lean-checked round-trip fidelity filter on 200 modern Mathlib~v4.35.0 declarations, establishing an 83.5\% (167/200) machine-checked lower bound on statement preservation and a staleness audit of 2023 LeanDojo theorem names.
+\end{enumerate}

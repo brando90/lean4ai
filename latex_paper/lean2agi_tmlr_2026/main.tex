@@ -1,5 +1,11 @@
 \documentclass[11pt]{article}
 
+\newif\ifanonymous
+\anonymousfalse
+\newif\ifsupplementary
+\supplementarytrue
+\newcommand{\anon}[2]{\ifanonymous #1\else #2\fi}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -11,6 +17,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage{microtype}
 
 \graphicspath{{figures/}}
 
@@ -36,7 +43,7 @@ Mostly Negative Results, and a Lean-Checked Fidelity Filter}
 % Publication (11-27-2026): Stanford Library (Stanford Digital Repository
 % technical report) once this writeup is ready, then the final version to
 % TMLR. This file is the public source. It does not contain unapproved 2024
-% AWS scores or Model P (Olympus) tables. See experiments/RESULTS.md.
+% AWS scores or proprietary 8B tables. See experiments/RESULTS.md.
 
 \author{
 Brando Miranda \\
@@ -64,5 +71,12 @@ Amazon Web Services
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\appendix
+\input{sections/appendix_reproducibility}
+
+\ifsupplementary
+\input{sections/supplementary}
+\fi
 
 \end{document}

@@ -1,0 +1,91 @@
+% !TEX root = 00_main_tmlr_2026.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs?
+%  Mostly Negative Results, and a Lean-Checked Fidelity Filter
+%  TMLR submission / arXiv preprint root
+%
+%  Default build (this file): double-blind TMLR submission, no supplementary.
+%  Preprint + supplementary build: compile 00_main_arxiv.tex instead.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt]{article}
+
+\newif\ifanonymous
+\ifdefined\ispreprint
+  \usepackage[preprint]{tmlr}
+  \anonymousfalse
+\else
+  \usepackage{tmlr}
+  \anonymoustrue
+\fi
+
+\newif\ifsupplementary
+\ifdefined\withsupplementary
+  \supplementarytrue
+\else
+  \supplementaryfalse
+\fi
+
+% Helper macro for double-blind vs. named preprint wording.
+\newcommand{\anon}[2]{\ifanonymous #1\else #2\fi}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\graphicspath{{figures/}}
+
+\title{Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs? Mostly Negative Results, and a Lean-Checked Fidelity Filter}
+
+% Authorship (Brando Miranda, 11-27-2026; experiments/lean2agi_tmlr_2026/qa.md).
+% First author: Brando Miranda.
+% Confirmed co-authors: Soonho Kong (AWS), Zhizhen Qin (AWS).
+% Pending confirmation (kept off author block until they confirm):
+%   Joseph Rotella (Northeastern University), Leonardo de Moura.
+% Open decision: CS 197 student authorship versus acknowledgment.
+% Authors are hidden automatically by tmlr.sty unless [preprint] is active.
+\author{\name Brando Miranda \email brando9@stanford.edu \\
+\addr Department of Computer Science, Stanford University
+\AND
+\name Soonho Kong \\
+\addr Amazon Web Services
+\AND
+\name Zhizhen Qin \\
+\addr Amazon Web Services}
+
+% Uncomment for camera-ready TMLR:
+% \def\month{MM}
+% \def\year{2026}
+% \def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\bibliography{references}
+\bibliographystyle{tmlr}
+
+\appendix
+\input{sections/appendix_reproducibility}
+
+\ifsupplementary
+\input{sections/supplementary}
+\fi
+
+\end{document}

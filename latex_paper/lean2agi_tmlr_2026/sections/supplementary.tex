@@ -1,0 +1,29 @@
+% !TEX root = ../main.tex
+\section{Supplementary Material: Reproduction and Release Checklist}
+
+\subsection*{S1. Public corpus and script checklist}
+
+No body section or core appendix references labels in this supplementary section, allowing double-blind venue builds to omit it cleanly without undefined references.
+Publicly accessible artifacts supporting this manuscript include:
+\begin{enumerate}
+\item \textbf{Public non-Claude informalized corpus:} \path{AI4M/leandojo-informalized} on Hugging Face (DeepSeekMath-7B-Instruct informalizations of LeanDojo proof steps; candidate corpus for future controlled runs).
+\item \textbf{Legacy LeanDojo formal-only splits:} the formal-only Hugging Face split (\path{akjadhav/leandojo-lean4-formal-informal-strings}) and LeanDojo Benchmark~4 on Zenodo (record 10114185; Mathlib at Lean~\texttt{v4.2.0-rc4}).
+\ifanonymous%
+\item \textbf{In-repository historical informalization scripts:} legacy Mistral-7B and Claude-3 informalization scripts and token datasets (about 251k and 101k tokens) archived as historical reference code rather than a modern training pipeline.
+\item \textbf{ProofNet-v3 compile runner:} clean vLLM and Lean~4.15 evaluation runner with one-by-one spot validation.
+\item \textbf{Modern Mathlib~v4.35.0 pilot:} statement extraction, compile pre-filtering, file-context informalization, and Lean~4 equivalence-checking scripts.
+\else%
+\item \textbf{In-repository historical CS~197 scripts:} \path{src/lean4agi/} (legacy Mistral-7B 250,991-token and Claude-3 101,256-token datasets and fine-tuning scripts, preserved as historical snapshot).
+\item \textbf{ProofNet-v3 compile runner:} \path{experiments/qwen3_repro_2026_11_01/run_pass_at_k.py} and \path{validate_batch.py} (vLLM~0.21 + Lean~4.15).
+\item \textbf{Modern Mathlib~v4.35.0 pilot:} \path{experiments/lean_to_nl_modern_pilot_2026/} (statement dump, compile pre-filter, file-context extracts, and Lean~4 round-trip checker).
+\fi%
+\end{enumerate}
+
+\subsection*{S2. Public-versus-private release gate checklist}
+
+Before merging withheld 2024 evaluations into any public version of this manuscript, all of the following gates must be satisfied:
+\begin{enumerate}
+\item Written release approval from confirmed industry collaborators covering open-model 2024 tables, whether the proprietary 8B results may appear, and whether any symbolic-execution examples may be shown.
+\item Terms verification for any training or public release involving Claude-informalized corpora.
+\item Final confirmation of pending co-author invitations and resolution of prior course student authorship versus acknowledgments.
+\end{enumerate}

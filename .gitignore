@@ -164,3 +164,7 @@ cython_debug/
 # Python packaging metadata files (automatically generated)
 PKG-INFO
 SOURCES.txt
+
+# LaTeX build artifacts and macOS Finder metadata
+_build/
+.DS_Store

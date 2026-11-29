@@ -1,0 +1,38 @@
+% !TEX root = ../main.tex
+\section{Public Reproducibility and Toolchain Audit}
+\label{sec:appendix_repro}
+
+\subsection{Artifact provenance and evidence labels}
+
+Table~\ref{tab:provenance} maps every quantitative claim in the main paper to its verification label, differential-testing status, sample denominator, and Lean toolchain version.
+
+\begin{table}[h]
+\centering
+\small
+\caption{\textbf{Every public metric in this manuscript traces to a committed script or source report with explicit Lean version and no-DT status.} No evaluation in this manuscript uses differential testing (no DT).}
+\label{tab:provenance}
+\begin{tabular}{@{}p{3.6cm}p{2.9cm}p{2.5cm}p{5.7cm}@{}}
+\toprule
+Measurement & Evidence label & Denominator / Split & Toolchain / Source \\
+\midrule
+Mismatched-task compile control & Lean-checked (no DT) & ProofNet / MiniF2F & \anon{Companion study~\citep{chan2025leaning}}{\path{brando90/agi4lean} (\path{03_passk_small_models})} \\
+Qwen3-Base compile pass@$k$ & Lean-checked (no DT) & 183 tasks ($N=100$) & Lean~4.15 + Mathlib (\anon{public runner}{\path{experiments/qwen3_repro_2026_11_01/}}) \\
+Mathlib round-trip fidelity filter & Lean-checked (no DT) & 200 statements & Lean~v4.35.0 + Mathlib (\anon{pilot}{\path{experiments/lean_to_nl_modern_pilot_2026/}}) \\
+Course Llama~3~8B QLoRA pilot & Benchmark score (prelim.) & MATH / MMLU subset & \anon{June 2024 course report}{06-14-2024 CS~197 PDF} on \path{AI4M/leandojo-informalized} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Retracted Qwen3-Base batched compile batch (11-01-2026)}
+
+An initial morning batch of the Qwen3-Base ProofNet-v3 compile run on 11-01-2026 was retracted after discovering three bugs in the batched Lean checker: (1) shared file headers were counted as one line, misattributing syntax errors to subsequent candidates; (2) duplicate theorem names collided across candidates; and (3) unclosed block comments swallowed downstream candidates.
+After fixing the line-offset accounting, isolating candidates into per-candidate namespaces, and adding \texttt{\#print} sentinel checks, individual one-by-one Lean re-checks matched the batched checker on every audited sample (Qwen3-1.7B-Base: 48/48; Qwen3-4B-Base: 48/48; Qwen3-8B-Base: 78/78).
+Table~\ref{tab:qwen3} reports only the corrected measurements.
+
+\subsection{Mathlib~v4.35.0 staleness audit}
+
+% Provenance: experiments/lean_to_nl_modern_pilot_2026/README.md and audit_summary.json.
+Before selecting the 200 pilot statements, we audited theorem-name survival from the October 2023 LeanDojo Benchmark~4 release (Lean~\texttt{v4.2.0-rc4}, 50,020 distinct theorem names) against Mathlib~\texttt{v4.35.0} (264,717 public non-deprecated theorems).
+Across the 50,020 legacy names, 40,149 (80.3\%) still exist, 742 (1.5\%) exist as deprecated symbols, and 9,130 (18.3\%) have been renamed or removed.
+Conversely, 184,248 of the 264,717 public non-deprecated theorems in Mathlib~\texttt{v4.35.0} (69.6\%) do not appear in the 2023 benchmark, motivating direct sampling from modern Mathlib rather than legacy dumps.
+Of 299 stratified candidates sampled across 27 Mathlib areas, 245 (81.9\%) compiled as standalone declarations with \texttt{sorry}, from which the first 200 compiling declarations formed the round-trip pilot.

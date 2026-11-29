@@ -1,11 +1,17 @@
+% !TEX root = ../main.tex
 \begin{abstract}
-Lean libraries hold verified mathematics.
-We ask whether turning Lean~4 proofs into natural-language problem--solution text, then fine-tuning a language model on that text, improves natural-language math.
-The 2024 fine-tuning evaluation, including a proprietary 8B model (Model~P, also called Olympus), is held back until Soonho Kong and Zhizhen Qin approve public release.
-This manuscript therefore does not print those scores.
-What it does print is public and labeled.
-A Lean-checked round trip on 200 modern Mathlib statements keeps 167 of 200 (83.5\%, Wilson interval 77.7--88.0), a lower bound on statement fidelity, not a training result.
-Separately, Qwen3-Base compile rates on ProofNet-v3 are high while a different-task gold statement still compiles 94.5\% of the time, so compile success is not translation fidelity.
-The working title keeps the private draft's ``mostly negative'' claim.
-The numbers behind that claim are not in this public source.
+% CS197 move 1: problem motivation (failure mode) -- language models learn math from unverified natural language while formal proof libraries contain machine-checked mathematics.
+Verified formal mathematics libraries such as Lean~4 and Mathlib hold large collections of machine-checked proofs, whereas language models learn mathematics mostly from unverified natural-language text.
+% CS197 move 2: assumption (setup bit) -- prior informalization pipelines assume that translating formal proofs into English text and checking compilation yields faithful, beneficial training data.
+Informalizing formal proofs into natural-language problem--solution text is therefore a natural training signal, yet prior pipelines assume either that unverified informalizations preserve theorem semantics or that compile-only checks measure fidelity.
+% CS197 move 3: contribution (bit flip) -- we show that compile success fails as a fidelity signal and present mostly negative public evidence alongside a Lean-checked round-trip fidelity filter.
+We show that compile checks fail to verify translation fidelity, report mostly negative and confounded exploratory fine-tuning outcomes with held-back industry scores omitted pending approval, and introduce a Lean-checked round-trip fidelity filter.
+% CS197 move 4: instantiation (bit flip instantiation) -- re-formalize informalized statements independently back into Lean 4 and verify definitional or automated proof equivalence against the original statement.
+Our filter translates a formal statement and its file context into natural language, prompts a second model without access to the original Lean declaration to re-formalize it, and checks definitional equality or automated proof equivalence in Lean~4.
+% CS197 move 5a: evaluation (compile-vs-faithful control) -- mismatched ProofNet statements compile 94.5% of the time (brando90/agi4lean experiments/03_passk_small_models) and Qwen3-Base compile pass@k reaches 0.967--0.995 pass@100 (experiments/qwen3_repro_2026_11_01).
+In Lean-checked controls without differential testing, 94.5\% of ProofNet gold statements taken from mismatched tasks still compile, showing that high Qwen3-Base compile pass@100 rates on ProofNet-v3 (0.967--0.995 across 183 tasks) do not measure translation fidelity.
+% CS197 move 5b: evaluation (round-trip fidelity lower bound) -- 167/200 (83.5%, 95% Wilson CI [77.7%, 88.0%]) modern Mathlib v4.35.0 statements survive the round-trip filter (experiments/lean_to_nl_modern_pilot_2026).
+On 200 modern Mathlib~v4.35.0 statements, our Lean-checked round-trip filter retains 167 of 200 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) as a lower bound on statement fidelity rather than a downstream training gain.
+% CS197 move 6: implication (north star) -- shifting informalization from unverified heuristics to machine-checked fidelity filtering and controlled license-clean ablations.
+\anon{Pending collaborator release of the 2024 fine-tuning tables, these findings shift informalization research from unverified synthetic prose toward machine-checked fidelity filtering and controlled, license-clean fine-tuning evaluations.}{Pending release approval from Soonho Kong and Zhizhen Qin for the 2024 fine-tuning tables (including a proprietary 8B model), these findings shift informalization research from unverified synthetic prose toward machine-checked fidelity filtering and controlled, license-clean fine-tuning evaluations.}
 \end{abstract}

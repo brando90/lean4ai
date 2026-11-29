@@ -1,18 +1,17 @@
+% !TEX root = ../main.tex
 \section{Conclusion}
+\label{sec:conclusion}
 
-Informalized Lean text is a well-defined training source, and Lean can check whether a statement survived the trip into natural language and back.
-On the public 200-statement pilot, 167 statements survive.
-That does not show that fine-tuning on informalized proofs improves natural-language math.
-The 2024 fine-tuning tables, including Model~P, stay out of this repository until Soonho Kong and Zhizhen Qin approve them.
-Until that approval, the supported public claim is the Lean-checked fidelity measurement and the compile-versus-faithful caveat, not a benchmark delta.
+Informalized Lean~4 proofs provide a well-defined candidate source for mathematical language-model training, and Lean~4 itself can verify statement fidelity through a round-trip equivalence check.
+On 200 modern Mathlib~v4.35.0 declarations, our Lean-checked round-trip filter retains 167 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) as a lower bound on semantic preservation.
+Separately, Lean-checked controls show that compile checking accepts 94.5\% of mismatched ProofNet statements, confirming that high Qwen3-Base compile pass@100 rates (0.967--0.995) do not establish translation fidelity or natural-language mathematical gains.
+Because exploratory 2024 fine-tuning outcomes---including a proprietary 8B evaluation---remain mostly negative, confounded, and withheld pending collaborator approval, the supported public contribution today is the machine-checked fidelity filter and the compile-versus-faithful diagnostic rather than a positive benchmark improvement.
 
-This manuscript goes to the Stanford Library as a technical report once the author block and the held-back tables are settled.
-The final version is what would go to TMLR, after that deposit.
-Joseph Rotella and Leonardo de Moura are not authors unless they confirm.
-CS~197 student authorship on this joint paper is a separate open decision.
-The CS~197 paper itself already lists Brando Miranda last and has its own Stanford Library deposit still to do.
-
-% TODO: author contributions, once the pending authors answer.
-% TODO: acknowledgments, in the wording any funder requires.
-% TODO: Stanford Digital Repository deposit. Not done as of 11-29-2026.
-% TODO: do not submit to TMLR from this file.
+\ifanonymous%
+This double-blind draft omits all author identities, institutional links, and withheld industry evaluation scores.
+Once collaborator approval and controlled license-clean ablations are settled, the final archival technical report and camera-ready version will reconcile author contributions and public tables.
+\else%
+This public manuscript is prepared for deposit at the Stanford Library (Stanford Digital Repository technical report) prior to submission to Transactions on Machine Learning Research (TMLR), pending written collaborator approval for any 2024 AWS internship tables.
+Joseph Rotella (Northeastern University) and Leonardo de Moura remain pending invitations and are excluded from the author block unless they confirm.
+Whether either Stanford CS~197 student team appears as co-authors or in acknowledgments on this joint manuscript remains an open decision; the standalone CS~197 paper (\path{latex_paper/lean4agi_cs197/}) lists Brando Miranda as senior (last) author and targets its own Stanford Library deposit.
+\fi%
