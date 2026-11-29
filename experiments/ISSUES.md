@@ -55,7 +55,7 @@ Already contained in `main` (no unique commits), so the branch ref is only a poi
 - Opened 02-08-2024 by shanemion. No comments.
 - Body: https://www.reddit.com/r/Oobabooga/comments/194jbcv/what_in_the_world_is_up_with_mistral_models/
 - Context: a note from the CS 197 Mistral fine-tuning period (`src/lean4agi/`). It is not a 2024 AWS result and it has no Model P numbers.
-- Status: captured here on 11-29-2026. New follow-ups go in an experiment folder, not a new issue.
+- Status: captured here on 11-29-2026. This host could not close it (`Resource not accessible by integration` on `closeIssue`). It is still open. New follow-ups go in an experiment folder, not a new issue.
 
 ## Still open, and not a GitHub issue
 
