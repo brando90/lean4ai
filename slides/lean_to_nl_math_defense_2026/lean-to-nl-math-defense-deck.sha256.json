@@ -1,0 +1,17 @@
+{
+  "deck": "Lean-to-NL Math — PhD Defense Deck + Backup Summary (Private Draft)",
+  "files": {
+    "lean-to-nl-math-defense-deck.pptx": "bd63de6bee1c53467b7d4b439729ee3f165ea767baeaeb53a0301b3f285705a9",
+    "lean-to-nl-math-defense-deck.pdf": "d07e3aa7943d1aa953295d8614caffc9e4ccac0f73ba8461d9d31af605e444cc",
+    "lean-to-nl-math-defense-deck.txt": "5314b2d8882cedfe2773c6f39e2af699ec77e938dd57303047e8e4cca95c9424"
+  },
+  "google_slides": {
+    "file_id": "1i3SY6Waa4t0i1mxEDvOjVWnUWYENGiRn-xGxXvnhIOM",
+    "url": "https://docs.google.com/presentation/d/1i3SY6Waa4t0i1mxEDvOjVWnUWYENGiRn-xGxXvnhIOM/edit"
+  },
+  "source_paper": "lean2agi_draft.pdf (combined draft, Nov 2, 2026), sha256 a1144632760c021c8cbc90da4434694ec85ca5a61f346d4e8dfb9e6ec095c8c7",
+  "source_results": "brando90/lean4ai experiments/RESULTS.md (consolidated Nov 1, 2026); verified_facts.md sha256 3179f84dbc256618e89381dc8c59e8238c19bf950b1ca6e231965d18a41ff213",
+  "start_file": "preview-g6.pptx sha256 12e965b35ac7bcd46fb186fcea70ede726857acb053a160d9543b994e74253ee",
+  "slide_count": 17,
+  "build_timestamp": "2026-11-29T14:44:19-08:00"
+}

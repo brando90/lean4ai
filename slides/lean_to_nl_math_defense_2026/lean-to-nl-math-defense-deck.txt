@@ -1,0 +1,405 @@
+Lean-to-NL Math — PhD Defense Deck + Backup Summary (Private Draft)
+Live Google Slides: https://docs.google.com/presentation/d/1i3SY6Waa4t0i1mxEDvOjVWnUWYENGiRn-xGxXvnhIOM/edit
+Google Slides file ID: 1i3SY6Waa4t0i1mxEDvOjVWnUWYENGiRn-xGxXvnhIOM
+PRIVATE DRAFT — internship results pending written approval from Soonho Kong and Zhizhen Qin; not for public posting.
+Slides: 17 (main talk 1–12, backup 13–17 = BACKUP · 1/5–5/5). Built 2026-11-29 14:44 PST.
+
+=== Slide 1 ===
+Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs?
+Brando Miranda (Stanford)   ·   Soonho Kong (AWS)   ·   Zhizhen Qin (AWS)
+Combined paper draft · November 2026
+Mostly Negative Results, and a Lean-Checked Fidelity Filter
+
+PRIVATE DRAFT — PENDING CO-AUTHOR APPROVAL · NOT FOR PUBLIC POSTING
+Main talk: slides 1–12 · Backup: slides 13–17
+--- Speaker notes ---
+[Target 0:30] Title. One-sentence framing: we asked whether fine-tuning on natural-language text written from Lean 4 proofs makes large language models (LLMs) better at natural-language math. As tested, mostly no; the one thing that worked is a Lean-checked check of whether the text is faithful.
+PRIVATE DRAFT: the 2024 internship results in this deck are held back from public release until Soonho Kong and Zhizhen Qin approve in writing. Do not post or share this deck publicly.
+Authors: Brando Miranda (first author, Stanford), Soonho Kong (AWS), Zhizhen Qin (AWS). Further co-authors pending confirmation; author list not final.
+Source: combined paper draft, Nov 2, 2026 (lean2agi_draft.pdf); brando90/lean4ai experiments/RESULTS.md (consolidated Nov 1, 2026).
+
+=== Slide 2 ===
+
+The Central Hypothesis, and the Verdict Up Front
+Tested with 116 paired comparisons: fine-tuned large language models (LLMs) vs their own base models
+“Does training on informalized Lean proofs improve natural-language math in LLMs?”
+Not supported as tested: 0 of 116 comparisons show a Bonferroni-significant gain; 5 show a significant loss.
+Not proven false in general: no run had a matched non-Lean control or a Lean-filtered training corpus.
+Our claim: informalized Lean text, used as fine-tuning data the way we used it, is not a reliable way to improve these benchmarks.
+Combined draft (Nov 2, 2026), §5.1 Table 3 and §6. Bonferroni threshold |z| > 3.52 for 116 tests. Private draft.
+METHOD
+--- Speaker notes ---
+[Target 0:45] State the hypothesis H, then give the verdict before any detail.
+Say: Our hypothesis was that fine-tuning on informalized Lean proofs, meaning natural-language text written from Lean 4 proofs, improves natural-language math in large language models (LLMs). As tested, it is not supported. Across 116 paired comparisons (Qwen2-1.5B on four corpora, Llama3.1-8B on three), 4 were nominal gains and 10 nominal losses; about 5.8 hits are expected by chance (116 x 0.05). After Bonferroni correction (|z| > 3.52), 0 gains survive and 5 losses survive: Qwen2-1.5B MATH on LW-Opus, Mathlib-Opus and All-Sonnet; Qwen2-1.5B GSM8K on Mathlib-Opus; Llama3.1-8B MATH on All-Sonnet.
+Why not "false in general": no run had a matched non-Lean natural-language control at equal tokens, and the Lean-checked fidelity filter was never applied to the training corpora. Draft §6: "Without (i), the negative result cannot be separated from a bad recipe."
+Defensible claim, verbatim from draft §6: "informalized Lean text, used as fine-tuning data in the way we used it, is not a reliable way to improve these benchmarks."
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §5.1, Table 3, §6, §7; brando90/lean4ai experiments/RESULTS.md. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 3 ===
+
+The Pipeline, From Lean 4 Proofs to Six Benchmarks
+Lean proofs become text, then supervised fine-tuning (SFT), then six benchmark scores
+1 · Formal Lean 4 proofs
+Lean Workbook, Mathlib, LeanDojo proof steps, synthetic theorems
+Combined draft (Nov 2, 2026), §3–4 setup, §5.5 and App. G round trip. Training recipes for the main runs were not recorded.
+2 · Informalizer (M1/M2/M3)
+M1 tactic script · M2 proof trajectory · M3 single step; four corpora, 31K–170K pairs
+3 · SFT
+Main models: Qwen2-1.5B and Llama3.1-8B; smaller runs on four more models
+The filter would drop text that does not round-trip to the same Lean statement.
+4 · Six benchmarks
+GSM8K (n = 1,319) · MATH (5,000) · OlympiadBench IMO-level (825) · Putnam-AXIOM (263) · Putnam-λ (1,085) · MMLU (9 subsets)
+5 · Paired test vs base
+z-test with combined standard errors; nominal |z| > 1.96, Bonferroni |z| > 3.52 for 116 tests.
+Training variance is not included.
+Where the fidelity filter fits
+Lean-checked round trip: re-formalize the text blind, then check equivalence in Lean. Pilot: 167 of 200 pass (83.5%).
+Between steps 2 and 3; not yet applied to any training corpus.
+METHOD
+--- Speaker notes ---
+[Target 1:15] Method: the end-to-end pipeline.
+Say: We start from formal Lean 4 proofs: Lean Workbook, Mathlib, LeanDojo proof steps, and synthetic theorems. An informalizer model writes natural-language text in one of three views: M1 is the whole tactic script, M2 is the proof trajectory of goal, tactic, next goal, and M3 is a single step. That gave four corpora: LW-Opus (Lean Workbook, Claude 3 Opus, about 170K pairs), Mathlib-Opus (Claude 3 Opus, about 142K), All-Sonnet (Mathlib plus synthetic theorems plus LNSym, Claude 3.5 Sonnet, 120,123 pairs, about 63M tokens), and Steps-DSM (LeanDojo steps, DeepSeekMath-7B, M3, a public dataset we did not build, 31,127 pairs).
+Supervised fine-tuning (SFT): main models Qwen2-1.5B and Llama3.1-8B; smaller runs on InternLM2.5-1.8B, DeepSeek-Coder-7B, Llama3-8B and a proprietary 8B model (Model P). Recipes for the Qwen2 and Llama3.1 runs were not recorded.
+Benchmarks: GSM8K n=1319; MATH (all 5000 for corpus runs; 500-problem subset in §5.2); OlympiadBench IMO-level n=825; Putnam-AXIOM originals n=263; Putnam-lambda (functional variations) n=1085; MMLU, 9 subsets. Stats: z with combined standard errors; nominal |z| > 1.96; Bonferroni |z| > 3.52 for 116 comparisons; tests ignore training variance.
+Fidelity filter: Lean-checked round trip on a 200-pair Mathlib pilot: 167 of 200 = 83.5% (Wilson 95% 77.7–88.0%), a lower bound (116 definitionally equal, 51 equivalent by aesop/simp_all, 29 compile but not proved, 3 time limit, 1 does not compile; Lean and Mathlib v4.35.0). Draft §1: "We had not run this check on the corpora used for fine-tuning." In the next run it sits between informalization and SFT.
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §3–4, §5.5, Fig. 3, App. G; brando90/lean4ai experiments/RESULTS.md. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 4 ===
+
+Four Informalized Corpora and Their Fine-Tuned Models
+METHOD
+Each corpus pairs a Lean proof with model-written natural-language text; corpora range from 31K to 170K pairs
+Also fine-tuned: a proprietary 8B model (Model P); its results are omitted pending co-author approval.
+Corpus | Lean source | Informalizer · view | Pairs | Models fine-tuned
+LW-Opus | Lean Workbook | Claude 3 Opus · M1 + M2 | ≈170K | Qwen2-1.5B, Llama3.1-8B
+Mathlib-Opus | Mathlib | Claude 3 Opus | ≈142K | Qwen2-1.5B
+All-Sonnet | Mathlib + synthetic theorems + LNSym | Claude 3.5 Sonnet | 120,123 | Qwen2-1.5B, Llama3.1-8B, DeepSeek-Coder-7B, InternLM2.5-1.8B
+Steps-DSM | LeanDojo proof steps (public, not built by us) | DeepSeekMath-7B · M3 | 31,127 | Qwen2-1.5B, Llama3.1-8B, Llama3-8B
+Combined draft (Nov 2, 2026), §3–4, Table 3, §5.2. Views: M1 tactic script · M2 proof trajectory · M3 single step.
+--- Speaker notes ---
+[Target 0:50] Method: what we trained on.
+Say: Four corpora. LW-Opus: Lean Workbook informalized by Claude 3 Opus in views M1 and M2, about 170K pairs. Mathlib-Opus: Mathlib by Claude 3 Opus, about 142K. All-Sonnet: Mathlib plus synthetic theorems plus LNSym, by Claude 3.5 Sonnet, 120,123 pairs, about 63M tokens. Steps-DSM: LeanDojo proof steps informalized by DeepSeekMath-7B in view M3, 31,127 pairs; a public dataset we did not build. The abstract summarizes this as about 31K to 170K pairs.
+Models: Qwen2-1.5B on all four corpora and Llama3.1-8B on three (LW-Opus, All-Sonnet, Steps-DSM) are the main 116-comparison grid. Smaller runs: InternLM2.5-1.8B and DeepSeek-Coder-7B on All-Sonnet; Llama3-8B on Steps-DSM (a collaborator QLoRA checkpoint plus our full fine-tuning). A proprietary 8B model (Model P) was also fine-tuned (setups M1 and M2); its numbers are omitted pending co-author approval and it had no no-Lean control. Earlier Stanford CS 197 runs used Gemma-7B, Mistral-7B and GPT-3.5.
+Recipes for the Qwen2 and Llama3.1 runs were not recorded.
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §3–4, Table 3, §5.2–5.4. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 5 ===
+
+No Gain Survives Correction; Five Losses Do
+116 paired comparisons of each fine-tuned model against its own base; Bonferroni threshold |z| > 3.52
+Gains that survive Bonferroni
+0 / 116
+4 nominal gains at |z| > 1.96
+Losses that survive Bonferroni
+5 / 116
+10 nominal losses at |z| > 1.96
+Chance alone predicts about 5.8 nominal hits in 116 tests; the 4 nominal gains are fewer than that, and none survive.
+Combined draft (Nov 2, 2026), §5.1, Table 3: Qwen2-1.5B × 4 corpora, Llama3.1-8B × 3. z-tests with combined standard errors; training variance not included.
+RESULT
+--- Speaker notes ---
+[Target 0:50] Result: the headline count.
+Say: Across 116 paired comparisons, 4 were nominal gains and 10 nominal losses at |z| > 1.96. By chance alone we expect about 5.8 nominal hits (116 x 0.05). After Bonferroni correction for 116 tests (|z| > 3.52), no gain survives and 5 losses survive: Qwen2-1.5B MATH on LW-Opus, Mathlib-Opus and All-Sonnet; Qwen2-1.5B GSM8K on Mathlib-Opus; and Llama3.1-8B MATH on All-Sonnet.
+Per-row counts (tests/up/down/ns): Qwen2 LW-Opus 18/1/1/16; Mathlib-Opus 18/1/3/14; All-Sonnet 18/1/4/13; Steps-DSM 18/0/1/17; Llama3.1 LW-Opus 15/0/0/15; All-Sonnet 15/0/1/14; Steps-DSM 14/1/0/13; total 116/4/10/102.
+Caveat: the tests ignore training variance and no seed was repeated, so the intervals are too narrow (draft §7).
+Source: lean2agi_draft.pdf (Nov 2, 2026) §5.1, Table 3. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 6 ===
+
+Qwen2-1.5B Loses MATH Accuracy on All Four Corpora
+MATH accuracy (%, all 5,000 problems): base model vs fine-tuned on each informalized corpus
+GSM8K drops too
+58.0% → 49.4%
+Mathlib-Opus; survives Bonferroni
+58.0% → 54.0%
+All-Sonnet
+MATH falls on every corpus; three of the four drops survive correction.
+Combined draft (Nov 2, 2026), Table 1 and §5.1, Table 3. MATH n = 5,000; GSM8K n = 1,319. The draft gives no per-cell interval; tests use combined standard errors.
+RESULT
+■ Base   ■ Fine-tuned   * survives Bonferroni (|z| > 3.52)
+21.0
+Base model
+15.9*
+LW-Opus
+13.4*
+Mathlib-Opus
+8.9*
+All-Sonnet
+18.3
+Steps-DSM
+--- Speaker notes ---
+[Target 0:50] Result: the clearest damage is Qwen2-1.5B on MATH.
+Say: The base Qwen2-1.5B scores 21.0% on MATH. After fine-tuning it falls on every corpus: 15.9% (LW-Opus), 13.4% (Mathlib-Opus), 8.9% (All-Sonnet), 18.3% (Steps-DSM). The first three drops survive Bonferroni correction; Steps-DSM does not. GSM8K drops too: 58.0% to 49.4% on Mathlib-Opus (survives Bonferroni) and to 54.0% on All-Sonnet.
+No per-cell confidence intervals are reported in the draft, so the chart shows point estimates only; significance marks come from Table 3 (z with combined standard errors, Bonferroni |z| > 3.52 for 116 tests). MATH uses all 5,000 problems for the corpus runs; GSM8K n = 1,319.
+Interpretation (draft §6, untested): candidate causes include format shift (All-Sonnet texts average about 550 tokens vs 278 for MATH test items) and forgetting under full fine-tuning without replay. Recipes for these runs were not recorded.
+Sources: lean2agi_draft.pdf (Nov 2, 2026) Table 1, §5.1, Table 3, §6. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 7 ===
+
+Llama3.1-8B Stays Mostly Flat; All-Sonnet Lowers MATH
+Accuracy (%) after fine-tuning on three corpora; GSM8K n = 1,319, MATH n = 5,000
+GSM8K moves −1.5 to +3.4 points; no change is significant.
+The only consistent positive signal
+Putnam-λ, Qwen2-1.5B
+3.1% → 4.4–5.8%
++1.3 to +2.7 points; nominal for 3 of 4 corpora
+0 survive Bonferroni.
+Putnam originals: within noise on every corpus.
+Combined draft (Nov 2, 2026), §5.1, Table 2 (Llama3.1-8B) and Table 3; Putnam-λ: abstract and §5.1. Bonferroni |z| > 3.52 for 116 tests.
+Corpus | GSM8K | MATH | Reading
+Base model | 57.1 | 18.3 | Reference
+LW-Opus | 60.5 | 17.5 | Within noise
+All-Sonnet | 55.6 | 12.2 | MATH loss survives Bonferroni
+Steps-DSM | 57.9 | 19.9 | MATH z ≈ 2.1: nominal only
+RESULT
+--- Speaker notes ---
+[Target 0:50] Result: Llama3.1-8B, and the one positive-looking signal.
+Say: For Llama3.1-8B the picture is mostly noise. Base GSM8K 57.1 and MATH 18.3. LW-Opus: 60.5 and 17.5. All-Sonnet: 55.6 and 12.2; that MATH drop survives Bonferroni. Steps-DSM: 57.9 and 19.9; the MATH rise has z about 2.1, nominal only. GSM8K moves between -1.5 and +3.4 points and none of it is significant.
+Side panel: the only consistent positive signal anywhere is Qwen2-1.5B on Putnam-lambda (functional variations, n = 1,085): 3.1% to 4.4–5.8%, +1.3 to +2.7 points, nominal for 3 of the 4 corpora, and it does not survive correction. Putnam-AXIOM originals stay within noise for all corpora.
+Sources: lean2agi_draft.pdf (Nov 2, 2026) abstract, §5.1, Table 2, Table 3. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 8 ===
+
+A QLoRA Gain That Did Not Replicate Under Full Fine-Tuning
+Llama3-8B on Steps-DSM, MATH-500: quantized low-rank adapters (QLoRA) vs full fine-tuning
+QLoRA (collaborator checkpoint)
+14.2% → 20.6%
++6.40 points, z = 2.67: nominal only
+Full fine-tuning, same data (ours)
+14.0% · 16.2%
+0.56 and 1.0 epochs; neither significant
+The gain vanished under full fine-tuning; Putnam fell from 9 to 2 of 263 (z = −2.13).
+Combined draft (Nov 2, 2026), §5.2, Table 8. MATH-500: 71 → 103 of 500 (QLoRA); 70 and 81 of 500 (full, lr ≈ 1e-7). Llama3-8B-Instruct: 32.8%.
+RESULT
+--- Speaker notes ---
+[Target 0:50] Result: the largest gain we saw did not replicate.
+Say: A collaborator checkpoint of Llama3-8B trained with QLoRA (quantized low-rank adapters) on Steps-DSM went from 14.2% (71/500) to 20.6% (103/500) on MATH-500, +6.40 points, z = 2.67. That is nominal only; it does not survive Bonferroni. When we fine-tuned the full model on the same data at a low learning rate (about 1e-7), we got 14.0% (70/500) at 0.56 epochs and 16.2% (81/500) at 1.0 epoch; neither is significant. At 1.0 epoch Putnam fell from 9 to 2 of 263 (z = -2.13). For scale, Llama3-8B-Instruct scores 32.8% on MATH-500 with the same script.
+Interpretation (labelled as such): the QLoRA gain is one checkpoint without a recorded recipe or repeated seed; we cannot tell whether QLoRA itself, the checkpoint, or chance explains it.
+Source: lean2agi_draft.pdf (Nov 2, 2026) §5.2, Table 8. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 9 ===
+
+Why the Other Positive Signals Do Not Count
+Each apparent gain is too small to read, has no control, or is swamped by the learning rate
+1 · Stanford CS 197 runs
+13 of 18 MATH-category pairs and 4 of 6 MMLU pairs rose, but each cell holds only about 6 to 26 problems.
+Draft: “none of these differences is reliable.”
+2 · Model P (proprietary 8B)
+Stays within a few points on setup M1; degrades steadily on the M2 rerun.
+No no-Lean control in either setup. Numbers omitted pending approval.
+3 · The learning rate alone
+InternLM2.5-1.8B trained on the MATH test set: 11.2% untrained, 6.2% at 5e-5, 15.6% at 5e-7.
+DeepSeek-Coder-7B at 5e-5: 8.74% → 0.04%.
+The recipe alone moves MATH by several points, so any gain needs a matched no-Lean control to count.
+Combined draft (Nov 2, 2026): §5.4, Table 12 (CS 197); §5.3 (Model P); §5.2, App. B (learning-rate sweep, MATH-500 subset).
+IMPACT
+--- Speaker notes ---
+[Target 1:00] Impact: why we do not count the remaining positive signals.
+Say: First, the earlier Stanford CS 197 course experiments (Gemma-7B and Mistral-7B on 250,991 tokens of Mistral-7B-informalized LeanDojo; GPT-3.5 on 101,256 tokens of Claude 3-informalized text): 13 of 18 MATH-category pairs were higher and 5 lower; 4 of 6 MMLU pairs higher. But each category cell has only about 6 to 26 problems, and the draft says none of these differences is reliable.
+Second, a proprietary 8B model (Model P): it stays within a few points on setup M1 and degrades steadily on the M2 rerun. Neither setup had a no-Lean control, so no effect can be attributed to Lean. Its numbers are omitted pending co-author approval.
+Third, the training recipe alone can move MATH more than any Lean effect: InternLM2.5-1.8B trained on the MATH test set itself (an upper-bound control), on a MATH-500 subset: 11.2% untrained, 6.2% at learning rate 5e-5, 12.2% at 5e-6, 15.6% at 5e-7, 14.8% at 5e-8. DeepSeek-Coder-7B at the default 5e-5 went from 8.74% to 0.04%. (The draft calls this model InternLM-1.8B in §5.2 and App. B; the deck uses its §4 name, InternLM2.5-1.8B. Confirm they are the same checkpoint before publishing.)
+Takeaway is interpretation: without a matched no-Lean control, a recipe effect cannot be separated from a Lean effect (draft §6).
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §5.2, §5.3, §5.4, Table 12, App. B. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 10 ===
+
+Compiling Is Not Fidelity; a Lean Round Trip Checks Meaning
+Re-formalize the natural-language text blind, then ask Lean whether it states the same theorem
+Mathlib pilot: pass the Lean-checked round trip
+167 / 200
+83.5%, Wilson 95% interval 77.7–88.0%; a lower bound
+ProofNet gold statements from a different task that still compile
+94.5%
+99.1% on MiniF2F; exact match ≤ 0.3% at pass@1
+A compile rate cannot tell faithful text from wrong text. The round-trip check can, but it has not yet been applied to any training corpus.
+Combined draft (Nov 2, 2026), §1, §5.5, Fig. 3, App. G (Lean and Mathlib v4.35.0). Compile vs fidelity: brando90/lean4ai experiments/RESULTS.md.
+MITIGATIONS
+--- Speaker notes ---
+[Target 1:00] Mitigation: a Lean-checked fidelity filter, and why a compile rate is not one.
+Say: To know whether an informalized text says what the Lean proof says, we re-formalize the text blind and ask Lean whether the result is equivalent to the original statement. On a 200-pair Mathlib pilot, 167 of 200 pass (83.5%, Wilson 95% interval 77.7–88.0%). It is a lower bound: 116 are definitionally equal (tier 1), 51 equivalent by aesop/simp_all (tier 2); 29 compile but are not proved equivalent, 3 hit the time limit, 1 does not compile. Lean and Mathlib v4.35.0. An earlier model-reading audit judged 196 of 200 statements faithful; the Lean check is stricter.
+Contrast: the compile check alone accepts 94.5% of ProofNet gold statements taken from a different task (99.1% on MiniF2F), while exact match with the gold statement is at most 0.3% at pass@1. So compile pass@k measures compilation, not translation correctness. This finding is Lean-checked and comes from brando90/agi4lean experiments/03_passk_small_models, reported in brando90/lean4ai experiments/RESULTS.md; it is not in the draft PDF.
+Caveat, draft §1: "We had not run this check on the corpora used for fine-tuning."
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §1, §5.5, Fig. 3, App. G; brando90/lean4ai experiments/RESULTS.md ("Compile versus faithful").
+
+=== Slide 11 ===
+
+What the Evidence Supports, and Where It Stops
+Hypothesis: training on informalized Lean proofs improves natural-language math
+Shown: not supported as tested
+1. 0 of 116 gains survive Bonferroni; 5 losses do.
+2. The largest gain (QLoRA, +6.40 points) did not replicate under full fine-tuning.
+3. Other positive cells are underpowered or have no control.
+Not shown: false in general
+1. No matched non-Lean natural-language math control.
+2. No Lean-filtered vs unfiltered training comparison.
+3. 2024 recipes unrecorded; one seed per setting; no 2026 base model.
+As tested, informalized Lean text did not help; whether it can help is still open.
+Combined draft (Nov 2, 2026), §5.1–5.4, §6 and §7. Bonferroni |z| > 3.52 for 116 tests.
+SYNTHESIS
+--- Speaker notes ---
+[Target 0:50] Synthesis: separate what the data show from what they cannot show.
+Say: As tested, the hypothesis is not supported. No gain survives Bonferroni across 116 comparisons, while 5 losses do. The largest single gain, the Llama3-8B QLoRA checkpoint (14.2% to 20.6% on MATH-500, z = 2.67, nominal), did not replicate under full fine-tuning on the same data. The remaining positive cells are either tiny (CS 197, about 6 to 26 problems per cell) or uncontrolled (Model P).
+But this does not prove the hypothesis false in general. No run had a matched non-Lean natural-language math control at equal tokens; we never compared Lean-filtered against unfiltered pairs; the recipes for the main 2024 runs were not recorded; no seed was repeated; and no 2026 base model was used. Draft §6: "Without (i), the negative result cannot be separated from a bad recipe."
+Draft ranked explanations (none tested with a control): format shift, forgetting under full fine-tuning without replay, narrow coverage (33–35 topics), unverified fidelity, informalizer prior.
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §5.1–5.4, §6, §7. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 12 ===
+
+Next Step: One Controlled 2026 Run
+Designed so that either outcome, positive or negative, can be read
+NEXT STEPS
+1
+Data: the public, non-Claude Steps-DSM corpus (AI4M/leandojo-informalized, 31,127 pairs), Lean-filtered vs unfiltered.
+2
+Control: the same recipe on no extra data and on a matched-size non-Lean natural-language math corpus.
+3
+Recipe: a 2026 base model, every hyperparameter recorded, low learning rate or replay, at least 2 seeds.
+A fully reported negative result, plus a check that makes the next run interpretable.
+Thank you · Questions?
+Release path (proposed)
+Written co-author approval of the 2024 internship results → Stanford Digital Repository deposit → TMLR submission. Venue not final; confirm the corpus license first.
+--- Speaker notes ---
+[Target 0:45] Next steps: one controlled run, then the release path. Then questions.
+Say: The next experiment closes the holes the 2024 runs left open. Data: the public Steps-DSM corpus, AI4M/leandojo-informalized on Hugging Face (31,127 pairs, informalized by DeepSeekMath-7B, so no Claude outputs), with the Lean-checked round-trip filter applied, comparing filtered against unfiltered pairs and reporting the yield. Control: the same recipe on no extra data and on a matched-size natural-language math corpus without Lean-derived text. Recipe: a 2026 base model, every hyperparameter recorded, a low learning rate or replay to limit forgetting, and at least two seeds.
+License caveat: the Hugging Face dataset card for AI4M/leandojo-informalized (checked 2026-11-29) leaves the license field empty ("More Information Needed"), so call it public and non-Claude, not license-clean, until the license is confirmed.
+Release path (proposed, not yet decided): written approval from Soonho Kong and Zhizhen Qin for the 2024 internship results, then a Stanford Digital Repository deposit, then a TMLR submission. The venue is not final; nothing is submitted or posted until approval.
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §6 (controlled-run requirements); brando90/lean4ai experiments/lean2agi_tmlr_2026/qa.md; https://huggingface.co/datasets/AI4M/leandojo-informalized. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 13 ===
+
+Main Takeaways
+BACKUP · 1/5
+Four claims the evidence on the next slides backs: 116-test breakdown, Llama3-8B, round-trip filter
+1 · Headline claim
+Training on informalized Lean proofs did not improve natural-language math as tested.
+0 of 116 gains survive Bonferroni; 5 losses do.
+2 · Mechanism
+Fine-tuning lowered MATH and GSM8K, and the learning rate alone moves MATH by several points.
+A compile rate hides unfaithful text: 94.5% of mismatched ProofNet gold compiles.
+3 · Implication
+Filter training text with a Lean-checked round trip (167 of 200 pass in a pilot).
+Require a matched non-Lean control before claiming transfer.
+4 · Boundary
+Not proven false in general.
+No run yet combines a matched control, Lean-filtered data, recorded hyperparameters, ≥ 2 seeds and a 2026 base model.
+As tested, a negative result; as a general claim, still open.
+--- Speaker notes ---
+[Backup 1/5] Main takeaways, for Q&A or a short pitch.
+1. Headline: as tested, training on informalized Lean proofs did not improve natural-language math in large language models (LLMs): 0 of 116 paired comparisons show a Bonferroni-significant gain (|z| > 3.52), and 5 show a significant loss. Evidence: backup 2/5 (Table 3).
+2. Mechanism (interpretation; no cause was isolated with a control): Qwen2-1.5B MATH fell on all four corpora and GSM8K fell on two; the learning rate alone moved MATH from 11.2% to 6.2% or 15.6% when training InternLM2.5-1.8B on the MATH test set; and a compile check accepts 94.5% of ProofNet gold statements taken from a different task, so compile rates cannot certify informalization fidelity. Evidence: backup 3/5 and 4/5.
+3. Implication: filter training text with the Lean-checked round trip (167 of 200 = 83.5%, Wilson 95% 77.7–88.0%, on a Mathlib pilot; a lower bound) and require a matched non-Lean natural-language math control before claiming transfer.
+4. Boundary condition: not proven false in general. No run yet combines a matched non-Lean control at equal tokens, Lean-filtered vs unfiltered data, a recorded recipe with low learning rate or replay, at least 2 seeds, and a 2026 base model. Draft §6: "Without (i), the negative result cannot be separated from a bad recipe."
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §1, §5.1–5.5, §6, Table 3, Table 8, App. B, App. G; brando90/lean4ai experiments/RESULTS.md. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 14 ===
+
+BACKUP · 2/5
+All 116 Comparisons: No Gain Survives Correction
+Each fine-tuned model vs its own base; nominal |z| > 1.96, Bonferroni |z| > 3.52 for 116 tests
+4 nominal gains is fewer than the ~5.8 chance predicts; all 5 surviving effects are losses.
+Model | Corpus | Tests | Nominal gains | Nominal losses | Not significant | Bonferroni gains | Bonferroni losses
+Qwen2-1.5B | LW-Opus | 18 | 1 | 1 | 16 | 0 | 1
+Qwen2-1.5B | Mathlib-Opus | 18 | 1 | 3 | 14 | 0 | 2
+Qwen2-1.5B | All-Sonnet | 18 | 1 | 4 | 13 | 0 | 1
+Qwen2-1.5B | Steps-DSM | 18 | 0 | 1 | 17 | 0 | 0
+Llama3.1-8B | LW-Opus | 15 | 0 | 0 | 15 | 0 | 0
+Llama3.1-8B | All-Sonnet | 15 | 0 | 1 | 14 | 0 | 1
+Llama3.1-8B | Steps-DSM | 14 | 1 | 0 | 13 | 0 | 0
+All |  | 116 | 4 | 10 | 102 | 0 | 5
+Combined draft (Nov 2, 2026), §5.1, Table 3. Bonferroni columns tallied from the five surviving losses listed in §5.1.
+--- Speaker notes ---
+[Backup 2/5] Core backing result 1: the full 116-comparison breakdown (draft Table 3).
+Per row (tests / nominal up / nominal down / not significant): Qwen2-1.5B LW-Opus 18/1/1/16; Mathlib-Opus 18/1/3/14; All-Sonnet 18/1/4/13; Steps-DSM 18/0/1/17; Llama3.1-8B LW-Opus 15/0/0/15; All-Sonnet 15/0/1/14; Steps-DSM 14/1/0/13; all 116/4/10/102.
+Bonferroni |z| > 3.52 for 116 comparisons: 0 gains survive; 5 losses survive: Qwen2-1.5B MATH on LW-Opus, Mathlib-Opus and All-Sonnet; Qwen2-1.5B GSM8K on Mathlib-Opus; Llama3.1-8B MATH on All-Sonnet. Per-row Bonferroni columns are tallied from that list.
+Chance: 116 x 0.05 = about 5.8 nominal hits expected. Caveat: z uses combined standard errors and ignores training variance; no seed was repeated (draft §7).
+Source: lean2agi_draft.pdf (Nov 2, 2026) §5.1, Table 3. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 15 ===
+
+A Fragile Gain, and a Learning Rate That Moves MATH
+Left: Llama3-8B on Steps-DSM, MATH-500 accuracy (%). Right: learning-rate controls
+Learning rate alone
+InternLM2.5-1.8B trained on the MATH test set (MATH-500 subset):
+untrained 11.2% · 5e-5 6.2%
+5e-6 12.2% · 5e-7 15.6% · 5e-8 14.8%
+DeepSeek-Coder-7B at 5e-5:
+8.74% → 0.04%
+So any gain needs a matched no-Lean control to count.
+Combined draft (Nov 2, 2026), §5.2, Table 8, App. B. MATH-500: 71, 103, 70, 81 of 500; full FT lr ≈ 1e-7; Llama3-8B-Instruct 32.8%. Putnam fell 9 → 2 of 263 at 1.0 epoch.
+BACKUP · 3/5
+QLoRA vs base: z = 2.67, nominal only · full fine-tuning (FT): neither significant
+14.2
+Base model
+20.6
+QLoRA
+14.0
+Full FT, 0.56 ep
+16.2
+Full FT, 1.0 ep
+--- Speaker notes ---
+[Backup 3/5] Core backing result 2: the largest gain was fragile, and the recipe alone moves MATH.
+Left: Llama3-8B on Steps-DSM, MATH-500. Base 14.2% (71/500). Collaborator QLoRA (quantized low-rank adapters) checkpoint 20.6% (103/500), +6.40 points, z = 2.67, nominal only. Our full fine-tuning (FT) on the same data at learning rate about 1e-7: 14.0% (70/500) at 0.56 epochs, 16.2% (81/500) at 1.0 epoch; neither significant. Putnam fell 9 to 2 of 263 at 1.0 epoch (z = -2.13). Llama3-8B-Instruct scores 32.8% with the same script.
+Right: InternLM2.5-1.8B trained on the MATH test set itself (an upper-bound control), MATH-500 subset: untrained 11.2%, 5e-5 6.2%, 5e-6 12.2%, 5e-7 15.6%, 5e-8 14.8%. DeepSeek-Coder-7B at the default 5e-5: 8.74% to 0.04%. The draft calls the sweep model InternLM-1.8B (§5.2, App. B); confirm it is the same checkpoint as InternLM2.5-1.8B (§4) before publishing.
+Interpretation (labelled): without a matched no-Lean control, a learning-rate or recipe effect cannot be separated from a Lean effect.
+Source: lean2agi_draft.pdf (Nov 2, 2026) §5.2, Table 8, App. B. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
+=== Slide 16 ===
+
+Lean Round Trip: 167 of 200 Pass; Compiling Proves Little
+200-pair Mathlib pilot: re-formalize the text blind, then check equivalence in Lean v4.35.0
+Compile ≠ fidelity
+94.5%
+of ProofNet gold statements from a different task still compile (99.1% on MiniF2F); exact match with gold ≤ 0.3% at pass@1.
+Model reading is looser
+An earlier model-reading audit judged 196 of 200 statements faithful; the Lean check passes 167.
+Combined draft (Nov 2, 2026), §5.5, Fig. 3, App. G. Compile vs fidelity: brando90/lean4ai experiments/RESULTS.md (not in the draft PDF).
+83.5% pass (Wilson 95% 77.7–88.0%), a lower bound; not yet used on training data.
+BACKUP · 4/5
+■ round-trips (167)   ■ not shown equivalent (33)
+Definitionally equal (tier 1)
+116
+Equivalent by aesop / simp_all (tier 2)
+51
+Compiles, equivalence not proved
+29
+Time limit
+3
+Does not compile
+1
+--- Speaker notes ---
+[Backup 4/5] Core backing result 3: fidelity can be checked in Lean, and a compile rate cannot do it.
+Pilot: 200 Mathlib pairs. A model re-formalizes the natural-language text without seeing the original Lean statement; Lean v4.35.0 with Mathlib v4.35.0 then checks the pair. Tier 1: the two statement types are definitionally equal (116). Tier 2: Lean proves original iff re-formalized with aesop or simp_all (51). Of the other 33: 29 compile but equivalence was not proved, 3 hit a time limit, 1 does not compile after the repair round. 167 of 200 = 83.5%, Wilson 95% interval 77.7–88.0%; a lower bound, since unproved equivalences may still be true.
+Bucket names follow draft §5.5 and Fig. 3 exactly (not "syntax fail" or "mismatch").
+Model reading: an earlier model-reading audit judged 196 of 200 statements faithful (and 189 proofs faithful); the Lean check is stricter.
+Compile vs fidelity (Lean-checked; brando90/agi4lean experiments/03_passk_small_models, reported in brando90/lean4ai experiments/RESULTS.md, not in the draft PDF): the compile pipeline accepts 94.5% of ProofNet gold statements taken from a different task (99.1% on MiniF2F), while exact match with gold is at most 0.3% at pass@1.
+Draft §1: "We had not run this check on the corpora used for fine-tuning."
+Sources: lean2agi_draft.pdf (Nov 2, 2026) §1, §3, §5.5, Fig. 3, App. G; brando90/lean4ai experiments/RESULTS.md.
+
+=== Slide 17 ===
+
+Related Work, and What Is New Here
+BACKUP · 5/5
+Four streams from the draft’s Introduction and Related Work (§1–2), and this paper’s contribution
+Citations as given in the combined draft (Nov 2, 2026), §1–2 and references (pp. 10–12); full lists in speaker notes.
+Lean data for provers
+LeanDojo (Yang et al., 2023); Lean Workbook (Ying et al., 2024); DeepSeek-Prover (Xin et al., 2024); Lean-STaR (Lin et al., 2024); Draft, Sketch and Prove (Jiang et al., 2023b).
+Informalization
+Autoformalization (Wu et al., 2022; Azerbayev et al., 2023); Herald (Gao et al., 2024); data quality (Lu et al., 2024; Chan et al., 2025; Obbad et al., 2024); back-translation (Sennrich et al., 2016).
+Math data for reasoning
+Web math (Paster et al., 2024); math pretraining (Azerbayev et al., 2024; Shao et al., 2024); synthetic instruction data (Yu et al., 2024; Yue et al., 2024); textbook-quality data (Gunasekar et al., 2023).
+Forgetting and recipes
+Narrow fine-tuning can erase capabilities (Kirkpatrick et al., 2017); low-rank adaptation limits weight change (Hu et al., 2022; Dettmers et al., 2023).
+Draft §2: “These works use natural language to help Lean. We ask the reverse.”
+What is new here
+1. The reverse question: does Lean help natural-language math? Prior work uses language to help Lean.
+2. Every run reported: 116 paired comparisons, Bonferroni-corrected.
+3. A Lean-checked round-trip fidelity filter, stricter than model reading and unlike a compile rate.
+4. A concrete recipe for a controlled next run.
+--- Speaker notes ---
+[Backup 5/5] Related work and novelty. Every citation below is copied from the combined draft (Nov 2, 2026), §1–2; none added.
+Lean data for provers: LeanDojo (Yang et al., 2023); miniF2F, ProofNet, PutnamBench (Zheng et al., 2022; Azerbayev et al., 2023; Tsoukalas et al., 2024); Lean Workbook, DeepSeek-Prover, Kimina-Prover (Ying et al., 2024; Xin et al., 2024; Wang et al., 2025); Lean-STaR (Lin et al., 2024); Draft, Sketch and Prove (Jiang et al., 2023b). Draft: "These works use natural language to help Lean. We ask the reverse: whether Lean helps natural-language math."
+Informalization and autoformalization: Wu et al., 2022; Azerbayev et al., 2023; Herald (Gao et al., 2024); data quality and selection (Lu et al., 2024; Chan et al., 2025; Obbad et al., 2024); back-translation (Sennrich et al., 2016): "our informalization is a back-translation from Lean." The introduction also cites Lean 4 (de Moura & Ullrich, 2021) and Mathlib (The mathlib Community, 2019).
+Math data for natural-language reasoning: web math (Paster et al., 2024); math pretraining (Azerbayev et al., 2024; Shao et al., 2024); synthetic or rewritten instruction data (Yu et al., 2024; Yue et al., 2024); textbook-quality data (Gunasekar et al., 2023). Draft: "Our corpora are far smaller than these and come from a narrow source."
+Forgetting and fine-tuning recipes: Kirkpatrick et al., 2017; LoRA (Hu et al., 2022); QLoRA (Dettmers et al., 2023), "one reason QLoRA and full fine-tuning can behave differently in our results."
+Novelty in the paper's own terms: (1) tests the reverse direction, whether Lean helps natural-language math; (2) reports every run, including negatives, over 116 comparisons with Bonferroni correction (0 gains, 5 losses survive); (3) a Lean-checked round-trip fidelity filter (blind re-formalization plus Lean equivalence), stricter than model reading, whereas compile rates accept 94.5% of mismatched ProofNet gold; (4) states what a controlled next run needs (draft §6).
+Source: lean2agi_draft.pdf (Nov 2, 2026) §1, §2, §6, references pp. 10–12. PRIVATE DRAFT: internship results pending written approval from Soonho Kong and Zhizhen Qin.
+
