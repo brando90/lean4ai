@@ -34,7 +34,7 @@ FONT = "Helvetica Neue"
 REPO_URL = "https://github.com/brando90/lean4ai"
 PAPER_URL = f"{REPO_URL}/blob/main/latex_paper/lean2agi_tmlr_2026/00_main_arxiv.pdf"
 RESULTS_URL = f"{REPO_URL}/blob/main/experiments/RESULTS.md"
-COMMIT_SHA = "0ca10de"
+COMMIT_SHA = "main"
 
 
 def _set_notes(slide, text: str) -> None:
@@ -222,7 +222,7 @@ def build_slide_01(prs: Presentation) -> None:
     _add_rect(s, 0.85, 5.05, 11.6, 1.35, CARD_BG, border=BORDER, border_pt=1.0, rounded=True)
     _add_bullets(s, 1.05, 5.18, 11.2, 1.10, [
         ("Target publication path (locked 11-27-2026):", "Stanford Library technical report first, then Transactions on Machine Learning Research (TMLR)."),
-        ("Public repository & verified paper:", "github.com/brando90/lean4ai  (latex_paper/lean2agi_tmlr_2026/, commit 0ca10de; 10 main + 5 backup slides)."),
+        ("Public repository & verified paper:", "github.com/brando90/lean4ai  (latex_paper/lean2agi_tmlr_2026/, main branch; 10 main + 5 backup slides)."),
         ("Evidence discipline:", "Every metric labeled Lean-checked, benchmark score, or reading; no differential testing (no DT) in public runs."),
     ], size=11.5, space_after=4.0, lead_color=CRIMSON)
 
@@ -232,7 +232,7 @@ Confirmed authors (locked 11-27-2026): Brando Miranda (first author, Stanford Un
 Pending invitations (omitted from author block until confirmed): Joseph Rotella (Northeastern University), Leonardo de Moura.
 CS 197 student authorship vs. acknowledgment remains an open decision; standalone CS 197 paper (latex_paper/lean4agi_cs197/) lists Brando Miranda senior/last and targets Stanford Library.
 Privacy boundary: 2024 AWS internship benchmark scores and proprietary 8B model tables remain withheld pending written approval from Soonho Kong and Zhizhen Qin.
-Sources: {PAPER_URL} (commit {COMMIT_SHA}), {RESULTS_URL}, {REPO_URL}/blob/main/experiments/lean2agi_tmlr_2026/qa.md.""")
+Sources: {PAPER_URL} ({COMMIT_SHA}), {RESULTS_URL}, {REPO_URL}/blob/main/experiments/lean2agi_tmlr_2026/qa.md.""")
 
 
 def build_slide_02(prs: Presentation) -> None:
@@ -242,7 +242,7 @@ def build_slide_02(prs: Presentation) -> None:
         "Prior informalization pipelines lack verified semantic\nfidelity and rely on stale or compile-only checks",
         "Informalization = converting Lean 4 proofs to natural-language problem-solution text. No differential testing (no DT).",
         "THE PROBLEM",
-        "Sources: brando90/agi4lean (experiments/03_passk_small_models, Lean-checked); lean4ai experiments/lean_to_nl_modern_pilot_2026/; RESULTS.md (commit 0ca10de).",
+        "Sources: brando90/agi4lean (experiments/03_passk_small_models, Lean-checked); lean4ai experiments/lean_to_nl_modern_pilot_2026/; RESULTS.md (main).",
         "Takeaway: Lean compilation checks syntax and types, not translation equivalence; modern Mathlib also drifted 18.3% from 2023 names."
     )
 
@@ -287,7 +287,7 @@ def build_slide_03(prs: Presentation) -> None:
         "Headline result: compile rates reach 99.5% trivially,\nwhile round-trip Lean filtering keeps 83.5% (167/200)",
         "All public 2026 measurements are Lean-checked with no differential testing (no DT). Downstream fine-tuning on survivors not yet run.",
         "HEADLINE RESULT",
-        "Sources: brando90/agi4lean (03_passk_small_models); lean4ai experiments/qwen3_repro_2026_11_01/ & lean_to_nl_modern_pilot_2026/ (commit 0ca10de).",
+        "Sources: brando90/agi4lean (03_passk_small_models); lean4ai experiments/qwen3_repro_2026_11_01/ & lean_to_nl_modern_pilot_2026/ (main).",
         "Takeaway: Round-trip Lean verification yields 83.5% survival (an automated fidelity proxy pending human audit); 2024 fine-tuning claims remain withheld."
     )
 
@@ -316,13 +316,13 @@ def build_slide_04(prs: Presentation) -> None:
         "Method: blind re-formalization with file context\nand Lean 4 equivalence checking",
         "Replaces prose reading and compile-only checks with machine-checked statement equivalence in Mathlib v4.35.0 (no DT).",
         "METHOD",
-        "Sources: latex_paper/lean2agi_tmlr_2026/sections/method.tex; experiments/lean_to_nl_modern_pilot_2026/file_context_roundtrip/README.md (commit 0ca10de).",
-        "Takeaway: Requiring blind re-formalization plus definitional or tactic equivalence turns statement fidelity into a Lean-checked gate."
+        "Sources: latex_paper/lean2agi_tmlr_2026/sections/method.tex; experiments/lean_to_nl_modern_pilot_2026/file_context_roundtrip/README.md (main).",
+        "Takeaway: Blind re-formalization + Lean equivalence builds a machine-checked survival gate (fidelity proxy)."
     )
 
     steps = [
         ("1 · File-context informalization",
-         "Input: Mathlib v4.35.0 theorem + compact file extract (open namespaces, variable binders, local defs).\nOutput: natural-language statement + proof; strict no-Lean-code rule.",
+         "Input: Mathlib v4.35.0 theorem + short file extract (open namespaces, variable binders, local defs).\nOutput: natural-language statement + proof; strict no-Lean-code rule.",
          CHARCOAL, CARD_BG),
         ("2 · Blind re-formalization",
          "A second model sees ONLY the natural-language statement and file extract (never the original Lean theorem).\nIf compilation fails, one compiler-error repair round is allowed.",
@@ -343,16 +343,16 @@ def build_slide_04(prs: Presentation) -> None:
     _add_rect(s, 0.55, 4.28, 12.23, 1.98, WHITE, border=BORDER, border_pt=1.0, rounded=True)
     _add_text(s, 0.78, 4.40, 11.8, 0.32, "What counts as causal evidence for downstream natural-language math gain (missing from 2024 runs)", size=12.8, bold=True, color=CRIMSON)
     _add_bullets(s, 0.78, 4.78, 11.8, 1.40, [
-        ("Matched controls & seeds:", "Identical optimization recipe across >= 2 seeds (e.g., 42, 43, 44) beating BOTH the untouched base model and a matched-size natural-language math corpus."),
+        ("Matched controls & seeds:", "Identical optimization recipe across >= 2 seeds (e.g., 42, 43, 44) beating BOTH the unmodified base model and a matched-size natural-language math corpus."),
         ("Direct corpus filtering:", "The Lean-checked round-trip filter must be applied directly to the training text used for fine-tuning (not only a 200-item pilot)."),
         ("License & toolchain hygiene:", "Claude-informalized corpora require a terms check (banned for Amazon model training 01-09-2025); public candidate is AI4M/leandojo-informalized or modern Mathlib."),
     ], size=11.0, space_after=4.5, lead_color=CHARCOAL)
 
     _set_notes(s, f"""Method — Lean-Checked Round-Trip Fidelity Filter.
-Step 1: Writer receives the Lean declaration, source proof, and compact file context extract (covering opens, variables, local definitions) so missing context does not force guessing. Early 2024 prompts leaked Lean syntax until explicitly forbidden; prompts were not systematically tuned.
+Step 1: Writer receives the Lean declaration, source proof, and short file context extract (covering opens, variables, local definitions) so missing context does not force guessing. Early 2024 prompts leaked Lean syntax until explicitly forbidden; prompts were not systematically tuned.
 Step 2: An independent model (without seeing the original Lean statement) writes a new Lean 4 statement from the English text + file extract, with at most 1 compiler-error repair round.
 Step 3: Lean 4 checks equivalence in Mathlib v4.35.0: Tier 1 = definitional equality; Tier 2 = automated equivalence via aesop or simp_all. Round-trip survival is an automated fidelity proxy pending human audit (weak automation can miss true paraphrases, while shared Mathlib names can hide an English definition error, as in survivor p167); proof steps are not checked.
-Downstream evidence criteria: matched no-Lean natural-language control + untouched base + recorded hyperparameters + multiple seeds + license-clean data.
+Downstream evidence criteria: matched no-Lean natural-language control + unmodified base + recorded hyperparameters + multiple seeds + license-clean data.
 Sources: {PAPER_URL}, {REPO_URL}/blob/main/experiments/lean_to_nl_modern_pilot_2026/file_context_roundtrip/README.md.""")
 
 
@@ -363,7 +363,7 @@ def build_slide_05(prs: Presentation) -> None:
         "Result 1: ProofNet-v3 compile pass@100 reaches 0.967–0.995,\nproving syntax type-checking rather than semantic fidelity",
         "183 test tasks (UDACA/proofnet-v3-lean4), N = 100 samples/task, T = 0.7, top-p = 0.95, Lean 4.15 + Mathlib (Lean-checked, no DT).",
         "RESULT · COMPILE",
-        "Sources: experiments/qwen3_repro_2026_11_01/README.md; experiments/RESULTS.md; brando90/agi4lean 03_passk_small_models/ (commit 0ca10de).",
+        "Sources: experiments/qwen3_repro_2026_11_01/README.md; experiments/RESULTS.md; brando90/agi4lean 03_passk_small_models/ (main).",
         "Takeaway: Near-ceiling ProofNet compile pass@100 reflects Lean type-checking leniency (mismatched gold compiles 94.5%), not math gain."
     )
 
@@ -411,7 +411,7 @@ def build_slide_06(prs: Presentation) -> None:
         "Result 2: Lean-checked round-trip filtering retains\n167 of 200 modern Mathlib v4.35.0 statements (83.5%)",
         "95% Wilson confidence interval [77.7%, 88.0%], p-val = n/a (Lean-checked, no DT). Automated fidelity proxy pending human audit.",
         "RESULT · FIDELITY",
-        "Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; file_context_roundtrip/README.md; RESULTS.md (commit 0ca10de).",
+        "Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; file_context_roundtrip/README.md; RESULTS.md (main).",
         "Takeaway: Adding surrounding file context and Lean equivalence verification yields 83.5% round-trip survival (fidelity proxy), replacing LLM readings."
     )
 
@@ -421,7 +421,7 @@ def build_slide_06(prs: Presentation) -> None:
     _add_text(s, 7.98, 1.68, 4.60, 0.34, "Pilot findings, superseded reading & limits", size=12.8, bold=True, color=CHARCOAL)
     _add_bullets(s, 7.98, 2.08, 4.60, 4.02, [
         ("Compile pre-filter:", "245/299 stratified Mathlib v4.35.0 candidates (81.9%) compiled with sorry; the first 200 formed the pilot."),
-        ("File context fixes omissions:", "Without surrounding file context, 157/200 pairs carried uncertainty flags; compact extracts supply needed opens and defs."),
+        ("File context fixes omissions:", "Without surrounding file context, 157/200 pairs carried uncertainty flags; short extracts supply needed opens and defs."),
         ("Supersedes LLM reading:", "An earlier model reading judged 196/200 statements OK (189/200 proofs OK); replaced by this Lean check."),
         ("Two-sided filter limits:", "29 unproved cases may reflect weak tactics (aesop/simp_all), while named Mathlib predicates can hide prose errors (e.g., p167)."),
         ("What is NOT verified yet:", "No check on informal proof text, no human audit yet, and no fine-tuning run on the 167 survivors."),
@@ -429,7 +429,7 @@ def build_slide_06(prs: Presentation) -> None:
 
     _set_notes(s, f"""Result 2 — Modern Mathlib v4.35.0 Round-Trip Fidelity Pilot.
 Stratified sample across 27 Mathlib areas (3-30 source lines, seed 2349, theorems unseen in 2023 LeanDojo Benchmark 4): 245/299 (81.9%) compiled with sorry; first 200 compiling declarations used.
-Round-trip with compact file context (Lean v4.35.0, no DT):
+Round-trip with short file context (Lean v4.35.0, no DT):
 - Tier 1 (definitional equality): 116/200 (58.0%)
 - Tier 2 (aesop/simp_all equivalence): 51/200 (25.5%)
 - Total surviving: 167/200 = 83.5%, 95% Wilson CI [77.7%, 88.0%], p-val=n/a.
@@ -447,7 +447,7 @@ def build_slide_07(prs: Presentation) -> None:
         "Result 3: 18.3% of 2023 LeanDojo theorem names are gone\nin Mathlib v4.35.0, and 69.6% of v4.35.0 is unseen",
         "50,021 legacy Hugging Face rows (50,020 distinct; Lean v4.2.0-rc4) vs. 264,717 Mathlib v4.35.0 theorems (Benchmark 4).",
         "RESULT · STALENESS",
-        "Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; audit_summary.json; mathlib_v4.35.0_totals.txt (commit 0ca10de).",
+        "Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; audit_summary.json; mathlib_v4.35.0_totals.txt (main).",
         "Takeaway: Sample new informalization corpora directly from current Mathlib v4.35.0+ rather than 2023 LeanDojo dumps."
     )
 
@@ -480,7 +480,7 @@ def build_slide_08(prs: Presentation) -> None:
         "Historical Stanford CS 197 runs: small-sample category\ntables and one preliminary QLoRA pilot (kept separate)",
         "Computer Science 197 (CS 197) = Stanford research course. Benchmark scores are answer accuracy against a key (no Lean check, no DT).",
         "HISTORICAL",
-        "Sources: latex_paper/lean4agi_cs197/; experiments/lean2agi_tmlr_2026/qa.md & mega_prompt.md (commit 0ca10de).",
+        "Sources: latex_paper/lean4agi_cs197/; experiments/lean2agi_tmlr_2026/qa.md & mega_prompt.md (main).",
         "Takeaway: Historical CS 197 studies are small-sample or preliminary and cannot substitute for a controlled scaling experiment."
     )
 
@@ -517,7 +517,7 @@ def build_slide_09(prs: Presentation) -> None:
         "Withheld 2024 industry runs and structural confounds\nblock positive causal claims in the public record",
         "All 2024 industry internship scores remain out of this public repository until Soonho Kong and Zhizhen Qin approve release in writing.",
         "WITHHELD & LIMITS",
-        "Sources: latex_paper/lean2agi_tmlr_2026/sections/experiments.tex & limitations.tex; experiments/RESULTS.md (commit 0ca10de).",
+        "Sources: latex_paper/lean2agi_tmlr_2026/sections/experiments.tex & limitations.tex; experiments/RESULTS.md (main).",
         "Takeaway: Without a matched no-Lean control, recorded hyperparameters, and corpus filtering, 2024 runs do not isolate a data effect."
     )
 
@@ -563,10 +563,10 @@ def build_slide_10(prs: Presentation) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     _add_chrome(
         s,
-        "Synthesis & next steps: publish honest fidelity bounds,\nsecure clearances, and run one license-clean control",
+        "Synthesis & next steps: publish honest fidelity proxies,\nsecure clearances, and run one license-clean control",
         "Publication order locked 11-27-2026: Stanford Library technical reports first, then TMLR for the joint paper only.",
         "SYNTHESIS & NEXT STEPS",
-        "Sources: latex_paper/lean2agi_tmlr_2026/; experiments/lean2agi_tmlr_2026/qa.md; experiments/pantograph_sft_scaling_2026/ (commit 0ca10de).",
+        "Sources: latex_paper/lean2agi_tmlr_2026/; experiments/lean2agi_tmlr_2026/qa.md; experiments/pantograph_sft_scaling_2026/ (main).",
         None
     )
 
@@ -575,7 +575,7 @@ def build_slide_10(prs: Presentation) -> None:
     _add_text(s, 0.76, 1.66, 5.55, 0.30, "What the public evidence supports today", size=12.6, bold=True, color=GREEN)
     _add_bullets(s, 0.76, 1.98, 5.55, 1.48, [
         ("Compile ≠ faithful:", "Mismatched ProofNet gold compiles 94.5%; Qwen3-8B hits 0.995 pass@100."),
-        ("Round-trip filter works:", "167/200 (83.5% [77.7%, 88.0%]) Mathlib v4.35.0 statements survive."),
+        ("Round-trip survival:", "167/200 (83.5% [77.7%, 88.0%]) Mathlib v4.35.0 statements survive (automated fidelity proxy)."),
         ("Dual LaTeX & PDFs ready:", "latex_paper/lean2agi_tmlr_2026/ compiles TMLR, arXiv, and Stanford Portable Document Format (PDF) drafts."),
     ], size=10.5, space_after=3.5, lead_color=GREEN)
 
@@ -616,7 +616,7 @@ def build_slide_10(prs: Presentation) -> None:
     _add_text(s, 0.55, 6.32, 12.23, 0.42, "Thank you — Questions?   |   github.com/brando90/lean4ai", size=14.5, bold=True, color=CRIMSON, align=PP_ALIGN.CENTER)
 
     _set_notes(s, f"""Synthesis & Next Steps.
-Verified today: compile rates fail as a fidelity signal (94.5% mismatched compile); Lean-checked round-trip filter retains 167/200 (83.5% [77.7%, 88.0%]) modern Mathlib v4.35.0 statements; public modular LaTeX and PDFs committed at 0ca10de.
+Verified today: compile rates fail as a fidelity signal (94.5% mismatched compile); Lean-checked round-trip filter retains 167/200 (83.5% [77.7%, 88.0%]) survival on modern Mathlib v4.35.0 statements; public modular LaTeX and PDFs updated on main.
 Open: written AWS table approval; Joseph Rotella and Leonardo de Moura confirmations; CS 197 student authorship decision; human audit and controlled downstream training on license-clean corpora (AI4M/leandojo-informalized or filtered Mathlib v4.35.0, seeds 42/43/44, no-Lean NL math control).
 Separate Pantograph SFT scaling study (experiments/pantograph_sft_scaling_2026/) remains unstarted (~318 A100 hours).
 Sources: {PAPER_URL}, {REPO_URL}/blob/main/experiments/lean2agi_tmlr_2026/qa.md.""")
@@ -626,10 +626,10 @@ def build_slide_11(prs: Presentation) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     _add_chrome(
         s,
-        "Backup summary: compile checks miss translation errors;\nround-trip Lean filtering preserves 83.5% of modern statements",
+        "Backup summary: compile checks miss translation errors;\nround-trip Lean filtering retains 83.5% survival",
         "Executive takeaways from the public joint Lean-to-natural-language paper (details in BACKUP · 2/5 through BACKUP · 4/5).",
         "BACKUP · 1/5",
-        "Sources: latex_paper/lean2agi_tmlr_2026/ (commit 0ca10de); experiments/RESULTS.md. CI = confidence interval; DT = differential testing.",
+        "Sources: latex_paper/lean2agi_tmlr_2026/ (main); experiments/RESULTS.md. CI = confidence interval; DT = differential testing.",
         "Bottom line: Replace compile-only heuristics with Lean-checked round-trip equivalence and controlled, license-clean ablations."
     )
 
@@ -638,10 +638,10 @@ def build_slide_11(prs: Presentation) -> None:
          "Public 2024–2026 evidence does not establish that informalized Lean training improves natural-language math; compile checks fail as a fidelity proxy (94.5% mismatched compile, BACKUP · 2/5).",
          CRIMSON),
         ("2 · Mechanism & staleness",
-         "Because Lean type-checking accepts unrelated statements and 18.3% of 2023 Hugging Face formal rows (9,129/50,020 distinct names) vanished by Mathlib v4.35.0, legacy dumps add drift and noise (BACKUP · 3/5).",
+         "Because Lean type-checking accepts unrelated statements and 18.3% of 2023 Hugging Face formal rows (9,130/50,021 rows; 9,129/50,020 distinct names) vanished by Mathlib v4.35.0, legacy dumps add drift and noise (BACKUP · 3/5).",
          CHARCOAL),
         ("3 · Mitigation (round-trip filter)",
-         "Supplying compact file context, blindly re-formalizing natural language into Lean 4, and proving definitional or automated equivalence retains 167/200 (83.5%, 95% Wilson CI [77.7%, 88.0%], Lean-checked, no DT; BACKUP · 3/5).",
+         "Supplying short file context, blindly re-formalizing natural language into Lean 4, and proving definitional or automated equivalence retains 167/200 (83.5%, 95% Wilson CI [77.7%, 88.0%], Lean-checked, no DT; BACKUP · 3/5).",
          GREEN),
         ("4 · Boundary conditions",
          "Round-trip survival is a statement-only automated fidelity proxy (no human audit, proof check, or supervised fine-tuning yet); 2024 Amazon Web Services (AWS) scores remain withheld without no-Lean controls (BACKUP · 4/5).",
@@ -671,7 +671,7 @@ def build_slide_12(prs: Presentation) -> None:
         "Result 1: compile pass@100 reaches 0.967–0.995 on ProofNet-v3\nwhile mismatched gold statements compile 94.5% of the time",
         "All numbers Lean-checked with no differential testing (no DT). Higher pass@k = more compiling outputs, NOT translation accuracy.",
         "BACKUP · 2/5",
-        "Sources: experiments/qwen3_repro_2026_11_01/README.md; experiments/RESULTS.md; brando90/agi4lean 03_passk_small_models/ (commit 0ca10de).",
+        "Sources: experiments/qwen3_repro_2026_11_01/README.md; experiments/RESULTS.md; brando90/agi4lean 03_passk_small_models/ (main).",
         "Bottom line: Syntax/type compilation saturates near 1.0 by k=100 while pass@1 exact match against true gold stays <= 0.3%."
     )
 
@@ -721,7 +721,7 @@ def build_slide_13(prs: Presentation) -> None:
         "Result 2: Lean-checked round-trip filtering keeps 167/200 (83.5%)\nmodern Mathlib statements; 18.3% of 2023 names vanished",
         "All checks in Lean / Mathlib v4.35.0 (Lean-checked, no differential testing [no DT]). Survival is an automated fidelity proxy pending human audit.",
         "BACKUP · 3/5",
-        "Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; file_context_roundtrip/README.md; RESULTS.md (commit 0ca10de).",
+        "Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; file_context_roundtrip/README.md; RESULTS.md (main).",
         "Bottom line: File-context informalization + blind Lean equivalence checks yield 83.5% [77.7%, 88.0%] round-trip survival on unseen v4.35.0 theorems."
     )
 
@@ -787,7 +787,7 @@ def build_slide_14(prs: Presentation) -> None:
         "Result 3 (boundary): CS 197 exploratory runs, withheld 2024 AWS\ntables, and requirements for a controlled study",
         "CS 197 = Stanford Computer Science 197; AWS = Amazon Web Services; no DT = no differential testing. Internal AWS scores omitted.",
         "BACKUP · 4/5",
-        "Sources: latex_paper/lean2agi_tmlr_2026/sections/experiments.tex & limitations.tex; experiments/lean2agi_tmlr_2026/qa.md (commit 0ca10de).",
+        "Sources: latex_paper/lean2agi_tmlr_2026/sections/experiments.tex & limitations.tex; experiments/lean2agi_tmlr_2026/qa.md (main).",
         "Bottom line: Neither historical CS 197 runs nor confounded withheld 2024 evaluations isolate a Lean-to-natural-language benefit."
     )
 
@@ -815,7 +815,7 @@ def build_slide_14(prs: Presentation) -> None:
     _add_rect(s, 6.83, 4.02, 5.95, 2.22, GREEN_BG, border=GREEN, border_pt=1.0, rounded=True)
     _add_text(s, 7.04, 4.14, 5.55, 0.32, "Planned design for next controlled run (not yet run)", size=12.4, bold=True, color=GREEN)
     _add_bullets(s, 7.04, 4.50, 5.55, 1.66, [
-        ("Three matched conditions:", "Untouched base vs. round-trip-filtered Lean informalizations vs. matched-size natural-language math control (QLoRA = Quantized Low-Rank Adaptation)."),
+        ("Three matched conditions:", "Unmodified base vs. round-trip-filtered Lean informalizations vs. matched-size natural-language math control (QLoRA = Quantized Low-Rank Adaptation)."),
         ("Reproducibility pins:", "Public non-Claude corpus (AI4M or Mathlib v4.35.0), recorded hyperparameters, >= 2 seeds (MMLU = Massive Multitask Language Understanding)."),
     ], size=10.2, space_after=4.5, lead_color=CHARCOAL)
 
@@ -834,7 +834,7 @@ def build_slide_15(prs: Presentation) -> None:
         "Related work & novelty: prior Lean work targets proving;\nwe test NL math transfer and add a Lean-checked fidelity filter",
         "Four literature streams from Section 2 (Related work), verified against references.bib. NL = natural language; SFT = supervised fine-tuning.",
         "BACKUP · 5/5",
-        "Sources: latex_paper/lean2agi_tmlr_2026/sections/related_work.tex, introduction.tex, and references.bib (commit 0ca10de). CI = confidence interval; no DT = no differential testing.",
+        "Sources: latex_paper/lean2agi_tmlr_2026/sections/related_work.tex, introduction.tex, and references.bib (main). CI = confidence interval; no DT = no differential testing.",
         None
     )
 
@@ -866,11 +866,11 @@ def build_slide_15(prs: Presentation) -> None:
         s, 0.76, 5.79, 11.80, 0.96,
         "(1) Honest public separation of verified 2026 Lean-checked measurements from confounded, withheld 2024 evaluations;  "
         "(2) Lean-checked compile-versus-faithful proof that ProofNet compile pass@100 (0.967–0.995) does not measure translation fidelity (94.5% mismatched compile);  "
-        "(3) Lean-checked round-trip fidelity filter on 200 modern Mathlib v4.35.0 declarations (167/200 = 83.5%, 95% Wilson CI [77.7%, 88.0%], no DT) plus 2023-vs-v4.35.0 staleness audit.",
+        "(3) Lean-checked round-trip fidelity filter on 200 modern Mathlib v4.35.0 declarations (167/200 = 83.5% survival, 95% Wilson CI [77.7%, 88.0%], fidelity proxy pending human audit, no DT) plus 2023-vs-v4.35.0 staleness audit.",
         size=10.5, color=CHARCOAL, line_spacing=1.18
     )
 
-    _set_notes(s, f"""Backup 5/5 — Related Work & Novelty (citations verified word-for-word against latex_paper/lean2agi_tmlr_2026/references.bib, commit {COMMIT_SHA}).
+    _set_notes(s, f"""Backup 5/5 — Related Work & Novelty (citations verified word-for-word against latex_paper/lean2agi_tmlr_2026/references.bib, {COMMIT_SHA}).
 Verified bibliography entries cited on slide (ACL = Association for Computational Linguistics; ICLR = International Conference on Learning Representations; NeurIPS = Conference on Neural Information Processing Systems; NeurIPS D&B = NeurIPS Datasets and Benchmarks; NMT = Neural Machine Translation):
 - de Moura & Ullrich (2021): The Lean 4 theorem prover and programming language (demoura2021lean4).
 - The mathlib Community (2019): The Lean mathematical library, arXiv:1910.09336 (mathlib2020).

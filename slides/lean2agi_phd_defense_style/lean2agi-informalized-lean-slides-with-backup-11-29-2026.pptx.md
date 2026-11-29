@@ -5,7 +5,7 @@ so the deck is readable, greppable and diffable inside Cursor. **Do not edit by 
 — edit the deck and re-run `~/agents-config/scripts/sync_slide_decks.py`.
 
 - source: `lean2agi-informalized-lean-slides-with-backup-11-29-2026.pptx`
-- source-sha256: `19ab275a37028dbd01d78f6b10c5de5a16227ca65aef491383dea628a32bad7f`
+- source-sha256: `e0a70c282b746b5c9752cb47d7c9338e304d11ec50e66deda9783419c40785b0`
 - slides: 15
 - rendered PDF: `lean2agi-informalized-lean-slides-with-backup-11-29-2026.pptx.pdf`
 - freshness gate: `.slide-sync.json` at the repo root (authoritative)
@@ -26,7 +26,7 @@ so the deck is readable, greppable and diffable inside Cursor. **Do not edit by 
 - LLMs = Large Language Models  |  Public-safe record (withheld 2024 industry scores omitted pending approval)
 
 - Target publication path (locked 11-27-2026): Stanford Library technical report first, then Transactions on Machine Learning Research (TMLR).
-- Public repository & verified paper: github.com/brando90/lean4ai  (latex_paper/lean2agi_tmlr_2026/, commit 0ca10de; 10 main + 5 backup slides).
+- Public repository & verified paper: github.com/brando90/lean4ai  (latex_paper/lean2agi_tmlr_2026/, main branch; 10 main + 5 backup slides).
 - Evidence discipline: Every metric labeled Lean-checked, benchmark score, or reading; no differential testing (no DT) in public runs.
 
 > **Speaker notes:** Title Slide — Date: 11-29-2026.
@@ -35,7 +35,7 @@ so the deck is readable, greppable and diffable inside Cursor. **Do not edit by 
 > Pending invitations (omitted from author block until confirmed): Joseph Rotella (Northeastern University), Leonardo de Moura.
 > CS 197 student authorship vs. acknowledgment remains an open decision; standalone CS 197 paper (latex_paper/lean4agi_cs197/) lists Brando Miranda senior/last and targets Stanford Library.
 > Privacy boundary: 2024 AWS internship benchmark scores and proprietary 8B model tables remain withheld pending written approval from Soonho Kong and Zhizhen Qin.
-> Sources: https://github.com/brando90/lean4ai/blob/main/latex_paper/lean2agi_tmlr_2026/00_main_arxiv.pdf (commit 0ca10de), https://github.com/brando90/lean4ai/blob/main/experiments/RESULTS.md, https://github.com/brando90/lean4ai/blob/main/experiments/lean2agi_tmlr_2026/qa.md.
+> Sources: https://github.com/brando90/lean4ai/blob/main/latex_paper/lean2agi_tmlr_2026/00_main_arxiv.pdf (main), https://github.com/brando90/lean4ai/blob/main/experiments/RESULTS.md, https://github.com/brando90/lean4ai/blob/main/experiments/lean2agi_tmlr_2026/qa.md.
 
 ## Slide 2
 
@@ -48,7 +48,7 @@ so the deck is readable, greppable and diffable inside Cursor. **Do not edit by 
 
 - Takeaway: Lean compilation checks syntax and types, not translation equivalence; modern Mathlib also drifted 18.3% from 2023 names.
 
-- Sources: brando90/agi4lean (experiments/03_passk_small_models, Lean-checked); lean4ai experiments/lean_to_nl_modern_pilot_2026/; RESULTS.md (commit 0ca10de).
+- Sources: brando90/agi4lean (experiments/03_passk_small_models, Lean-checked); lean4ai experiments/lean_to_nl_modern_pilot_2026/; RESULTS.md (main).
 
 - 94.5%  (99.1% MiniF2F)
 
@@ -89,7 +89,7 @@ so the deck is readable, greppable and diffable inside Cursor. **Do not edit by 
 
 - Takeaway: Round-trip Lean verification yields 83.5% survival (an automated fidelity proxy pending human audit); 2024 fine-tuning claims remain withheld.
 
-- Sources: brando90/agi4lean (03_passk_small_models); lean4ai experiments/qwen3_repro_2026_11_01/ & lean_to_nl_modern_pilot_2026/ (commit 0ca10de).
+- Sources: brando90/agi4lean (03_passk_small_models); lean4ai experiments/qwen3_repro_2026_11_01/ & lean_to_nl_modern_pilot_2026/ (main).
 
 - What the evidence shows & caveats
 
@@ -115,13 +115,13 @@ _(1 image on this slide)_
 
 - Replaces prose reading and compile-only checks with machine-checked statement equivalence in Mathlib v4.35.0 (no DT).
 
-- Takeaway: Requiring blind re-formalization plus definitional or tactic equivalence turns statement fidelity into a Lean-checked gate.
+- Takeaway: Blind re-formalization + Lean equivalence builds a machine-checked survival gate (fidelity proxy).
 
-- Sources: latex_paper/lean2agi_tmlr_2026/sections/method.tex; experiments/lean_to_nl_modern_pilot_2026/file_context_roundtrip/README.md (commit 0ca10de).
+- Sources: latex_paper/lean2agi_tmlr_2026/sections/method.tex; experiments/lean_to_nl_modern_pilot_2026/file_context_roundtrip/README.md (main).
 
 - 1 · File-context informalization
 
-- Input: Mathlib v4.35.0 theorem + compact file extract (open namespaces, variable binders, local defs).
+- Input: Mathlib v4.35.0 theorem + short file extract (open namespaces, variable binders, local defs).
 - Output: natural-language statement + proof; strict no-Lean-code rule.
 
 - ►
@@ -141,15 +141,15 @@ _(1 image on this slide)_
 
 - What counts as causal evidence for downstream natural-language math gain (missing from 2024 runs)
 
-- Matched controls & seeds: Identical optimization recipe across >= 2 seeds (e.g., 42, 43, 44) beating BOTH the untouched base model and a matched-size natural-language math corpus.
+- Matched controls & seeds: Identical optimization recipe across >= 2 seeds (e.g., 42, 43, 44) beating BOTH the unmodified base model and a matched-size natural-language math corpus.
 - Direct corpus filtering: The Lean-checked round-trip filter must be applied directly to the training text used for fine-tuning (not only a 200-item pilot).
 - License & toolchain hygiene: Claude-informalized corpora require a terms check (banned for Amazon model training 01-09-2025); public candidate is AI4M/leandojo-informalized or modern Mathlib.
 
 > **Speaker notes:** Method — Lean-Checked Round-Trip Fidelity Filter.
-> Step 1: Writer receives the Lean declaration, source proof, and compact file context extract (covering opens, variables, local definitions) so missing context does not force guessing. Early 2024 prompts leaked Lean syntax until explicitly forbidden; prompts were not systematically tuned.
+> Step 1: Writer receives the Lean declaration, source proof, and short file context extract (covering opens, variables, local definitions) so missing context does not force guessing. Early 2024 prompts leaked Lean syntax until explicitly forbidden; prompts were not systematically tuned.
 > Step 2: An independent model (without seeing the original Lean statement) writes a new Lean 4 statement from the English text + file extract, with at most 1 compiler-error repair round.
 > Step 3: Lean 4 checks equivalence in Mathlib v4.35.0: Tier 1 = definitional equality; Tier 2 = automated equivalence via aesop or simp_all. Round-trip survival is an automated fidelity proxy pending human audit (weak automation can miss true paraphrases, while shared Mathlib names can hide an English definition error, as in survivor p167); proof steps are not checked.
-> Downstream evidence criteria: matched no-Lean natural-language control + untouched base + recorded hyperparameters + multiple seeds + license-clean data.
+> Downstream evidence criteria: matched no-Lean natural-language control + unmodified base + recorded hyperparameters + multiple seeds + license-clean data.
 > Sources: https://github.com/brando90/lean4ai/blob/main/latex_paper/lean2agi_tmlr_2026/00_main_arxiv.pdf, https://github.com/brando90/lean4ai/blob/main/experiments/lean_to_nl_modern_pilot_2026/file_context_roundtrip/README.md.
 
 ## Slide 5
@@ -163,7 +163,7 @@ _(1 image on this slide)_
 
 - Takeaway: Near-ceiling ProofNet compile pass@100 reflects Lean type-checking leniency (mismatched gold compiles 94.5%), not math gain.
 
-- Sources: experiments/qwen3_repro_2026_11_01/README.md; experiments/RESULTS.md; brando90/agi4lean 03_passk_small_models/ (commit 0ca10de).
+- Sources: experiments/qwen3_repro_2026_11_01/README.md; experiments/RESULTS.md; brando90/agi4lean 03_passk_small_models/ (main).
 
 | Model | pass@1 | pass@10 | pass@100 | >= 1 pass |
 | --- | --- | --- | --- | --- |
@@ -201,12 +201,12 @@ _(1 image on this slide)_
 
 - Takeaway: Adding surrounding file context and Lean equivalence verification yields 83.5% round-trip survival (fidelity proxy), replacing LLM readings.
 
-- Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; file_context_roundtrip/README.md; RESULTS.md (commit 0ca10de).
+- Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; file_context_roundtrip/README.md; RESULTS.md (main).
 
 - Pilot findings, superseded reading & limits
 
 - Compile pre-filter: 245/299 stratified Mathlib v4.35.0 candidates (81.9%) compiled with sorry; the first 200 formed the pilot.
-- File context fixes omissions: Without surrounding file context, 157/200 pairs carried uncertainty flags; compact extracts supply needed opens and defs.
+- File context fixes omissions: Without surrounding file context, 157/200 pairs carried uncertainty flags; short extracts supply needed opens and defs.
 - Supersedes LLM reading: An earlier model reading judged 196/200 statements OK (189/200 proofs OK); replaced by this Lean check.
 - Two-sided filter limits: 29 unproved cases may reflect weak tactics (aesop/simp_all), while named Mathlib predicates can hide prose errors (e.g., p167).
 - What is NOT verified yet: No check on informal proof text, no human audit yet, and no fine-tuning run on the 167 survivors.
@@ -215,7 +215,7 @@ _(1 image on this slide)_
 
 > **Speaker notes:** Result 2 — Modern Mathlib v4.35.0 Round-Trip Fidelity Pilot.
 > Stratified sample across 27 Mathlib areas (3-30 source lines, seed 2349, theorems unseen in 2023 LeanDojo Benchmark 4): 245/299 (81.9%) compiled with sorry; first 200 compiling declarations used.
-> Round-trip with compact file context (Lean v4.35.0, no DT):
+> Round-trip with short file context (Lean v4.35.0, no DT):
 > - Tier 1 (definitional equality): 116/200 (58.0%)
 > - Tier 2 (aesop/simp_all equivalence): 51/200 (25.5%)
 > - Total surviving: 167/200 = 83.5%, 95% Wilson CI [77.7%, 88.0%], p-val=n/a.
@@ -236,7 +236,7 @@ _(1 image on this slide)_
 
 - Takeaway: Sample new informalization corpora directly from current Mathlib v4.35.0+ rather than 2023 LeanDojo dumps.
 
-- Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; audit_summary.json; mathlib_v4.35.0_totals.txt (commit 0ca10de).
+- Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; audit_summary.json; mathlib_v4.35.0_totals.txt (main).
 
 - Practical consequences for scaling
 
@@ -268,7 +268,7 @@ _(1 image on this slide)_
 
 - Takeaway: Historical CS 197 studies are small-sample or preliminary and cannot substitute for a controlled scaling experiment.
 
-- Sources: latex_paper/lean4agi_cs197/; experiments/lean2agi_tmlr_2026/qa.md & mega_prompt.md (commit 0ca10de).
+- Sources: latex_paper/lean4agi_cs197/; experiments/lean2agi_tmlr_2026/qa.md & mega_prompt.md (main).
 
 - Writeup A · In-Repo CS 197 Paper (Jadhav et al.)
 
@@ -300,7 +300,7 @@ _(1 image on this slide)_
 
 - Takeaway: Without a matched no-Lean control, recorded hyperparameters, and corpus filtering, 2024 runs do not isolate a data effect.
 
-- Sources: latex_paper/lean2agi_tmlr_2026/sections/experiments.tex & limitations.tex; experiments/RESULTS.md (commit 0ca10de).
+- Sources: latex_paper/lean2agi_tmlr_2026/sections/experiments.tex & limitations.tex; experiments/RESULTS.md (main).
 
 | 2024 Industry Evaluation (Held Back) | Public Release Status |
 | --- | --- |
@@ -330,19 +330,19 @@ _(1 image on this slide)_
 
 ## Slide 10
 
-- Synthesis & next steps: publish honest fidelity bounds,
+- Synthesis & next steps: publish honest fidelity proxies,
 - secure clearances, and run one license-clean control
 
 - SYNTHESIS & NEXT STEPS
 
 - Publication order locked 11-27-2026: Stanford Library technical reports first, then TMLR for the joint paper only.
 
-- Sources: latex_paper/lean2agi_tmlr_2026/; experiments/lean2agi_tmlr_2026/qa.md; experiments/pantograph_sft_scaling_2026/ (commit 0ca10de).
+- Sources: latex_paper/lean2agi_tmlr_2026/; experiments/lean2agi_tmlr_2026/qa.md; experiments/pantograph_sft_scaling_2026/ (main).
 
 - What the public evidence supports today
 
 - Compile ≠ faithful: Mismatched ProofNet gold compiles 94.5%; Qwen3-8B hits 0.995 pass@100.
-- Round-trip filter works: 167/200 (83.5% [77.7%, 88.0%]) Mathlib v4.35.0 statements survive.
+- Round-trip survival: 167/200 (83.5% [77.7%, 88.0%]) Mathlib v4.35.0 statements survive (automated fidelity proxy).
 - Dual LaTeX & PDFs ready: latex_paper/lean2agi_tmlr_2026/ compiles TMLR, arXiv, and Stanford Portable Document Format (PDF) drafts.
 
 - What remains open / unverified
@@ -372,7 +372,7 @@ _(1 image on this slide)_
 - Thank you — Questions?   |   github.com/brando90/lean4ai
 
 > **Speaker notes:** Synthesis & Next Steps.
-> Verified today: compile rates fail as a fidelity signal (94.5% mismatched compile); Lean-checked round-trip filter retains 167/200 (83.5% [77.7%, 88.0%]) modern Mathlib v4.35.0 statements; public modular LaTeX and PDFs committed at 0ca10de.
+> Verified today: compile rates fail as a fidelity signal (94.5% mismatched compile); Lean-checked round-trip filter retains 167/200 (83.5% [77.7%, 88.0%]) survival on modern Mathlib v4.35.0 statements; public modular LaTeX and PDFs updated on main.
 > Open: written AWS table approval; Joseph Rotella and Leonardo de Moura confirmations; CS 197 student authorship decision; human audit and controlled downstream training on license-clean corpora (AI4M/leandojo-informalized or filtered Mathlib v4.35.0, seeds 42/43/44, no-Lean NL math control).
 > Separate Pantograph SFT scaling study (experiments/pantograph_sft_scaling_2026/) remains unstarted (~318 A100 hours).
 > Sources: https://github.com/brando90/lean4ai/blob/main/latex_paper/lean2agi_tmlr_2026/00_main_arxiv.pdf, https://github.com/brando90/lean4ai/blob/main/experiments/lean2agi_tmlr_2026/qa.md.
@@ -380,7 +380,7 @@ _(1 image on this slide)_
 ## Slide 11
 
 - Backup summary: compile checks miss translation errors;
-- round-trip Lean filtering preserves 83.5% of modern statements
+- round-trip Lean filtering retains 83.5% survival
 
 - BACKUP · 1/5
 
@@ -388,7 +388,7 @@ _(1 image on this slide)_
 
 - Bottom line: Replace compile-only heuristics with Lean-checked round-trip equivalence and controlled, license-clean ablations.
 
-- Sources: latex_paper/lean2agi_tmlr_2026/ (commit 0ca10de); experiments/RESULTS.md. CI = confidence interval; DT = differential testing.
+- Sources: latex_paper/lean2agi_tmlr_2026/ (main); experiments/RESULTS.md. CI = confidence interval; DT = differential testing.
 
 - 1 · Headline claim
 
@@ -396,11 +396,11 @@ _(1 image on this slide)_
 
 - 2 · Mechanism & staleness
 
-- Because Lean type-checking accepts unrelated statements and 18.3% of 2023 Hugging Face formal rows (9,129/50,020 distinct names) vanished by Mathlib v4.35.0, legacy dumps add drift and noise (BACKUP · 3/5).
+- Because Lean type-checking accepts unrelated statements and 18.3% of 2023 Hugging Face formal rows (9,130/50,021 rows; 9,129/50,020 distinct names) vanished by Mathlib v4.35.0, legacy dumps add drift and noise (BACKUP · 3/5).
 
 - 3 · Mitigation (round-trip filter)
 
-- Supplying compact file context, blindly re-formalizing natural language into Lean 4, and proving definitional or automated equivalence retains 167/200 (83.5%, 95% Wilson CI [77.7%, 88.0%], Lean-checked, no DT; BACKUP · 3/5).
+- Supplying short file context, blindly re-formalizing natural language into Lean 4, and proving definitional or automated equivalence retains 167/200 (83.5%, 95% Wilson CI [77.7%, 88.0%], Lean-checked, no DT; BACKUP · 3/5).
 
 - 4 · Boundary conditions
 
@@ -424,7 +424,7 @@ _(1 image on this slide)_
 
 - Bottom line: Syntax/type compilation saturates near 1.0 by k=100 while pass@1 exact match against true gold stays <= 0.3%.
 
-- Sources: experiments/qwen3_repro_2026_11_01/README.md; experiments/RESULTS.md; brando90/agi4lean 03_passk_small_models/ (commit 0ca10de).
+- Sources: experiments/qwen3_repro_2026_11_01/README.md; experiments/RESULTS.md; brando90/agi4lean 03_passk_small_models/ (main).
 
 | Model (ProofNet-v3 test, 183 tasks) | pass@1 | pass@5 | pass@10 | pass@50 | pass@100 | Tasks >= 1 pass (gold) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -462,7 +462,7 @@ _(1 image on this slide)_
 
 - Bottom line: File-context informalization + blind Lean equivalence checks yield 83.5% [77.7%, 88.0%] round-trip survival on unseen v4.35.0 theorems.
 
-- Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; file_context_roundtrip/README.md; RESULTS.md (commit 0ca10de).
+- Sources: experiments/lean_to_nl_modern_pilot_2026/README.md; file_context_roundtrip/README.md; RESULTS.md (main).
 
 | Round-trip outcome (n=200) | Count | Share | Status / Notes |
 | --- | --- | --- | --- |
@@ -507,7 +507,7 @@ _(1 image on this slide)_
 
 - Bottom line: Neither historical CS 197 runs nor confounded withheld 2024 evaluations isolate a Lean-to-natural-language benefit.
 
-- Sources: latex_paper/lean2agi_tmlr_2026/sections/experiments.tex & limitations.tex; experiments/lean2agi_tmlr_2026/qa.md (commit 0ca10de).
+- Sources: latex_paper/lean2agi_tmlr_2026/sections/experiments.tex & limitations.tex; experiments/lean2agi_tmlr_2026/qa.md (main).
 
 | Study / Cohort | Corpus & Recipe | Public Observed Result | Boundary / Confound |
 | --- | --- | --- | --- |
@@ -523,7 +523,7 @@ _(1 image on this slide)_
 
 - Planned design for next controlled run (not yet run)
 
-- Three matched conditions: Untouched base vs. round-trip-filtered Lean informalizations vs. matched-size natural-language math control (QLoRA = Quantized Low-Rank Adaptation).
+- Three matched conditions: Unmodified base vs. round-trip-filtered Lean informalizations vs. matched-size natural-language math control (QLoRA = Quantized Low-Rank Adaptation).
 - Reproducibility pins: Public non-Claude corpus (AI4M or Mathlib v4.35.0), recorded hyperparameters, >= 2 seeds (MMLU = Massive Multitask Language Understanding).
 
 > **Speaker notes:** Backup 4/5 — Boundary & Controls (standalone).
@@ -542,7 +542,7 @@ _(1 image on this slide)_
 
 - Four literature streams from Section 2 (Related work), verified against references.bib. NL = natural language; SFT = supervised fine-tuning.
 
-- Sources: latex_paper/lean2agi_tmlr_2026/sections/related_work.tex, introduction.tex, and references.bib (commit 0ca10de). CI = confidence interval; no DT = no differential testing.
+- Sources: latex_paper/lean2agi_tmlr_2026/sections/related_work.tex, introduction.tex, and references.bib (main). CI = confidence interval; no DT = no differential testing.
 
 | Stream | Prior work (verified citations from references.bib) | What is new in this paper |
 | --- | --- | --- |
@@ -553,9 +553,9 @@ _(1 image on this slide)_
 
 - Strictly new contributions (Introduction, Section 1)
 
-- (1) Honest public separation of verified 2026 Lean-checked measurements from confounded, withheld 2024 evaluations;  (2) Lean-checked compile-versus-faithful proof that ProofNet compile pass@100 (0.967–0.995) does not measure translation fidelity (94.5% mismatched compile);  (3) Lean-checked round-trip fidelity filter on 200 modern Mathlib v4.35.0 declarations (167/200 = 83.5%, 95% Wilson CI [77.7%, 88.0%], no DT) plus 2023-vs-v4.35.0 staleness audit.
+- (1) Honest public separation of verified 2026 Lean-checked measurements from confounded, withheld 2024 evaluations;  (2) Lean-checked compile-versus-faithful proof that ProofNet compile pass@100 (0.967–0.995) does not measure translation fidelity (94.5% mismatched compile);  (3) Lean-checked round-trip fidelity filter on 200 modern Mathlib v4.35.0 declarations (167/200 = 83.5% survival, 95% Wilson CI [77.7%, 88.0%], fidelity proxy pending human audit, no DT) plus 2023-vs-v4.35.0 staleness audit.
 
-> **Speaker notes:** Backup 5/5 — Related Work & Novelty (citations verified word-for-word against latex_paper/lean2agi_tmlr_2026/references.bib, commit 0ca10de).
+> **Speaker notes:** Backup 5/5 — Related Work & Novelty (citations verified word-for-word against latex_paper/lean2agi_tmlr_2026/references.bib, main).
 > Verified bibliography entries cited on slide (ACL = Association for Computational Linguistics; ICLR = International Conference on Learning Representations; NeurIPS = Conference on Neural Information Processing Systems; NeurIPS D&B = NeurIPS Datasets and Benchmarks; NMT = Neural Machine Translation):
 > - de Moura & Ullrich (2021): The Lean 4 theorem prover and programming language (demoura2021lean4).
 > - The mathlib Community (2019): The Lean mathematical library, arXiv:1910.09336 (mathlib2020).

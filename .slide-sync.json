@@ -3,18 +3,18 @@
     "slides/lean2agi_phd_defense_style/lean2agi-informalized-lean-slides-with-backup-11-29-2026.pptx": {
       "derivatives": {
         "slides/lean2agi_phd_defense_style/lean2agi-informalized-lean-slides-with-backup-11-29-2026.pptx.md": {
-          "bytes": 43420,
+          "bytes": 43306,
           "kind": "md",
-          "sha256": "19843faaa4034765bb934cfeb3a4529ed9eca9ddd3d17fc4328ebe825c9b3d8f"
+          "sha256": "eccf99bf78cebb042c4382ee9f3bab305b742688a62f36b4cd66351124041053"
         },
         "slides/lean2agi_phd_defense_style/lean2agi-informalized-lean-slides-with-backup-11-29-2026.pptx.pdf": {
-          "bytes": 1535097,
+          "bytes": 1534956,
           "kind": "pdf",
           "renderer": "LibreOffice 26.8.3.1 861effc5289d539f15c4c18d1ba8579ffd78728b",
-          "sha256": "0c112af4d59b13634c1b5a019ee0f7924f3180e22dfc9fd451618b4ffc966e48"
+          "sha256": "37b47e85867ff98d012fda0f4656180873d1fb237bb9dd1ebfc6639f841d1d99"
         }
       },
-      "source_sha256": "19ab275a37028dbd01d78f6b10c5de5a16227ca65aef491383dea628a32bad7f"
+      "source_sha256": "e0a70c282b746b5c9752cb47d7c9338e304d11ec50e66deda9783419c40785b0"
     }
   },
   "generator": "sync_slide_decks.py",

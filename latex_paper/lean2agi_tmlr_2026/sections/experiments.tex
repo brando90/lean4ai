@@ -52,11 +52,11 @@ An unrelated collaborator QLoRA pair in private internship logs used a different
 
 \paragraph{Compile success versus translation fidelity.}
 % Provenance: brando90/agi4lean experiments/03_passk_small_models/ and experiments/RESULTS.md.
-\anon{In a companion Lean-checked study~\citep{chan2025leaning}, 94.5\% of ProofNet gold statements taken from a different task still pass Lean compilation (99.1\% on MiniF2F), whereas exact match with the true gold statement is at most 0.3\% at pass@1.}{In the companion autoformalization repository (\path{brando90/agi4lean}, \path{experiments/03_passk_small_models/}; see~\citep{chan2025leaning}), 94.5\% of ProofNet gold statements taken from a different task still pass Lean compilation (99.1\% on MiniF2F), whereas exact match with the true gold statement is at most 0.3\% at pass@1 (Lean-checked, no DT).} Compilation therefore checks syntax and type well-formedness rather than semantic faithfulness.
+\anon{In prior autoformalization control work~\citep{chan2025leaning}, 94.5\% of ProofNet gold statements taken from a different task still pass Lean compilation (99.1\% on MiniF2F), whereas exact match with the true gold statement is at most 0.3\% at pass@1.}{In the autoformalization repository (\path{brando90/agi4lean}, \path{experiments/03_passk_small_models/}; see~\citep{chan2025leaning}), 94.5\% of ProofNet gold statements taken from a different task still pass Lean compilation (99.1\% on MiniF2F), whereas exact match with the true gold statement is at most 0.3\% at pass@1 (Lean-checked, no DT).} Compilation therefore checks syntax and type well-formedness rather than semantic faithfulness.
 
 \paragraph{ProofNet-v3 compile pass@$k$ with Qwen3-Base.}
 % Provenance: experiments/RESULTS.md and experiments/qwen3_repro_2026_11_01/README.md.
-Table~\ref{tab:qwen3} reports unbiased pass@$k$ compile rates for three Qwen3-Base models evaluated on all 183 test tasks of ProofNet-v3 (\path{UDACA/proofnet-v3-lean4}, $N=100$ samples per task, temperature $0.7$, top-$p$ $0.95$, top-$k$ $50$, max 512 new tokens, Lean~4.15 plus Mathlib, no DT).
+Table~\ref{tab:qwen3} reports unbiased pass@$k$ compile rates for three Qwen3-Base models evaluated on all 183 test tasks of ProofNet-v3 (\anon{public Lean~4 split}{\path{UDACA/proofnet-v3-lean4}}, $N=100$ samples per task, temperature $0.7$, top-$p$ $0.95$, top-$k$ $50$, max 512 new tokens, Lean~4.15 plus Mathlib, no DT).
 \anon{All 183 gold statements compile under the same checker.}{All 183 gold statements compile under the same checker (runner at \path{experiments/qwen3_repro_2026_11_01/}).} These numbers measure compile pass@$k$ only and must not be cited as natural-language mathematics gains or semantic translation accuracy.
 An earlier morning batch from 11-01-2026 was retracted after discovering a batched line-attribution bug (Appendix~\ref{sec:appendix_repro}).
 
@@ -81,18 +81,18 @@ Qwen3-8B-Base & 0.186 & 0.493 & 0.657 & 0.941 & 0.995 & 182/183 \\
 % Provenance: experiments/RESULTS.md and experiments/lean_to_nl_modern_pilot_2026/README.md.
 On 200 modern Mathlib~v4.35.0 declarations unseen in the 2023 LeanDojo benchmark, 167 statements survive the Lean-checked round-trip fidelity filter (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%, no DT).
 The outcome breakdown is 116 Tier~1 (definitional equality), 51 Tier~2 (\texttt{aesop} or \texttt{simp\_all} equivalence), 29 failed equivalence proofs, 3 timeouts, and 1 uncompiled re-formalization (Figure~\ref{fig:roundtrip}).
-Because automated equivalence tactics can time out or fail on true paraphrases, 83.5\% is a conservative lower bound on statement fidelity.
+Round-trip survival measures statement re-formalizability as an automated fidelity proxy pending human audit: weak automation can cause false rejections on valid paraphrases, while shared Mathlib names can allow blind re-formalization to recover the target predicate even when the English gloss errs (for example, survivor \texttt{p167} equates non-strict and strict intervals for right-continuity on an arbitrary preorder, identified by mathematical reading rather than a new Lean counterexample).
 An earlier model-reading check of the same 200 pairs was superseded by this Lean check and is not counted.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.72\linewidth]{fig_roundtrip.pdf}
 \caption{\textbf{The Lean-checked round-trip fidelity filter retains 167 of 200 modern Mathlib~v4.35.0 statements (83.5\%, 95\% Wilson CI 77.7--88.0\%, no DT).} Outcomes partition into 116 Tier~1 (definitional equality), 51 Tier~2 (tactic equivalence), 29 unproved equivalences, 3 timeouts, and 1 compile failure.
-\anon{This measures statement preservation as a lower bound rather than downstream training gain.}{Source figure: \texttt{experiments/lean2agi\_tmlr\_2026/paper/fig\_roundtrip.pdf}; code and artifacts in \texttt{experiments/lean\_to\_nl\_modern\_pilot\_2026/}.}}
+This measures statement round-trip survival as an automated fidelity proxy pending human audit rather than downstream training gain\anon{.}{ (source figure: \texttt{experiments/lean2agi\_tmlr\_2026/paper/fig\_roundtrip.pdf}; code and artifacts in \texttt{experiments/lean\_to\_nl\_modern\_pilot\_2026/}).}}
 \label{fig:roundtrip}
 \end{figure}
 
 \subsection{Planned controlled evaluation (not yet run)}
 \label{sec:planned}
 
-\anon{A planned scaling study remains unstarted (0 runs completed) and is kept separate from this report.}{The separate Pantograph SFT scaling plan (\path{experiments/pantograph_sft_scaling_2026/}) remains unstarted (zero runs completed) and is not part of this manuscript.} Any future modernization experiment for this line of work requires three controls on a license-clean public corpus (such as \path{AI4M/leandojo-informalized} or newly filtered Mathlib~v4.35.0 pairs): an untouched base model, an informalized-Lean fine-tune filtered directly by the Lean-checked round-trip check, and a matched-size natural-language mathematics control trained under identical hyperparameters across multiple seeds.
+\anon{A planned scaling study remains unstarted (0 runs completed) and is kept separate from this report.}{The separate Pantograph SFT scaling plan (\path{experiments/pantograph_sft_scaling_2026/}) remains unstarted (zero runs completed) and is not part of this manuscript.} Any future modernization experiment for this line of work requires three controls on a license-clean public corpus (such as \anon{the public DeepSeekMath-informalized LeanDojo corpus}{\path{AI4M/leandojo-informalized}} or newly filtered Mathlib~v4.35.0 pairs): an unmodified base model, an informalized-Lean fine-tune filtered directly by the Lean-checked round-trip check, and a matched-size natural-language mathematics control trained under identical hyperparameters across multiple seeds.

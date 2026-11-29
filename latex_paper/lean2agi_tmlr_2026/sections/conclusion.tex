@@ -2,8 +2,8 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Informalized Lean~4 proofs provide a well-defined candidate source for mathematical language-model training, and Lean~4 itself can verify statement fidelity through a round-trip equivalence check.
-On 200 modern Mathlib~v4.35.0 declarations, our Lean-checked round-trip filter retains 167 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) as a lower bound on semantic preservation.
+Informalized Lean~4 proofs provide a well-defined candidate source for mathematical language-model training, and Lean~4 can check statement round-trip equivalence as an automated fidelity proxy pending human semantic audit.
+On 200 modern Mathlib~v4.35.0 declarations, 167 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) survive our Lean-checked round-trip filter as an automated statement-fidelity proxy pending human semantic audit.
 Separately, Lean-checked controls show that compile checking accepts 94.5\% of mismatched ProofNet statements, confirming that high Qwen3-Base compile pass@100 rates (0.967--0.995) do not establish translation fidelity or natural-language mathematical gains.
 Because exploratory 2024 fine-tuning outcomes---including a proprietary 8B evaluation---remain mostly negative, confounded, and withheld pending collaborator approval, the supported public contribution today is the machine-checked fidelity filter and the compile-versus-faithful diagnostic rather than a positive benchmark improvement.
 

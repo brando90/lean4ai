@@ -15,7 +15,7 @@ We do not claim that these informalization prompts were systematically tuned.
 
 Four corpora appear in the private 2024 evaluation record.
 Three were informalized with Claude models from Lean Workbook~\citep{ying2024leanworkbook}, Mathlib, and a combined formal collection.
-One is the public LeanDojo proof-step dataset informalized with DeepSeekMath~\citep{shao2024deepseekmath} and released publicly as \path{AI4M/leandojo-informalized}.
+\anon{One is a public LeanDojo proof-step dataset informalized with DeepSeekMath~\citep{shao2024deepseekmath}}{One is the public LeanDojo proof-step dataset informalized with DeepSeekMath~\citep{shao2024deepseekmath} and released publicly as \path{AI4M/leandojo-informalized}}.
 Pair counts and token counts for the three private Claude-informalized corpora are omitted from this public manuscript.
 \anon{Because terms constraints prevent using Claude outputs to train certain proprietary models, a formal licensing check is required before any public release or new training run on those three corpora.}{On 01-09-2025 the team learned that Claude outputs cannot be used to train Amazon models, so a terms check is required before any release or further training on those three corpora.}
 
@@ -23,21 +23,21 @@ Pair counts and token counts for the three private Claude-informalized corpora a
 \label{sec:filter}
 
 A human or model reading an informalized statement cannot reliably verify that the English text preserves the exact quantifiers, hypotheses, and conclusion of the Lean declaration.
-Our 2026 fidelity filter checks statement preservation directly in Lean~4 rather than relying on prose readings.
-First, a writer model generates a structured natural-language theorem statement and proof explanation from the Lean declaration, its source proof, and a compact extract of the surrounding Mathlib file (covering \texttt{open} namespaces, \texttt{variable} binders, and local definitions).
+Our 2026 round-trip filter checks formal statement equivalence directly in Lean~4 rather than relying on prose readings.
+First, a writer model generates a structured natural-language theorem statement and proof explanation from the Lean declaration, its source proof, and a short extract of the surrounding Mathlib file (covering \texttt{open} namespaces, \texttt{variable} binders, and local definitions).
 Second, an independent model that does not see the original Lean declaration re-formalizes the natural-language statement back into Lean~4 using only the English text and the file extract.
 If the re-formalized statement fails to compile, the model receives its compiler error for at most one repair attempt while still withheld from the original Lean statement.
 
 Lean~4 then attempts to prove equivalence between the original statement and the re-formalized statement inside the shared Mathlib~v4.35.0 environment.
 We classify survivors into two verified tiers: \emph{Tier~1} denotes definitional equality of the statement types, and \emph{Tier~2} denotes automated proof of bidirectional implication via \texttt{aesop} or \texttt{simp\_all}.
-Because a failed equivalence proof can reflect weak automation rather than a wrong translation, the resulting survival rate is a conservative lower bound on statement fidelity.
+Because automated equivalence checks can fail on true paraphrases while blind re-formalization can also recover a named Mathlib predicate despite an inaccurate natural-language gloss, round-trip survival is an automated statement-fidelity proxy pending human audit rather than an unconditional fidelity bound.
 This round-trip filter verifies theorem statements only and does not check informal proof steps.
 The filter runs in Lean and Mathlib~v4.35.0, which differs from the Lean~4.15 setup used for the ProofNet-v3 compile evaluation in Section~\ref{sec:public}.
 
 \subsection{Criteria for positive downstream evidence}
 \label{sec:criteria}
 
-Establishing that informalized Lean proofs improve natural-language mathematics requires a controlled comparison in which the exact training recipe---across at least two random seeds---outperforms both the untouched base model and a matched-size natural-language mathematics control corpus.
+Establishing that informalized Lean proofs improve natural-language mathematics requires a controlled comparison in which the exact training recipe---across at least two random seeds---outperforms both the unmodified base model and a matched-size natural-language mathematics control corpus.
 % Provenance: brando90/agi4lean experiments/03_passk_small_models/ and experiments/RESULTS.md.
-Compile success alone cannot serve as a substitute for fidelity or downstream gain: in a companion Lean-checked study~\citep{chan2025leaning}, 94.5\% of ProofNet gold statements taken from a different task still compile (99.1\% on MiniF2F), whereas exact match with the gold statement is at most 0.3\% at pass@1.
-The round-trip filter establishes statement preservation on the modern pilot corpus, not downstream accuracy on GSM8K or MATH.
+Compile success alone cannot serve as a substitute for fidelity or downstream gain: in prior autoformalization control work~\citep{chan2025leaning}, 94.5\% of ProofNet gold statements taken from a different task still compile (99.1\% on MiniF2F), whereas exact match with the gold statement is at most 0.3\% at pass@1.
+The round-trip filter measures statement round-trip survival on the modern pilot corpus as an automated fidelity proxy pending human audit, not downstream accuracy on GSM8K or MATH.

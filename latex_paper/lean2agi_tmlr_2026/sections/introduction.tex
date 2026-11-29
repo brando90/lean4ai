@@ -15,7 +15,7 @@ Exploratory fine-tuning runs across earlier course projects and a 2024 industry 
 Meanwhile, Lean-checked controls show that compile checking accepts 94.5\% of ProofNet gold statements taken from mismatched tasks, confirming that compile rates cannot validate translation quality.
 
 To replace compile-only heuristics and unverified prose readings, we instantiate a \emph{Lean-checked round-trip fidelity filter} on modern Mathlib~v4.35.0.
-Given a Lean~4 declaration and compact surrounding file context, a writer model produces a natural-language statement and proof, and an independent model re-formalizes that natural language back into Lean~4 without seeing the original code.
+Given a Lean~4 declaration and short surrounding file context, a writer model produces a natural-language statement and proof, and an independent model re-formalizes that natural language back into Lean~4 without seeing the original code.
 Lean then checks whether the original and re-formalized statements are definitionally equal or provably equivalent under automated tactics.
 
 In our 200-statement pilot on Mathlib~v4.35.0, 167 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) survive the Lean-checked round trip.
@@ -30,5 +30,5 @@ We make the following contributions:
 \begin{enumerate}
 \item We separate verified public 2026 Lean-checked measurements from withheld 2024 industry benchmark evaluations and document the exact confounds---missing no-Lean controls, unrecorded recipes, and unresolved corpus licensing---that prevent positive causal claims.
 \item We demonstrate with Lean-checked ProofNet-v3 controls and Qwen3-Base pass@k measurements that compile success does not measure translation fidelity.
-\item We formalize and evaluate a Lean-checked round-trip fidelity filter on 200 modern Mathlib~v4.35.0 declarations, establishing an 83.5\% (167/200) machine-checked lower bound on statement preservation and a staleness audit of 2023 LeanDojo theorem names.
+\item We formalize and evaluate a Lean-checked round-trip fidelity filter on 200 modern Mathlib~v4.35.0 declarations, establishing an 83.5\% (167/200) round-trip survival rate (an automated fidelity proxy pending human semantic audit) alongside a staleness audit of 2023 LeanDojo theorem names.
 \end{enumerate}
