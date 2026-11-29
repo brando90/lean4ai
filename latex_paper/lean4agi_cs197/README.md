@@ -21,4 +21,11 @@ This author block is only the in-repo CS 197 writeup (“Enhancing LLMs for Gene
 
 ## Publication
 
-Stanford Library technical report, once the paper is written and ready. The joint Lean-to-natural-language paper has its own path: Stanford Library first, then TMLR. See `experiments/lean2agi_tmlr_2026/qa.md`.
+Stanford Library technical report, once the paper is written and ready. The joint Lean-to-natural-language paper has its own path: Stanford Library first, then TMLR. See `experiments/lean2agi_tmlr_2026/qa.md` and `latex_paper/lean2agi_tmlr_2026/`.
+
+## Still open before a Stanford Library deposit (as of 11-29-2026)
+
+- The deposit itself has not been made.
+- Brando Miranda’s email is not in `main.tex`. Add it when he confirms the address for this paper.
+- The prose is still the course writeup. It has not been prepared as a technical-report version.
+- This paper is not routed to TMLR.

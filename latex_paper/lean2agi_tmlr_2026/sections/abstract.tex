@@ -1,0 +1,11 @@
+\begin{abstract}
+Lean libraries hold verified mathematics.
+We ask whether turning Lean~4 proofs into natural-language problem--solution text, then fine-tuning a language model on that text, improves natural-language math.
+The 2024 fine-tuning evaluation, including a proprietary 8B model (Model~P, also called Olympus), is held back until Soonho Kong and Zhizhen Qin approve public release.
+This manuscript therefore does not print those scores.
+What it does print is public and labeled.
+A Lean-checked round trip on 200 modern Mathlib statements keeps 167 of 200 (83.5\%, Wilson interval 77.7--88.0), a lower bound on statement fidelity, not a training result.
+Separately, Qwen3-Base compile rates on ProofNet-v3 are high while a different-task gold statement still compiles 94.5\% of the time, so compile success is not translation fidelity.
+The working title keeps the private draft's ``mostly negative'' claim.
+The numbers behind that claim are not in this public source.
+\end{abstract}

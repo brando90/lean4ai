@@ -1,0 +1,26 @@
+\section{Introduction}
+
+Lean~\citep{demoura2021lean4} and Mathlib~\citep{mathlib2020} contain mathematics whose proofs a computer has checked.
+Language models learn math mostly from natural-language text that nobody has checked.
+One concrete route from the library to the model is informalization: a language model reads a Lean declaration, and optionally its proof, and writes a natural-language problem and solution.
+Fine-tuning on that text might improve GSM8K~\citep{cobbe2021gsm8k}, MATH~\citep{hendrycks2021math}, Putnam, and Putnam-$\lambda$~\citep{gulati2025putnamaxiom}.
+It might also fail, because the text is narrow, the recipe is unrecorded, or the informalization does not say what the Lean says.
+
+The work has two papers and one question.
+The Stanford CS~197 writeup is \emph{Enhancing LLMs for General Reasoning Through Interactive Theorem Prover Integration}, with source in \path{latex_paper/lean4agi_cs197/}.
+Brando Miranda is the senior (last) author of that paper.
+This manuscript is the joint follow-up.
+Brando Miranda is the first author.
+Soonho Kong and Zhizhen Qin (Amazon Web Services) are the confirmed co-authors.
+It may cite the course experiments.
+It does not replace the CS~197 paper.
+
+The public record splits in two.
+The 2026 Lean-checked measurements are in \path{experiments/RESULTS.md} and are repeated below with the same labels: Lean-checked (Lean decided it), benchmark score (answer accuracy against a key), or reading (a person or a model judged text).
+None of these public results use differential testing.
+The 2024 internship evaluation is real and is not printed here.
+Soonho Kong sent tables, plots, figures, and evaluation writeups on 11-01-2026.
+That package is not a raw training corpus, and it is not a license to copy the scores into this repository.
+Section~\ref{sec:heldback} is the placeholder.
+
+A second, separate paper on synthetic theorem generation is out of scope.

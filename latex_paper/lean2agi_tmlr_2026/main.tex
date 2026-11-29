@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\graphicspath{{figures/}}
+
+\title{Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs?\\
+Mostly Negative Results, and a Lean-Checked Fidelity Filter}
+
+% Authorship (Brando Miranda, 11-27-2026).
+% First author: Brando Miranda.
+% Confirmed co-authors: Soonho Kong (AWS), Zhizhen Qin (AWS).
+% The email below is the one on the 11-02-2026 private draft. Soonho Kong and
+% Zhizhen Qin have no confirmed paper email in this repo, so none is printed.
+%
+% TODO (pending; do not add to the author block until they confirm):
+%   Joseph Rotella, Northeastern University.
+%   Leonardo de Moura.
+% TODO (undecided; do not add or drop quietly):
+%   CS 197 student authorship versus acknowledgment.
+%   Writeup A: Ameya Jadhav, Shane Mion, Rishi Padmanabhan
+%     (latex_paper/lean4agi_cs197/).
+%   Writeup B: Iddah Mlauzi, Nicolas Reinoza, Irfan Nafi, Vedant Singh
+%     (Drive PDF dated 06-14-2024).
+%
+% Publication (11-27-2026): Stanford Library (Stanford Digital Repository
+% technical report) once this writeup is ready, then the final version to
+% TMLR. This file is the public source. It does not contain unapproved 2024
+% AWS scores or Model P (Olympus) tables. See experiments/RESULTS.md.
+
+\author{
+Brando Miranda \\
+Stanford University \\
+\texttt{brando9@stanford.edu}
+\and
+Soonho Kong \\
+Amazon Web Services
+\and
+Zhizhen Qin \\
+Amazon Web Services
+}
+
+\date{11-29-2026}
+
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

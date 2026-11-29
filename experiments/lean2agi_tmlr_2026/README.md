@@ -10,7 +10,7 @@
 
 Working title: “Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs? Mostly Negative Results, and a Lean-Checked Fidelity Filter”.
 
-Status: draft, not submitted. Full LaTeX source is held back because it includes internal collaboration results.
+Status: draft, not submitted. As of 11-29-2026 the public LaTeX, with 2024 scores omitted, is `latex_paper/lean2agi_tmlr_2026/`. The private draft PDF still holds the unapproved tables and is not in git.
 
 Repo workflow (Brando Miranda, 11-27-2026): this experiment folder lives on `main`. New lean4ai work goes in an experiment folder on `main`, which he prefers over a feature branch. Push directly to `main` unless the host cannot, in which case the pull request targets `main` and the report says so.
 
@@ -71,7 +71,7 @@ On 11-01-2026 Soonho Kong emailed `BrandoInternship2024.zip` (also on Google Dri
 - `paper/tmlr.sty`, `tmlr.bst`, `fancyhdr.sty`, `math_commands.tex`: TMLR template files, kept for the eventual TMLR version.
 - `paper/fig_roundtrip.pdf`: Lean-checked round-trip outcomes for 200 pairs (167 survive). Code is on branch `exp/lean-to-nl-modern-pilot`.
 
-The full LaTeX source, internship tables, and analysis scripts stay private until Soonho Kong and Zhizhen Qin approve release.
+As of 11-29-2026 the public prose is `latex_paper/lean2agi_tmlr_2026/`. Internship score tables and analysis scripts that contain those scores stay private until Soonho Kong and Zhizhen Qin approve release.
 
 ## Method
 
@@ -98,4 +98,5 @@ The full LaTeX source, internship tables, and analysis scripts stay private unti
 | Joseph Rotella and Leonardo de Moura | TODO | Ask; do not list them yet |
 | Stanford Library deposit | TODO | After each paper is written |
 | TMLR submission of the joint paper | TODO | Only after the Library deposit and collaborator approval |
-| Full LaTeX in `paper/` | Blocked | Waiting on Soonho Kong and Zhizhen Qin |
+| Public LaTeX with scores omitted | Done | `latex_paper/lean2agi_tmlr_2026/`, 11-29-2026 |
+| Score-bearing draft in `paper/` | Blocked | Waiting on Soonho Kong and Zhizhen Qin |

@@ -1,0 +1,46 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{From Lean to natural-language text}
+
+Given a Lean~4 declaration and its proof, an informalizer writes a natural-language problem and a solution.
+The private draft distinguishes three views of a proof.
+A tactic script is the theorem plus its tactic list, rewritten as a competition-style problem and solution.
+A proof trajectory is the sequence of goal states and tactics.
+A single step is one state, one tactic, and the next state, rewritten as one informal reasoning step.
+The instruction used for the later corpora says to explain the mathematics in English and not to emit Lean code.
+Early prompts leaked Lean syntax until that instruction was made strict.
+We do not claim the prompts were systematically tuned.
+
+Four corpora appear in the private evaluation.
+Three were informalized with Claude models from Lean Workbook~\citep{ying2024leanworkbook}, Mathlib, and a mix that also includes other formal libraries.
+One is the public LeanDojo proof-step set informalized with DeepSeekMath~\citep{shao2024deepseekmath}, released as \path{AI4M/leandojo-informalized}, and not built for the internship.
+Pair counts and token counts for the Claude-informalized corpora are part of the held-back notes.
+They are not repeated here.
+On 01-09-2025 the team learned that Claude outputs cannot be used to train Amazon models.
+A terms check is still required before any release, or any further training, that uses those corpora.
+
+\subsection{Lean-checked round-trip filter}
+\label{sec:filter}
+
+A person or a model reading the informal text cannot decide whether the text says what the Lean statement says.
+The 2026 pilot checks statements in Lean.
+A writer rewrites each statement using the Lean source and a compact extract of the surrounding file.
+A second model, which does not see the original Lean statement, writes a new Lean statement from that text and the same file extract.
+If the new statement does not compile, it gets one repair round that still does not show the original statement.
+Lean then compares the two statements.
+Tier~1 means the statement types are definitionally equal.
+Tier~2 means Lean proves the two sides equivalent with \texttt{aesop} or \texttt{simp\_all}.
+A failure can mean the automation is too weak, so a pass rate is a lower bound on faithful statements.
+The check does not cover informal proofs.
+The pilot used Lean and Mathlib v4.35.0.
+It is not the Lean~4.15 setup used for the ProofNet compile rates in Section~\ref{sec:public}.
+
+\subsection{What would count as evidence}
+
+A fine-tune improves natural-language math only if the same recipe, with more than one seed, beats both the untouched base model and a matched amount of natural-language math text that did not come from Lean.
+The 2024 runs did not have that control, and their recipes were not recorded.
+The round trip is evidence about fidelity.
+It is not evidence that training on the surviving pairs helps GSM8K or MATH.
+Compile success on ProofNet is evidence that a string type-checks.
+It is not evidence of a faithful translation: in a separate study, 94.5\% of ProofNet gold statements taken from a different task still compile, while exact match with the gold statement is at most 0.3\% at pass@1 (\path{brando90/agi4lean}, \path{experiments/03_passk_small_models}; Lean-checked).

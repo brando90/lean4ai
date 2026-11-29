@@ -1,0 +1,26 @@
+\section{Limitations and confounds}
+\label{sec:limits}
+
+The private draft lists confounds that still apply, and that can be stated without the withheld accuracies.
+
+\begin{itemize}
+\item No 2024 run used a control with the same recipe and no Lean-derived text.
+None of those runs repeated a seed, so training variance was not measured.
+\item The recipe for the main Qwen2-1.5B and Llama~3.1~8B corpus runs was not recorded.
+A learning-rate effect therefore cannot be separated from a data effect in the public source.
+\item The Lean-checked filter has not been applied to the text that was actually used for fine-tuning.
+The 167/200 figure is a pilot on modern Mathlib statements.
+\item Three of the four corpora were informalized with Claude.
+Their license for training or release is unresolved.
+The public non-Claude candidate for a later controlled run is \path{AI4M/leandojo-informalized}.
+\item Model~P has no control that omits the informalized data in the private notes.
+Its curves stay omitted.
+\item Evaluation setups differ across the course papers, the internship logs, and the 2026 Lean checks.
+Compile success, a benchmark score, and a reading are different claims.
+\item Informal proofs were not checked.
+One re-formalizer sample was used in the pilot.
+The Lean version for the round trip (v4.35.0) is not the Lean version for the ProofNet compile rates (4.15).
+\end{itemize}
+
+A later experiment, if Brando Miranda approves the compute, would need a recorded recipe, seeds 42, 43, and 44, a no-extra-data control, a matched natural-language math control when the license allows it, and the round-trip filter on the text that is actually used for training.
+That run is not in this draft.

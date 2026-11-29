@@ -1,0 +1,22 @@
+\section{Related work}
+
+Most Lean-derived datasets target formal proving.
+LeanDojo extracts premises and proof states from Mathlib~\citep{yang2023leandojo}.
+miniF2F, ProofNet, and PutnamBench are formal benchmarks~\citep{zheng2022minif2f,azerbayev2023proofnet,tsoukalas2024putnambench}.
+Lean Workbook, DeepSeek-Prover, and Kimina-Prover build formal problem sets and train provers~\citep{ying2024leanworkbook,xin2024deepseekprover,kimina2025}.
+Lean-STaR interleaves natural-language thoughts with proof steps~\citep{lin2024leanstar}.
+Draft, Sketch, and Prove uses informal proofs to guide formal ones~\citep{jiang2023dsp}.
+Those lines use natural language to help Lean.
+This paper asks the reverse question.
+
+Autoformalization maps natural language to Lean~\citep{wu2022autoformalization,azerbayev2023proofnet}.
+The reverse direction annotates formal libraries: Herald annotates Lean~4 with natural language~\citep{gao2024herald}, and related work studies data quality and selection for autoformalization~\citep{lu2024processdriven,chan2025leaning,obbad2024zipfit}.
+Back-translation is an old way to build parallel text from one side of a pair~\citep{sennrich2016backtranslation}.
+Informalization here is that idea, from Lean into natural language.
+
+Large and varied math text does change natural-language math: web math~\citep{paster2024openwebmath}, math-specialized pretraining~\citep{azerbayev2024llemma,shao2024deepseekmath}, and synthetic or rewritten instruction data~\citep{yu2024metamath,yue2024mammoth,gunasekar2023textbooks}.
+The informalized Lean corpora are a narrower source than those collections.
+Fine-tuning on a narrow distribution can erase earlier behavior~\citep{kirkpatrick2017ewc}.
+Low-rank updates limit how far the weights move~\citep{hu2022lora,dettmers2023qlora}, which is why a low-rank recipe and a full fine-tune of the same text can disagree.
+That disagreement is one reason a missing recipe matters.
+The learning rates, batch sizes, and epochs of the main 2024 corpus runs were not in the material that can be cited here.
