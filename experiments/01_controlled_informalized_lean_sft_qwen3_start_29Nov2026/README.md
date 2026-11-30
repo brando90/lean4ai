@@ -24,7 +24,9 @@ PREP_ID=$(sbatch --parsable sherlock/prepare_and_eval_base.sbatch)
 sbatch --dependency=afterok:${PREP_ID} sherlock/train_and_eval_array.sbatch
 ```
 
-Each array task trains one cell, then evaluates it. Logs go to `$SCRATCH/lean4ai_exp01/logs/`. Run artifacts go to `$SCRATCH/lean4ai_exp01/runs/`. After all six cells and the base eval finish:
+Submit from this directory so `SLURM_SUBMIT_DIR` contains `prepare_data.py`. Slurm runs a copy of the batch script from its spool, so the jobs do not locate the repo from the script file itself. If you submit from another directory, put a checkout at `$SCRATCH/lean4ai_exp01/repo` or set `EXP_DIR`.
+
+Each array task trains one cell, then evaluates it. Data, runs, logs, and `TMPDIR` are under `$SCRATCH/lean4ai_exp01` (`$WORK_DIR`), not in the git checkout. After all six cells and the base eval finish:
 
 ```bash
 python3 analyze.py --runs "$SCRATCH/lean4ai_exp01/runs" --out results.md
@@ -46,7 +48,7 @@ sherlock/train_and_eval_array.sbatch
 tests/test_eval_parser.py
 ```
 
-`prepare_data.py` writes `data/lean_unfiltered.jsonl`, `data/nl_math_control.jsonl`, and `data/data_manifest.json`. Those files are local run products.
+On Sherlock, `prepare_data.py` writes `$SCRATCH/lean4ai_exp01/data/lean_unfiltered.jsonl`, `nl_math_control.jsonl`, and `data_manifest.json`. Training and eval outputs go to `$SCRATCH/lean4ai_exp01/runs/`.
 
 ## Status
 

@@ -18,7 +18,7 @@ The confirmatory comparison is `lean_unfiltered` minus `nl_math_control`. The un
 
 `Qwen/Qwen3-4B-Base`.
 
-On Sherlock the weights are already cached. Jobs set `HF_HOME` to `${HF_HOME:-$SCRATCH/.huggingface}` and do not hard-code a user directory inside the Python.
+On Sherlock the weights are already cached. Jobs set `HF_HOME` to `${HF_HOME:-/scratch/users/brando9/.huggingface}`. Python takes every output directory from the batch script, under `$SCRATCH/lean4ai_exp01`.
 
 ## Wave 1 arms
 
