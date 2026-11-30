@@ -6,6 +6,7 @@ import argparse
 import json
 import math
 import re
+import signal
 from pathlib import Path
 from typing import Any
 
@@ -57,28 +58,44 @@ def extract_hash_answer(text: str) -> str | None:
     return line or None
 
 
-def _frac_to_slash(text: str) -> str:
-    pattern = re.compile(r"\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
+def _replace_braced(pattern: re.Pattern[str], repl: str, text: str) -> str:
     current = text
     for _ in range(8):
-        updated = pattern.sub(r"(\1)/(\2)", current)
+        updated = pattern.sub(repl, current)
         if updated == current:
-            break
+            return current
         current = updated
     return current
+
+
+def _frac_to_slash(text: str) -> str:
+    pattern = re.compile(r"\\(?:d|t)?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
+    return _replace_braced(pattern, r"(\1)/(\2)", text)
+
+
+def _sqrt_to_call(text: str) -> str:
+    pattern = re.compile(r"\\sqrt\s*\{([^{}]*)\}")
+    return _replace_braced(pattern, r"sqrt(\1)", text)
 
 
 def normalize_answer(raw: str) -> str:
     text = raw.strip()
     text = text.replace("$", "")
     text = text.replace("\\left", "").replace("\\right", "")
-    text = text.replace("\\!", "").replace("\\,", "").replace("\\;", "")
+    text = text.replace("\\!", "").replace("\\,", "").replace("\\;", "").replace("\\ ", "")
+    text = text.replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac")
     text = _frac_to_slash(text)
+    text = _sqrt_to_call(text)
     text = re.sub(r"\\text\s*\{([^{}]*)\}", r"\1", text)
     text = re.sub(r"\\mathrm\s*\{([^{}]*)\}", r"\1", text)
+    text = text.replace("\\pi", "pi").replace("\\infty", "oo")
+    text = text.replace("\\cdot", "*").replace("\\times", "*")
+    text = text.replace("^\\circ", "").replace("\\circ", "")
+    text = text.replace("\\%", "")
+    text = re.sub(r"\\[A-Za-z]+", "", text)
+    text = text.replace("\\", "")
     text = text.replace("{", "").replace("}", "")
     text = text.replace(",", "")
-    text = text.replace("\\%", "")
     text = re.sub(r"\s+", "", text)
     if re.fullmatch(r"[+-]?\d+(?:\.\d+)?", text or ""):
         sign = ""
@@ -93,29 +110,54 @@ def normalize_answer(raw: str) -> str:
     return text
 
 
+class _SympyTimeout(Exception):
+    pass
+
+
+def _raise_sympy_timeout(signum: int, frame: object) -> None:
+    del signum, frame
+    raise _SympyTimeout()
+
+
+def _sympy_equal(pred_norm: str, gold_norm: str) -> bool:
+    import sympy
+    from sympy.parsing.sympy_parser import (
+        implicit_multiplication_application,
+        parse_expr,
+        standard_transformations,
+    )
+
+    transforms = standard_transformations + (implicit_multiplication_application,)
+    pred_expr = parse_expr(pred_norm, transformations=transforms, evaluate=True)
+    gold_expr = parse_expr(gold_norm, transformations=transforms, evaluate=True)
+    difference = sympy.simplify(pred_expr - gold_expr)
+    return bool(difference == 0)
+
+
 def answers_equivalent(prediction: str, gold: str) -> bool:
-    pred_norm = normalize_answer(prediction)
-    gold_norm = normalize_answer(gold)
+    try:
+        pred_norm = normalize_answer(prediction)
+        gold_norm = normalize_answer(gold)
+    except Exception:
+        return False
     if pred_norm == gold_norm and pred_norm != "":
         return True
     if not pred_norm or not gold_norm or len(pred_norm) > 200 or len(gold_norm) > 200:
         return False
+    if not hasattr(signal, "setitimer"):
+        try:
+            return _sympy_equal(pred_norm, gold_norm)
+        except Exception:
+            return False
+    previous = signal.signal(signal.SIGALRM, _raise_sympy_timeout)
+    signal.setitimer(signal.ITIMER_REAL, 1.0)
     try:
-        import sympy
-        from sympy.parsing.sympy_parser import (
-            implicit_multiplication_application,
-            parse_expr,
-            standard_transformations,
-        )
-    except ImportError:
+        return _sympy_equal(pred_norm, gold_norm)
+    except Exception:
         return False
-    transforms = standard_transformations + (implicit_multiplication_application,)
-    try:
-        pred_expr = parse_expr(pred_norm, transformations=transforms, evaluate=True)
-        gold_expr = parse_expr(gold_norm, transformations=transforms, evaluate=True)
-        return bool(sympy.simplify(pred_expr - gold_expr) == 0)
-    except (SyntaxError, TypeError, ValueError, sympy.SympifyError):
-        return False
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 def prediction_answer(text: str, benchmark: str) -> str | None:
@@ -138,31 +180,52 @@ def gold_answer(row: dict[str, Any], benchmark: str) -> str:
     return extract_boxed(str(row.get("solution", ""))) or ""
 
 
-def load_done_ids(path: Path) -> set[str]:
-    done: set[str] = set()
+def load_saved_rows(path: Path) -> list[dict[str, Any]]:
+    order: list[str] = []
+    latest: dict[str, dict[str, Any]] = {}
     if not path.exists():
-        return done
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            line = line.strip()
-            if not line:
-                continue
-            done.add(str(json.loads(line)["id"]))
-    return done
-
-
-def score_file(path: Path) -> tuple[int, int]:
-    correct = 0
-    total = 0
+        return []
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             line = line.strip()
             if not line:
                 continue
             row = json.loads(line)
-            total += 1
-            correct += int(bool(row["correct"]))
-    return correct, total
+            item_id = str(row["id"])
+            if item_id not in latest:
+                order.append(item_id)
+            latest[item_id] = row
+    return [latest[item_id] for item_id in order]
+
+
+def load_done_ids(path: Path) -> set[str]:
+    return {str(row["id"]) for row in load_saved_rows(path)}
+
+
+def grade_saved_row(row: dict[str, Any]) -> dict[str, Any]:
+    graded = dict(row)
+    answer = str(row.get("pred_answer") or "")
+    gold = str(row.get("gold") or "")
+    try:
+        graded["correct"] = bool(answer) and answers_equivalent(answer, gold)
+        graded.pop("grade_error", None)
+    except Exception as exc:
+        graded["correct"] = False
+        graded["grade_error"] = f"{type(exc).__name__}: {exc}"
+    return graded
+
+
+def regrade_jsonl(path: Path) -> tuple[int, int, int]:
+    rows = [grade_saved_row(row) for row in load_saved_rows(path)]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    temporary.replace(path)
+    correct = sum(int(bool(row.get("correct"))) for row in rows)
+    errors = sum(1 for row in rows if row.get("grade_error"))
+    return correct, len(rows), errors
 
 
 def eval_prompt(problem: str) -> str:
@@ -233,7 +296,7 @@ def run_benchmark(
     output_path: Path,
     batch_size: int,
     max_new_tokens: int,
-) -> tuple[int, int]:
+) -> tuple[int, int, int]:
     rows = load_benchmark(benchmark)
     done = load_done_ids(output_path)
     pending = [row for row in rows if row["id"] not in done]
@@ -248,17 +311,23 @@ def run_benchmark(
                 max_new_tokens,
             )
             for row, prediction in zip(batch, predictions):
-                answer = prediction_answer(prediction, benchmark) or ""
-                record = {
-                    "correct": answers_equivalent(answer, row["gold"]) if answer else False,
+                try:
+                    answer = prediction_answer(prediction, benchmark) or ""
+                except Exception:
+                    answer = ""
+                raw_record = {
+                    "correct": None,
                     "gold": row["gold"],
                     "id": row["id"],
                     "pred_answer": answer,
                     "pred_raw": prediction,
                 }
-                handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
-            handle.flush()
-    return score_file(output_path)
+                handle.write(json.dumps(raw_record, ensure_ascii=False, sort_keys=True) + "\n")
+                handle.flush()
+                graded = grade_saved_row(raw_record)
+                handle.write(json.dumps(graded, ensure_ascii=False, sort_keys=True) + "\n")
+                handle.flush()
+    return regrade_jsonl(output_path)
 
 
 def load_model(model_name: str, adapter: Path | None) -> tuple[Any, Any]:
@@ -281,14 +350,15 @@ def load_model(model_name: str, adapter: Path | None) -> tuple[Any, Any]:
     return model, tokenizer
 
 
-def write_summary(path: Path, args: argparse.Namespace, scores: dict[str, tuple[int, int]]) -> None:
+def write_summary(path: Path, args: argparse.Namespace, scores: dict[str, tuple[int, int, int]]) -> None:
     benchmarks: dict[str, dict[str, object]] = {}
-    for name, (correct, total) in scores.items():
+    for name, (correct, total, n_grade_errors) in scores.items():
         low, high = wilson_interval(correct, total)
         benchmarks[name] = {
             "accuracy": (correct / total) if total else float("nan"),
             "label": "benchmark score",
             "n_correct": correct,
+            "n_grade_errors": n_grade_errors,
             "n_total": total,
             "wilson95": [low, high],
         }
@@ -301,6 +371,7 @@ def write_summary(path: Path, args: argparse.Namespace, scores: dict[str, tuple[
         "label": "benchmark score",
         "lean_checked": False,
         "model": args.model,
+        "n_grade_errors": sum(item[2] for item in scores.values()),
         "seed": args.seed,
     }
     path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -315,27 +386,55 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
+    parser.add_argument("--regrade-only", action="store_true")
     return parser.parse_args()
+
+
+def prediction_paths(output_dir: Path) -> dict[str, Path]:
+    return {
+        "MATH-500": output_dir / "preds_math500.jsonl",
+        "GSM8K": output_dir / "preds_gsm8k.jsonl",
+    }
+
+
+def regrade_saved(args: argparse.Namespace) -> dict[str, tuple[int, int, int]]:
+    scores: dict[str, tuple[int, int, int]] = {}
+    for benchmark, path in prediction_paths(args.output_dir).items():
+        if not path.exists():
+            raise SystemExit(f"missing predictions for {benchmark}: {path}")
+        scores[benchmark] = regrade_jsonl(path)
+    return scores
+
+
+def needs_generation(args: argparse.Namespace) -> bool:
+    for benchmark, path in prediction_paths(args.output_dir).items():
+        expected = {row["id"] for row in load_benchmark(benchmark)}
+        if not expected.issubset(load_done_ids(path)):
+            return True
+    return False
 
 
 def main() -> None:
     args = parse_args()
     marker = args.output_dir / "CELL_DONE"
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    if args.regrade_only:
+        write_summary(args.output_dir / "eval_summary.json", args, regrade_saved(args))
+        marker.write_text("ok\n", encoding="utf-8")
+        return
     if marker.exists():
         return
-    args.output_dir.mkdir(parents=True, exist_ok=True)
+    files = prediction_paths(args.output_dir)
+    if not needs_generation(args):
+        scores = {name: regrade_jsonl(path) for name, path in files.items()}
+        write_summary(args.output_dir / "eval_summary.json", args, scores)
+        marker.write_text("ok\n", encoding="utf-8")
+        return
     model, tokenizer = load_model(args.model, args.adapter)
-    scores: dict[str, tuple[int, int]] = {}
-    files = {"MATH-500": "preds_math500.jsonl", "GSM8K": "preds_gsm8k.jsonl"}
-    for benchmark, filename in files.items():
-        scores[benchmark] = run_benchmark(
-            model,
-            tokenizer,
-            benchmark,
-            args.output_dir / filename,
-            args.batch_size,
-            args.max_new_tokens,
-        )
+    scores = {
+        name: run_benchmark(model, tokenizer, name, path, args.batch_size, args.max_new_tokens)
+        for name, path in files.items()
+    }
     write_summary(args.output_dir / "eval_summary.json", args, scores)
     marker.write_text("ok\n", encoding="utf-8")
 

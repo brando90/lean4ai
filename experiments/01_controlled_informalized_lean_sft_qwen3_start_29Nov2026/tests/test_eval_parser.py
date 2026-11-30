@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -14,6 +16,7 @@ from eval_math import (  # noqa: E402
     extract_hash_answer,
     normalize_answer,
     prediction_answer,
+    regrade_jsonl,
 )
 from formatting import select_to_budget  # noqa: E402
 
@@ -47,6 +50,41 @@ class ExtractorTests(unittest.TestCase):
 
     def test_missing_answer_is_not_equivalent(self) -> None:
         self.assertFalse(answers_equivalent("", "4"))
+
+    def test_latex_gold_never_raises(self) -> None:
+        samples = (
+            r"\frac{14}{3}",
+            r"\text{(C)}",
+            r"3\sqrt{13}",
+            r"\left( 3, \frac{\pi}{2} \right)",
+            r"10^\circ",
+            r"\infty",
+        )
+        for sample in samples:
+            self.assertIsInstance(answers_equivalent(sample, sample), bool)
+            self.assertIsInstance(answers_equivalent(r"garbage \notacommand{", sample), bool)
+        self.assertTrue(answers_equivalent(r"\frac{14}{3}", "14/3"))
+
+    def test_garbage_returns_false(self) -> None:
+        self.assertFalse(answers_equivalent("\\", r"\notacommand{"))
+        self.assertFalse(answers_equivalent("totally garbage", r"\infty"))
+
+    def test_regrade_uses_saved_prediction(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "preds_math500.jsonl"
+            row = {
+                "correct": None,
+                "gold": r"\frac{14}{3}",
+                "id": "p1",
+                "pred_answer": "14/3",
+                "pred_raw": "raw",
+            }
+            path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+            correct, total, errors = regrade_jsonl(path)
+            self.assertEqual((correct, total, errors), (1, 1, 0))
+            saved = json.loads(path.read_text(encoding="utf-8").strip())
+            self.assertTrue(saved["correct"])
+            self.assertNotIn("grade_error", saved)
 
 
 class BudgetTests(unittest.TestCase):

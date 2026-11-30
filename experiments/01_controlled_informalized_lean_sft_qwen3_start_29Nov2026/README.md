@@ -32,6 +32,12 @@ Each array task trains one cell, then evaluates it. Data, runs, logs, and `TMPDI
 python3 analyze.py --runs "$SCRATCH/lean4ai_exp01/runs" --out results.md
 ```
 
+If a cell already wrote predictions and then died in the grader, re-score them without loading the model:
+
+```bash
+python3 eval_math.py --regrade-only --arm base --output-dir "$SCRATCH/lean4ai_exp01/runs/base"
+```
+
 ## Layout
 
 ```text
