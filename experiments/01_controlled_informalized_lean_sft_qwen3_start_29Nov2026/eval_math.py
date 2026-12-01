@@ -160,12 +160,45 @@ def answers_equivalent(prediction: str, gold: str) -> bool:
         signal.signal(signal.SIGALRM, previous)
 
 
+_NEXT_ITEM = re.compile(r"(?:^|\n)\s*(?:Problem|Question)\s*:", re.IGNORECASE)
+_LAST_NUMBER = re.compile(
+    r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+)|\d+)(?:\.\d+)?"
+    r"(?:\s*/\s*[+-]?(?:(?:\d{1,3}(?:,\d{3})+)|\d+)(?:\.\d+)?)?"
+)
+GSM8K_STOP_STRINGS = ("\nProblem:", "\nQuestion:")
+GSM8K_UNRECOVERABLE = (
+    "GSM8K generation has no #### line, boxed answer, or trailing number "
+    "before the next Problem/Question marker. Regenerate this item; "
+    "regrading cannot invent an answer that was cut off."
+)
+
+
+def clip_gsm8k_continuation(text: str) -> str:
+    match = _NEXT_ITEM.search(text)
+    if match is None:
+        return text
+    if match.start() == 0:
+        return ""
+    return text[: match.start()]
+
+
+def extract_last_number(text: str) -> str | None:
+    matches = list(_LAST_NUMBER.finditer(text))
+    if not matches:
+        return None
+    return matches[-1].group(0)
+
+
 def prediction_answer(text: str, benchmark: str) -> str | None:
     if benchmark == "GSM8K":
-        hashed = extract_hash_answer(text)
+        clipped = clip_gsm8k_continuation(text)
+        hashed = extract_hash_answer(clipped)
         if hashed:
             return hashed
-        return extract_boxed(text)
+        boxed = extract_boxed(clipped)
+        if boxed:
+            return boxed
+        return extract_last_number(clipped)
     boxed = extract_boxed(text)
     if boxed:
         return boxed
@@ -202,21 +235,45 @@ def load_done_ids(path: Path) -> set[str]:
     return {str(row["id"]) for row in load_saved_rows(path)}
 
 
-def grade_saved_row(row: dict[str, Any]) -> dict[str, Any]:
+def benchmark_for_path(path: Path) -> str:
+    name = path.name.lower()
+    if "gsm8k" in name:
+        return "GSM8K"
+    if "math" in name:
+        return "MATH-500"
+    raise ValueError(f"cannot tell the benchmark from {path.name}")
+
+
+def grade_saved_row(row: dict[str, Any], benchmark: str | None = None) -> dict[str, Any]:
     graded = dict(row)
-    answer = str(row.get("pred_answer") or "")
-    gold = str(row.get("gold") or "")
+    raw = row.get("pred_raw")
     try:
-        graded["correct"] = bool(answer) and answers_equivalent(answer, gold)
+        stored = str(row.get("pred_answer") or "")
+        answer = stored
+        if benchmark is not None and isinstance(raw, str) and raw != "":
+            extracted = prediction_answer(raw, benchmark)
+            if extracted:
+                answer = extracted
+            elif benchmark == "GSM8K":
+                answer = ""
+        graded["pred_answer"] = answer
+        graded["correct"] = bool(answer) and answers_equivalent(answer, str(row.get("gold") or ""))
         graded.pop("grade_error", None)
+        if benchmark == "GSM8K" and not answer:
+            graded["answer_unrecoverable"] = True
+            graded["grade_note"] = GSM8K_UNRECOVERABLE
+        else:
+            graded.pop("answer_unrecoverable", None)
+            graded.pop("grade_note", None)
     except Exception as exc:
         graded["correct"] = False
         graded["grade_error"] = f"{type(exc).__name__}: {exc}"
     return graded
 
 
-def regrade_jsonl(path: Path) -> tuple[int, int, int]:
-    rows = [grade_saved_row(row) for row in load_saved_rows(path)]
+def regrade_jsonl(path: Path) -> tuple[int, int, int, int]:
+    benchmark = benchmark_for_path(path)
+    rows = [grade_saved_row(row, benchmark) for row in load_saved_rows(path)]
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
     with temporary.open("w", encoding="utf-8") as handle:
@@ -225,7 +282,8 @@ def regrade_jsonl(path: Path) -> tuple[int, int, int]:
     temporary.replace(path)
     correct = sum(int(bool(row.get("correct"))) for row in rows)
     errors = sum(1 for row in rows if row.get("grade_error"))
-    return correct, len(rows), errors
+    unrecoverable = sum(1 for row in rows if row.get("answer_unrecoverable"))
+    return correct, len(rows), errors, unrecoverable
 
 
 def eval_prompt(problem: str) -> str:
@@ -261,7 +319,13 @@ def load_benchmark(name: str) -> list[dict[str, str]]:
     raise SystemExit(f"unknown benchmark {name}")
 
 
-def generate_greedy(model: Any, tokenizer: Any, prompts: list[str], max_new_tokens: int) -> list[str]:
+def generate_greedy(
+    model: Any,
+    tokenizer: Any,
+    prompts: list[str],
+    max_new_tokens: int,
+    stop_strings: tuple[str, ...] | None = None,
+) -> list[str]:
     import torch
 
     tokenizer.padding_side = "left"
@@ -276,11 +340,18 @@ def generate_greedy(model: Any, tokenizer: Any, prompts: list[str], max_new_toke
     encoded = {key: value.to(device) for key, value in encoded.items()}
     prompt_width = int(encoded["input_ids"].shape[1])
     gen_kwargs: dict[str, Any] = {"max_new_tokens": max_new_tokens, "do_sample": False}
+    if stop_strings:
+        gen_kwargs["stop_strings"] = list(stop_strings)
+        gen_kwargs["tokenizer"] = tokenizer
     try:
         output = model.generate(**encoded, temperature=0.0, **gen_kwargs)
     except ValueError as exc:
         if "temperature" not in str(exc).lower():
             raise
+        output = model.generate(**encoded, **gen_kwargs)
+    except TypeError:
+        gen_kwargs.pop("stop_strings", None)
+        gen_kwargs.pop("tokenizer", None)
         output = model.generate(**encoded, **gen_kwargs)
     texts: list[str] = []
     for row in output:
@@ -296,7 +367,7 @@ def run_benchmark(
     output_path: Path,
     batch_size: int,
     max_new_tokens: int,
-) -> tuple[int, int, int]:
+) -> tuple[int, int, int, int]:
     rows = load_benchmark(benchmark)
     done = load_done_ids(output_path)
     pending = [row for row in rows if row["id"] not in done]
@@ -304,11 +375,13 @@ def run_benchmark(
     with output_path.open("a", encoding="utf-8") as handle:
         for start in range(0, len(pending), batch_size):
             batch = pending[start : start + batch_size]
+            stops = GSM8K_STOP_STRINGS if benchmark == "GSM8K" else None
             predictions = generate_greedy(
                 model,
                 tokenizer,
                 [eval_prompt(row["problem"]) for row in batch],
                 max_new_tokens,
+                stop_strings=stops,
             )
             for row, prediction in zip(batch, predictions):
                 try:
@@ -324,7 +397,7 @@ def run_benchmark(
                 }
                 handle.write(json.dumps(raw_record, ensure_ascii=False, sort_keys=True) + "\n")
                 handle.flush()
-                graded = grade_saved_row(raw_record)
+                graded = grade_saved_row(raw_record, benchmark)
                 handle.write(json.dumps(graded, ensure_ascii=False, sort_keys=True) + "\n")
                 handle.flush()
     return regrade_jsonl(output_path)
@@ -338,7 +411,10 @@ def load_model(model_name: str, adapter: Path | None) -> tuple[Any, Any]:
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype)
+    try:
+        model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype)
+    except TypeError:
+        model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype)
     if adapter is not None:
         from peft import PeftModel
 
@@ -350,13 +426,14 @@ def load_model(model_name: str, adapter: Path | None) -> tuple[Any, Any]:
     return model, tokenizer
 
 
-def write_summary(path: Path, args: argparse.Namespace, scores: dict[str, tuple[int, int, int]]) -> None:
+def write_summary(path: Path, args: argparse.Namespace, scores: dict[str, tuple[int, int, int, int]]) -> None:
     benchmarks: dict[str, dict[str, object]] = {}
-    for name, (correct, total, n_grade_errors) in scores.items():
+    for name, (correct, total, n_grade_errors, n_unrecoverable) in scores.items():
         low, high = wilson_interval(correct, total)
         benchmarks[name] = {
             "accuracy": (correct / total) if total else float("nan"),
             "label": "benchmark score",
+            "n_answer_unrecoverable": n_unrecoverable,
             "n_correct": correct,
             "n_grade_errors": n_grade_errors,
             "n_total": total,
@@ -366,11 +443,17 @@ def write_summary(path: Path, args: argparse.Namespace, scores: dict[str, tuple[
         "adapter": None if args.adapter is None else str(args.adapter),
         "arm": args.arm,
         "benchmarks": benchmarks,
-        "decoding": {"do_sample": False, "max_new_tokens": args.max_new_tokens, "temperature": 0},
+        "decoding": {
+            "do_sample": False,
+            "gsm8k_stop_strings": list(GSM8K_STOP_STRINGS),
+            "max_new_tokens": args.max_new_tokens,
+            "temperature": 0,
+        },
         "differential_testing": False,
         "label": "benchmark score",
         "lean_checked": False,
         "model": args.model,
+        "n_answer_unrecoverable": sum(item[3] for item in scores.values()),
         "n_grade_errors": sum(item[2] for item in scores.values()),
         "seed": args.seed,
     }
@@ -397,8 +480,8 @@ def prediction_paths(output_dir: Path) -> dict[str, Path]:
     }
 
 
-def regrade_saved(args: argparse.Namespace) -> dict[str, tuple[int, int, int]]:
-    scores: dict[str, tuple[int, int, int]] = {}
+def regrade_saved(args: argparse.Namespace) -> dict[str, tuple[int, int, int, int]]:
+    scores: dict[str, tuple[int, int, int, int]] = {}
     for benchmark, path in prediction_paths(args.output_dir).items():
         if not path.exists():
             raise SystemExit(f"missing predictions for {benchmark}: {path}")

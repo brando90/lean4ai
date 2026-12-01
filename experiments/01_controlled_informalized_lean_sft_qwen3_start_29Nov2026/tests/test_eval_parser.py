@@ -19,6 +19,7 @@ from eval_math import (  # noqa: E402
     regrade_jsonl,
 )
 from formatting import select_to_budget  # noqa: E402
+from train_sft import integer_warmup_steps  # noqa: E402
 
 
 class ExtractorTests(unittest.TestCase):
@@ -69,6 +70,55 @@ class ExtractorTests(unittest.TestCase):
         self.assertFalse(answers_equivalent("\\", r"\notacommand{"))
         self.assertFalse(answers_equivalent("totally garbage", r"\infty"))
 
+    def test_gsm8k_stops_at_next_problem_and_takes_last_number(self) -> None:
+        rambling = (
+            "Janet starts with 16 eggs. She eats 3 and uses 2, so 16-3-2 = 11.\n"
+            "The answer is 11.\n"
+            "Problem:\nWhat is 2+2?\nSolution:\n4"
+        )
+        self.assertEqual(prediction_answer(rambling, "GSM8K"), "11")
+        self.assertTrue(answers_equivalent(prediction_answer(rambling, "GSM8K") or "", "11"))
+
+    def test_gsm8k_keeps_hash_and_strips_commas(self) -> None:
+        text = "#### 1,000\nProblem:\nThe next answer is 9"
+        self.assertEqual(prediction_answer(text, "GSM8K"), "1,000")
+        self.assertTrue(answers_equivalent("1,000", "1000"))
+
+    def test_gsm8k_plain_number_without_box(self) -> None:
+        text = "She sells 5 of 20, so 15 remain."
+        self.assertEqual(prediction_answer(text, "GSM8K"), "15")
+        self.assertIsNone(prediction_answer(text, "MATH-500"))
+
+    def test_gsm8k_regrade_reads_raw_not_old_extract(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "preds_gsm8k.jsonl"
+            row = {
+                "correct": False,
+                "gold": "11",
+                "id": "0",
+                "pred_answer": "",
+                "pred_raw": "16-3-2 = 11.\nProblem:\n2+2=4",
+            }
+            path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+            correct, total, errors, unrecoverable = regrade_jsonl(path)
+            self.assertEqual((correct, total, errors, unrecoverable), (1, 1, 0, 0))
+
+    def test_gsm8k_unrecoverable_when_no_number(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "preds_gsm8k.jsonl"
+            row = {
+                "correct": False,
+                "gold": "5",
+                "id": "1",
+                "pred_answer": "",
+                "pred_raw": "I am not sure.",
+            }
+            path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+            correct, total, errors, unrecoverable = regrade_jsonl(path)
+            self.assertEqual((correct, total, errors, unrecoverable), (0, 1, 0, 1))
+            saved = json.loads(path.read_text(encoding="utf-8").strip())
+            self.assertIn("Regenerate", saved["grade_note"])
+
     def test_regrade_uses_saved_prediction(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "preds_math500.jsonl"
@@ -80,8 +130,8 @@ class ExtractorTests(unittest.TestCase):
                 "pred_raw": "raw",
             }
             path.write_text(json.dumps(row) + "\n", encoding="utf-8")
-            correct, total, errors = regrade_jsonl(path)
-            self.assertEqual((correct, total, errors), (1, 1, 0))
+            correct, total, errors, unrecoverable = regrade_jsonl(path)
+            self.assertEqual((correct, total, errors, unrecoverable), (1, 1, 0, 0))
             saved = json.loads(path.read_text(encoding="utf-8").strip())
             self.assertTrue(saved["correct"])
             self.assertNotIn("grade_error", saved)
@@ -97,6 +147,11 @@ class BudgetTests(unittest.TestCase):
     def test_sum_matches_request(self) -> None:
         taken = select_to_budget([10, 10, 10, 10], 25)
         self.assertEqual(sum(taken), 25)
+
+    def test_warmup_steps_are_integers(self) -> None:
+        self.assertEqual(integer_warmup_steps(244, 0.05), 12)
+        self.assertEqual(integer_warmup_steps(2, 0.05), 1)
+        self.assertEqual(integer_warmup_steps(1, 0.05), 0)
 
 
 if __name__ == "__main__":

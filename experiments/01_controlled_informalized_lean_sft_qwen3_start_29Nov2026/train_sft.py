@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +68,47 @@ def latest_checkpoint(trainer_dir: Path) -> str | None:
     return str(checkpoints[-1])
 
 
+def optimizer_steps(n_rows: int, micro_batch: int, grad_accum: int, max_steps: int | None) -> int:
+    if max_steps is not None:
+        return max_steps
+    return max(1, math.ceil(n_rows / (micro_batch * grad_accum)))
+
+
+def integer_warmup_steps(total_steps: int, ratio: float) -> int:
+    """transformers 5 dropped warmup_ratio; warmup_steps is an int on 4.x and 5.x."""
+    if total_steps <= 1 or ratio <= 0:
+        return 0
+    steps = int(round(total_steps * ratio))
+    return min(max(steps, 1), total_steps - 1)
+
+
+def checkpointing_argument() -> dict[str, bool]:
+    import inspect
+
+    from transformers import TrainingArguments
+
+    params = inspect.signature(TrainingArguments.__init__).parameters
+    if "activation_checkpointing" in params:
+        return {"activation_checkpointing": True}
+    return {"gradient_checkpointing": True}
+
+
+def enable_activation_checkpointing(model: Any) -> None:
+    if hasattr(model, "activation_checkpointing_enable"):
+        model.activation_checkpointing_enable()
+        return
+    model.gradient_checkpointing_enable()
+
+
+def load_causal_lm(model_name: str, dtype: Any) -> Any:
+    from transformers import AutoModelForCausalLM
+
+    try:
+        return AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype)
+    except TypeError:
+        return AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--train-jsonl", type=Path, required=True)
@@ -82,6 +124,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lora-r", type=int, default=16)
     parser.add_argument("--lora-alpha", type=int, default=32)
     parser.add_argument("--lora-dropout", type=float, default=0.05)
+    parser.add_argument("--max-steps", type=int, default=None)
+    parser.add_argument("--smoke", action="store_true")
     return parser.parse_args()
 
 
@@ -95,7 +139,6 @@ def main() -> None:
     from peft import LoraConfig, TaskType, get_peft_model
     from torch.utils.data import Dataset
     from transformers import (
-        AutoModelForCausalLM,
         AutoTokenizer,
         Trainer,
         TrainingArguments,
@@ -134,11 +177,17 @@ def main() -> None:
     tokenizer.padding_side = "right"
     rows = read_jsonl(args.train_jsonl)
     dataset = EncodedDataset(rows, tokenizer, args.max_seq_len)
+    if args.smoke and args.max_steps is None:
+        args.max_steps = 2
+        args.micro_batch = min(args.micro_batch, 1)
+        args.grad_accum = 1
     dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype)
-    model.config.use_cache = False
-    model.enable_input_require_grads()
-    model.gradient_checkpointing_enable()
+    model = load_causal_lm(args.model, dtype)
+    if hasattr(model, "config") and hasattr(model.config, "use_cache"):
+        model.config.use_cache = False
+    if hasattr(model, "enable_input_require_grads"):
+        model.enable_input_require_grads()
+    enable_activation_checkpointing(model)
     model = get_peft_model(
         model,
         LoraConfig(
@@ -152,24 +201,28 @@ def main() -> None:
     )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     trainer_dir = args.output_dir / "trainer"
+    total_steps = optimizer_steps(len(rows), args.micro_batch, args.grad_accum, args.max_steps)
+    warmup_steps = integer_warmup_steps(total_steps, args.warmup_ratio)
+    save_steps = 1 if args.smoke else 100
     train_args = TrainingArguments(
         output_dir=str(trainer_dir),
         per_device_train_batch_size=args.micro_batch,
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.learning_rate,
         lr_scheduler_type="cosine",
-        warmup_ratio=args.warmup_ratio,
+        warmup_steps=warmup_steps,
         num_train_epochs=1,
+        max_steps=args.max_steps if args.max_steps is not None else -1,
         bf16=torch.cuda.is_available(),
-        gradient_checkpointing=True,
-        logging_steps=10,
-        save_steps=100,
+        logging_steps=1 if args.smoke else 10,
+        save_steps=save_steps,
         save_total_limit=2,
         seed=args.seed,
         data_seed=args.seed,
-        report_to=[],
+        report_to="none",
         remove_unused_columns=False,
         dataloader_num_workers=0,
+        **checkpointing_argument(),
     )
     trainer = Trainer(
         model=model,
@@ -195,6 +248,7 @@ def main() -> None:
             "micro_batch": args.micro_batch,
             "target_modules": TARGET_MODULES,
             "warmup_ratio": args.warmup_ratio,
+            "warmup_steps": warmup_steps,
         },
         "label": "training log, not a benchmark score",
         "model": args.model,
@@ -208,6 +262,15 @@ def main() -> None:
         encoding="utf-8",
     )
     done.write_text("ok\n", encoding="utf-8")
+    if args.smoke:
+        from peft import PeftModel
+
+        base = load_causal_lm(args.model, torch.float32)
+        loaded = PeftModel.from_pretrained(base, adapter_dir)
+        loaded.eval()
+        probe = tokenizer("Problem:\n1+1\n\nSolution:\n", return_tensors="pt")
+        with torch.no_grad():
+            loaded(**probe)
 
 
 if __name__ == "__main__":

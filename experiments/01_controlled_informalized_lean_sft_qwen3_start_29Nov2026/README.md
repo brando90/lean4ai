@@ -4,6 +4,8 @@
 
 **Date:** 11-29-2026
 
+**As of 12-01-2026:** training passes warmup as an integer step count so transformers 5 accepts it. GSM8K grading stops at the next `Problem:` or `Question:` and then takes `####`, else `\boxed{}`, else the last number. MATH-500 grading is unchanged. No SFT scores exist yet; only the base eval was attempted. Regrade saved base predictions before reading the GSM8K accuracy. If a row's `grade_note` says to regenerate, that generation was cut off before an answer.
+
 **TLDR:** Preregistered Wave 1 on `Qwen/Qwen3-4B-Base`: eval-only `base`, LoRA SFT on `AI4M/leandojo-informalized`, and a token-matched `AI-MO/NuminaMath-CoT` control, seeds 42, 43, 44. The filtered arm waits for Wave 2. Scores are benchmark scores (no Lean check, no DT). The frozen rule is `PREREG.md`.
 
 ## Launch on Sherlock
@@ -32,7 +34,7 @@ Each array task trains one cell, then evaluates it. Data, runs, logs, and `TMPDI
 python3 analyze.py --runs "$SCRATCH/lean4ai_exp01/runs" --out results.md
 ```
 
-If a cell already wrote predictions and then died in the grader, re-score them without loading the model:
+Re-score saved base GSM8K and MATH-500 predictions without loading the model. This reads both `preds_gsm8k.jsonl` and `preds_math500.jsonl`:
 
 ```bash
 python3 eval_math.py --regrade-only --arm base --output-dir "$SCRATCH/lean4ai_exp01/runs/base"

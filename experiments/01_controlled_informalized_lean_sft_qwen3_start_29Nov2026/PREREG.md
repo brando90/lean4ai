@@ -78,7 +78,7 @@ Identical for `lean_unfiltered` and `nl_math_control`.
 | Precision | bf16 |
 | Gradient checkpointing | on |
 | Learning rate | `2e-5` |
-| Schedule | cosine, warmup ratio 0.05 |
+| Schedule | cosine, warmup ratio 0.05, passed as integer `warmup_steps` (`round(ratio * optimizer_steps)`, at least 1 when there is more than one step). transformers 5 has no `warmup_ratio` argument. |
 | Micro-batch | 2 |
 | Gradient accumulation | 16 |
 | Effective batch | 32 |
@@ -99,7 +99,11 @@ Greedy decoding: `temperature=0`, `do_sample=False`, `max_new_tokens=1024`.
 | MATH-500 | `HuggingFaceH4/MATH-500` | test | 500 |
 | GSM8K | `openai/gsm8k` config `main` | test | 1,319 |
 
-MATH-500 uses the last `\boxed{...}` span. GSM8K uses the last `####` answer, and a boxed span only if `####` is absent. Grading normalizes commas, LaTeX wrappers, fractions, and trailing zeros, then checks string equality and, if needed, symbolic equality. A generation with no extractable answer is incorrect.
+MATH-500 uses the last `\boxed{...}` span, then a `####` line. That rule is unchanged.
+
+GSM8K, amended 12-01-2026 before any SFT cell finished (only the base eval had been started): stop at the next `Problem:` or `Question:` line, then take a `####` answer if present, else a `\boxed{}` span, else the last number before that cutoff. Commas in numbers are stripped. A generation with none of those is incorrect and marked `answer_unrecoverable`. Regrading can recover an answer only when it is already in `pred_raw`. If `max_new_tokens` cut the generation off before any number, regrading cannot invent it and that item has to be regenerated.
+
+Grading normalizes commas, LaTeX wrappers, fractions, and trailing zeros, then checks string equality and, if needed, symbolic equality. A SymPy failure counts as not equivalent. It does not abort the cell.
 
 Each cell writes `preds_math500.jsonl`, `preds_gsm8k.jsonl`, `eval_summary.json`, and `CELL_DONE`. Predictions append and skip ids already in the JSONL, so a requeue does not repeat finished items.
 
