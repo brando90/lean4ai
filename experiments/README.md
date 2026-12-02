@@ -24,5 +24,5 @@
 | [`qwen3_repro_2026_11_01/`](qwen3_repro_2026_11_01/) | ProofNet-v3 `Qwen3-Base` compile `pass@k` reproduction | Completed (`11-01-2026`) |
 | [`pantograph_sft_scaling_2026/`](pantograph_sft_scaling_2026/) | Separate planned Pantograph `SFT` scaling study (`00`–`13` subfolders) | Planned (`0` runs) |
 | [`01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/`](01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/) | Preregistered Qwen3-4B LoRA SFT: public informalized Lean vs token-matched NL-math control | Preregistered (`11-29-2026`, `0` runs) |
-| [`02_exp01_prediction_diagnostics_start_01Dec2026/`](02_exp01_prediction_diagnostics_start_01Dec2026/) | Exploratory CPU diagnostics of saved Exp 01 predictions (`feats.csv.gz`, format vs truncation vs substantive gap) | Active (`12-01-2026`, `6/7` configs analyzed; awaiting `nl_math_control` seed `44`) |
+| [`02_exp01_prediction_diagnostics_start_01Dec2026/`](02_exp01_prediction_diagnostics_start_01Dec2026/) | Exploratory CPU diagnostics of saved Exp 01 predictions (`feats.csv.gz`, format vs truncation vs substantive gap) | Done (`12-01-2026`, all `7/7` configs analyzed incl. `nl_math_control` seed `44`; same verdict) |
 | `march/` & `pass_at_k/` | Early historical scripts/logs | Historical |

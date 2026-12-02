@@ -1,0 +1,8 @@
+n_correct/n_total from each cell's eval_summary.json (Sherlock, Dec 1 2026, all 7 cells done 20:20 PST)
+base GSM8K 1062/1319 MATH-500 168/500
+lean_unfiltered seed 42 GSM8K 1038/1319 MATH-500 133/500
+lean_unfiltered seed 43 GSM8K 1030/1319 MATH-500 135/500
+lean_unfiltered seed 44 GSM8K 1021/1319 MATH-500 144/500
+nl_math_control seed 42 GSM8K 1160/1319 MATH-500 320/500
+nl_math_control seed 43 GSM8K 1168/1319 MATH-500 313/500
+nl_math_control seed 44 GSM8K 1184/1319 MATH-500 322/500

@@ -3,8 +3,29 @@
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/02_exp01_prediction_diagnostics_start_01Dec2026/results.md>
 
 **Date:** 12-01-2026  
-**Last updated:** 12-01-2026 (`5` of `6` SFT runs + `base` complete; single-command rerun ready when `nl_math_control` seed `44` finishes)  
-**Status:** DONE (exploratory diagnostic on existing `10,914` saved prediction rows; Experiment 01's confirmatory seed-level paired $t$-test remains `incomplete` pending `nl_math_control` seed `44`)
+**Last updated:** 12-01-2026 20:35 PST (all `6` of `6` SFT runs + `base` complete; rerun with `nl_math_control` seed `44` done, see "Seed 44 update")  
+**Status:** DONE (exploratory diagnostic on all `12,733` saved prediction rows; Experiment 01's confirmatory seed-level paired $t$-test is now complete in its own `results.md`: H1 not supported)
+
+## Seed 44 update (12-01-2026 20:35 PST): all `7` cells, `12,733` rows
+
+`nl_math_control` seed `44` finished (Sherlock array `54319415_5`, `CELL_DONE`; `MATH-500` `322/500`, `GSM8K` `1184/1319`). `feats.csv.gz` was regenerated on Sherlock with the same `extract_feats.py` and pulled with a size and checksum check (`./exp01_runs/feats.csv.gz`, MD5 `cebb157a72a52d2d63a9397faea3b4f0`, `12,733` rows). `pytest -q tests/test_analyze.py`: `1 passed`. `analyze_exp01_preds.py` reran with the same command, same bootstrap seed `20261201`, `20,000` draws; both cross-checks show `0` mismatches across `14` benchmark runs. Model `Qwen/Qwen3-4B-Base`, harness `experiments/01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/eval_math.py`, **benchmark score**, no Lean check, no DT. The regenerated Experiment 01 `analyze.py` report matches Experiment 01's committed `results.md` exactly (H1 not supported); nothing in Experiment 01 changed.
+
+**Verdict unchanged:** the locked rule still selects **`joint_format_and_substantive`** (candidate (b) ruled out as primary, candidate (c) does not explain the base lead). **One prediction check flips:** `P4a` now **passes** (the `both_extracted` CI upper bound is `-0.0533`, below the `-0.05` bound, narrowly). `P3a` and `P6` still fail, so `2` of `7` blocks fail, not `3`.
+
+| Quantity | 6 cells (`10,914` rows, commit `6d94e18`) | 7 cells (`12,733` rows) |
+|---|---|---|
+| `MATH-500` `lean_unfiltered` minus `nl_math_control`, all problems ($n = 500$) | `-0.3583` `[-0.4007, -0.3160]` | **`-0.3620`** `[-0.4033, -0.3207]` |
+| same, given an extracted answer (`marginal_extracted`) | `-0.1527` `[-0.2023, -0.1039]` | **`-0.1582`** `[-0.2059, -0.1107]` |
+| same, `both_extracted` | `-0.1004` `[-0.1613, -0.0400]`, $n = 186$ | **`-0.1129`** `[-0.1728, -0.0533]`, $n = 183$ |
+| `GSM8K` `lean_unfiltered` minus `nl_math_control` ($n = 1,319$) | `-0.1018` `[-0.1212, -0.0828]` | **`-0.1069`** `[-0.1261, -0.0882]` |
+| `MATH-500` `lean_unfiltered` minus `base`, all / `both_extracted` | `-0.0613` / `+0.0385` | `-0.0613` / `+0.0385` (unchanged, no control data) |
+| `GSM8K` `lean_unfiltered` minus `base` | `-0.0245` `[-0.0452, -0.0033]` | `-0.0245` `[-0.0452, -0.0033]` (unchanged) |
+| `MATH-500` no-answer share, `lean_unfiltered` / `nl_math_control` / `base` | `0.4660` / `0.0510` / `0.3720` | `0.4660` / `0.0533` / `0.3720` |
+| Format effect: gap cut by conditioning on an extracted answer | `20.57 pp` | `20.38 pp` |
+
+Seed `44` per run (`MATH-500`): `nl_math_control` accuracy `0.6440`, no-answer `0.0580`, conditional accuracy `0.6837`; paired against `lean_unfiltered` seed `44` the McNemar counts are `b = 17`, `c = 195` (diff `-0.3560`, exact $p = 1.7 \times 10^{-39}$). `GSM8K` seed `44`: `0.8976` (`1184/1319`), McNemar `b = 42`, `c = 205`.
+
+**Reading:** the third control seed moves every figure by about `0.4 pp` to `1.1 pp` and in the same direction as before, so the Exp 02 conclusions below stand: about `20 pp` of the `-36 pp` `MATH-500` gap is answer-format omission, and a `-11 pp` to `-16 pp` gap against the control remains when answers are extracted. The text in the sections below was written for the `6`-cell run; where it differs, this section and `results/exp01_diagnostics.json` (now `7` cells; the `6`-cell JSON is in git at `6d94e18`) are current. The exploratory caveat is unchanged (conditioning on an extracted answer is not a randomized contrast; no raw generations were read).
 
 ## Bottom line
 

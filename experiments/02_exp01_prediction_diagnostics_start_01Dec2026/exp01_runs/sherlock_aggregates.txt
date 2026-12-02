@@ -1,0 +1,15 @@
+arm seed bench n correct boxed py out runon tok>=1020 has_pred_answer   (Sherlock, Dec 1 2026 ~20:19 PST, script extract_feats.py)
+base 0 gsm8k 1319 1062 56 18 15 17 18 1319
+base 0 math500 500 168 314 61 59 6 58 314
+lean_unfiltered 42 gsm8k 1319 1038 1 0 0 0 4 1319
+lean_unfiltered 42 math500 500 133 254 0 0 0 40 254
+lean_unfiltered 43 gsm8k 1319 1030 1 0 0 0 3 1319
+lean_unfiltered 43 math500 500 135 271 0 0 0 43 271
+lean_unfiltered 44 gsm8k 1319 1021 2 2 2 0 5 1319
+lean_unfiltered 44 math500 500 144 276 0 0 0 41 276
+nl_math_control 42 gsm8k 1319 1160 1282 0 0 0 2 1319
+nl_math_control 42 math500 500 320 472 0 0 0 25 472
+nl_math_control 43 gsm8k 1319 1168 1261 0 0 0 2 1319
+nl_math_control 43 math500 500 313 477 0 0 0 18 477
+nl_math_control 44 gsm8k 1319 1184 1255 0 0 0 0 1319
+nl_math_control 44 math500 500 322 471 0 0 0 19 471

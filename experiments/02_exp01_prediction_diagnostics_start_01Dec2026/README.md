@@ -4,7 +4,7 @@
 
 **Date:** 12-01-2026
 
-**TLDR:** Exploratory CPU-only diagnostics on the `10,914` per-problem saved prediction features (`./exp01_runs/feats.csv.gz`, MD5 `c8147fbcddb133129a342a12c7fe6e75`) from `01_controlled_informalized_lean_sft_qwen3_start_29Nov2026` (`Qwen/Qwen3-4B-Base`, harness `eval_math.py`, **benchmark score**, no Lean check, no DT). Separates missing `\boxed{}` answer delimiters (`~20.6 pp` of the `-35.8 pp` `MATH-500` gap vs. `nl_math_control`), length-cap truncation / run-ons (ruled out), and `base` Python code blocks (ruled out) from the `-10.0 pp` to `-15.3 pp` deficit that persists even when answers are extracted, without altering Experiment 01's locked seed-level paired $t$-test.
+**TLDR:** Exploratory CPU-only diagnostics on the `12,733` per-problem saved prediction features (`./exp01_runs/feats.csv.gz`, MD5 `cebb157a72a52d2d63a9397faea3b4f0`, all `7` cells; the first `6`-cell run had `10,914` rows) from `01_controlled_informalized_lean_sft_qwen3_start_29Nov2026` (`Qwen/Qwen3-4B-Base`, harness `eval_math.py`, **benchmark score**, no Lean check, no DT). Separates missing `\boxed{}` answer delimiters (`~20.6 pp` of the `-35.8 pp` `MATH-500` gap vs. `nl_math_control`), length-cap truncation / run-ons (ruled out), and `base` Python code blocks (ruled out) from the `-10.0 pp` to `-15.3 pp` deficit that persists even when answers are extracted, without altering Experiment 01's locked seed-level paired $t$-test.
 
 ## Goal and decision criterion
 
@@ -45,7 +45,7 @@ results.md
 unset OPENAI_API_KEY ANTHROPIC_API_KEY GEMINI_API_KEY XAI_API_KEY
 pytest -q tests/test_analyze.py
 python3 analyze_exp01_preds.py \
-  --feats ../../../exp01_runs/feats.csv.gz \
+  --feats exp01_runs/feats.csv.gz \
   --out results/exp01_diagnostics.json \
   --fig results/fig_exp01_diagnostics.png
 ```
@@ -61,6 +61,6 @@ python3 analyze_exp01_preds.py \
 |---|---|---|
 | `PROTOCOL.md` & `PREREG.md` | Done | Locked `12-01-2026` prior to computing results |
 | `analyze_exp01_preds.py` & `tests/test_analyze.py` | Done | `1 passed` in `pytest`; `0` cross-check mismatches |
-| `results/exp01_diagnostics.json` & figure | Done | `6` finished configs (`10,914` rows); `nl_math_control` s44 queued |
+| `results/exp01_diagnostics.json` & figure | Done | all `7` configs (`12,733` rows); same verdict, `P4a` now passes (12-01-2026 20:35) |
 | `results.md` | Done | Includes all metrics, counterevidence, and `3` failed sub-predictions |
-| Rerun with `nl_math_control` seed `44` | Blocked | Waiting on Sherlock Slurm queue; single command above reruns |
+| Rerun with `nl_math_control` seed `44` | Done | 12-01-2026 20:35; see `results.md` "Seed 44 update" |
