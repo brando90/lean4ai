@@ -197,6 +197,6 @@ python aggregate_judges.py
 | Claim row in `agent-sync` | Done (`69f4f8b`) |
 | Arms rebuilt, features, overlap | Done |
 | Frontier judging (Codex 400, Claude 100) | Done |
-| `--full-nl` equivalence check | Pending at commit time (full re-pack of 859,494 NL rows still running); result will be recorded here |
+| `--full-nl` equivalence check | **Passed** (12-02 22:08 PST): the full unmodified Exp 01 `pack_arm` over all `859,494` NL rows gives byte-identical JSONLs (`nl_math_control` SHA-256 `8ca19fd0...`, `lean_unfiltered` `58130256...`; `results/manifest_fullcheck.json`). Identity with the Sherlock files is still unverified |
 | GPU follow-up | **Running** since 12-02 21:59 PST on SNAP `skampere1` (direct SSH, no Slurm job id), A100 GPUs 5/6/7 by UUID: `lean_2M` pid `792347`, `nl_2M` pid `792349`, `base` pid `792350`. Logs in `/lfs/skampere1/0/brando9/lean4ai_exp03/logs/`. Measured speed: training about 45 min (`lean_2M`, 211 steps) / 27 min (`nl_2M`); MATH-500 eval about 33 min per pass. ETA for all cells about 12-03 01:30-02:30 PST |
 | Follow-up analysis | `analyze_followup.py` (with fixture test) committed before any result, then run: `python analyze_followup.py --runs <copied runs dir>` |
