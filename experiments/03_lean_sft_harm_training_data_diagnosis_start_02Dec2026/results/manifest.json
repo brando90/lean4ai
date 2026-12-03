@@ -1,0 +1,22 @@
+{
+  "achieved_tokens_per_arm": 8000000,
+  "arms": {
+    "lean_unfiltered": {
+      "rows": 26961,
+      "sha256": "581302569907f0e351c92513498cbd45584fdc26fbb6c9f4d1206e9314bc1df1",
+      "tokens": 8000000
+    },
+    "nl_math_control": {
+      "rows": 16042,
+      "sha256": "8ca19fd043c6fe83a471ea54c8f93c2988fad4ba9e4465d36224197d84891c01",
+      "tokens": 8000000
+    }
+  },
+  "label": "reconstructed training-arm manifest, not a benchmark score",
+  "lean_dataset_revision": "e831e392cc46112cf1abf147cbd3746f95ada65a",
+  "lean_pairs_available": 31127,
+  "nl_dataset_revision": "9d8d210c9f6a36c8f3cd84045668c9b7800ef517",
+  "nl_packing": "lazy-prefix",
+  "nl_pairs_available": 859494,
+  "tokenizer_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+}

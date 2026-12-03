@@ -1,0 +1,433 @@
+{
+  "label": "training-data diagnostics, not a benchmark score",
+  "arms": {
+    "lean_unfiltered": {
+      "rows": 26961,
+      "tokens": 8000000,
+      "has_boxed": {
+        "k": 157,
+        "share": 0.0058,
+        "wilson95": [
+          0.005,
+          0.0068
+        ]
+      },
+      "has_hash_answer": {
+        "k": 3,
+        "share": 0.0001,
+        "wilson95": [
+          0.0,
+          0.0003
+        ]
+      },
+      "has_answer_phrase": {
+        "k": 139,
+        "share": 0.0052,
+        "wilson95": [
+          0.0044,
+          0.0061
+        ]
+      },
+      "has_explicit_answer_marker": {
+        "k": 176,
+        "share": 0.0065,
+        "wilson95": [
+          0.0056,
+          0.0076
+        ]
+      },
+      "last_line_has_digit": {
+        "k": 6685,
+        "share": 0.248,
+        "wilson95": [
+          0.2428,
+          0.2531
+        ]
+      },
+      "qed_phrase": {
+        "k": 2590,
+        "share": 0.0961,
+        "wilson95": [
+          0.0926,
+          0.0996
+        ]
+      },
+      "has_code_fence": {
+        "k": 1568,
+        "share": 0.0582,
+        "wilson95": [
+          0.0554,
+          0.061
+        ]
+      },
+      "lean3_begin_block": {
+        "k": 185,
+        "share": 0.0069,
+        "wilson95": [
+          0.0059,
+          0.0079
+        ]
+      },
+      "has_4space_indented_line": {
+        "k": 17872,
+        "share": 0.6629,
+        "wilson95": [
+          0.6572,
+          0.6685
+        ]
+      },
+      "prompt_is_lean_name_only": {
+        "k": 26961,
+        "share": 1.0,
+        "wilson95": [
+          0.9999,
+          1.0
+        ]
+      },
+      "hit_max_seq_len": {
+        "k": 67,
+        "share": 0.0025,
+        "wilson95": [
+          0.002,
+          0.0032
+        ]
+      },
+      "n_tokens": {
+        "p10": 129.0,
+        "p50": 265.0,
+        "p90": 491.0,
+        "mean": 296.7248989280813,
+        "max": 1024.0
+      },
+      "resp_chars": {
+        "p10": 399.0,
+        "p50": 840.0,
+        "p90": 1526.0,
+        "mean": 923.9524127443344,
+        "max": 4992.0
+      },
+      "digit_frac": {
+        "p10": 0.0,
+        "p50": 0.001098901098901099,
+        "p90": 0.017878426698450536,
+        "mean": 0.00598087818282828,
+        "max": 0.35095137420718814
+      },
+      "lean_markers_per_kchar": {
+        "p10": 0.0,
+        "p50": 13.001083423618635,
+        "p90": 62.5,
+        "mean": 24.281749719126523,
+        "max": 140.8450704225352
+      },
+      "prompt_tokens_total": 400245,
+      "supervised_tokens_total": 7599755,
+      "optimizer_steps_at_micro2_accum16": 843,
+      "prompt_chars": {
+        "p10": 24.0,
+        "p50": 34.0,
+        "p90": 52.0,
+        "mean": 36.02870813397129,
+        "max": 104.0
+      },
+      "mathlib_area_top15": [
+        [
+          "Mathlib/Data",
+          7210,
+          0.2674
+        ],
+        [
+          "Mathlib/Algebra",
+          3017,
+          0.1119
+        ],
+        [
+          "Mathlib/Analysis",
+          2465,
+          0.0914
+        ],
+        [
+          "Mathlib/Topology",
+          2064,
+          0.0766
+        ],
+        [
+          "Mathlib/MeasureTheory",
+          1392,
+          0.0516
+        ],
+        [
+          "Mathlib/Order",
+          1390,
+          0.0516
+        ],
+        [
+          "Mathlib/CategoryTheory",
+          1287,
+          0.0477
+        ],
+        [
+          "Mathlib/LinearAlgebra",
+          1254,
+          0.0465
+        ],
+        [
+          "Mathlib/RingTheory",
+          1167,
+          0.0433
+        ],
+        [
+          "Std/Data",
+          958,
+          0.0355
+        ],
+        [
+          "Mathlib/GroupTheory",
+          902,
+          0.0335
+        ],
+        [
+          "Mathlib/SetTheory",
+          666,
+          0.0247
+        ],
+        [
+          "Mathlib/Combinatorics",
+          592,
+          0.022
+        ],
+        [
+          "Mathlib/NumberTheory",
+          420,
+          0.0156
+        ],
+        [
+          "Mathlib/Logic",
+          296,
+          0.011
+        ]
+      ]
+    },
+    "nl_math_control": {
+      "rows": 16042,
+      "tokens": 8000000,
+      "has_boxed": {
+        "k": 14879,
+        "share": 0.9275,
+        "wilson95": [
+          0.9234,
+          0.9314
+        ]
+      },
+      "has_hash_answer": {
+        "k": 563,
+        "share": 0.0351,
+        "wilson95": [
+          0.0324,
+          0.0381
+        ]
+      },
+      "has_answer_phrase": {
+        "k": 3102,
+        "share": 0.1934,
+        "wilson95": [
+          0.1873,
+          0.1996
+        ]
+      },
+      "has_explicit_answer_marker": {
+        "k": 15006,
+        "share": 0.9354,
+        "wilson95": [
+          0.9315,
+          0.9391
+        ]
+      },
+      "last_line_has_digit": {
+        "k": 10536,
+        "share": 0.6568,
+        "wilson95": [
+          0.6494,
+          0.6641
+        ]
+      },
+      "qed_phrase": {
+        "k": 50,
+        "share": 0.0031,
+        "wilson95": [
+          0.0024,
+          0.0041
+        ]
+      },
+      "has_code_fence": {
+        "k": 31,
+        "share": 0.0019,
+        "wilson95": [
+          0.0014,
+          0.0027
+        ]
+      },
+      "lean3_begin_block": {
+        "k": 0,
+        "share": 0.0,
+        "wilson95": [
+          0.0,
+          0.0002
+        ]
+      },
+      "has_4space_indented_line": {
+        "k": 836,
+        "share": 0.0521,
+        "wilson95": [
+          0.0488,
+          0.0557
+        ]
+      },
+      "prompt_is_lean_name_only": {
+        "k": 0,
+        "share": 0.0,
+        "wilson95": [
+          0.0,
+          0.0002
+        ]
+      },
+      "hit_max_seq_len": {
+        "k": 1086,
+        "share": 0.0677,
+        "wilson95": [
+          0.0639,
+          0.0717
+        ]
+      },
+      "n_tokens": {
+        "p10": 210.0,
+        "p50": 446.0,
+        "p90": 923.0,
+        "mean": 498.6909362922329,
+        "max": 1024.0
+      },
+      "resp_chars": {
+        "p10": 439.0,
+        "p50": 987.0,
+        "p90": 2061.8999999999996,
+        "mean": 1126.2845031791546,
+        "max": 4067.0
+      },
+      "digit_frac": {
+        "p10": 0.018404907975460124,
+        "p50": 0.050598935875637484,
+        "p90": 0.10187874828873028,
+        "mean": 0.0569310639185686,
+        "max": 1.0
+      },
+      "lean_markers_per_kchar": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 0.06665466165242363,
+        "max": 59.55334987593052
+      },
+      "prompt_tokens_total": 1424115,
+      "supervised_tokens_total": 6575885,
+      "optimizer_steps_at_micro2_accum16": 502,
+      "prompt_chars": {
+        "p10": 93.0,
+        "p50": 214.0,
+        "p90": 448.0,
+        "mean": 252.0602169305573,
+        "max": 2925.0
+      },
+      "numina_source": [
+        [
+          "cn_k12",
+          5266,
+          0.3283
+        ],
+        [
+          "synthetic_math",
+          3185,
+          0.1985
+        ],
+        [
+          "orca_math",
+          2775,
+          0.173
+        ],
+        [
+          "olympiads",
+          2674,
+          0.1667
+        ],
+        [
+          "synthetic_amc",
+          1173,
+          0.0731
+        ],
+        [
+          "aops_forum",
+          595,
+          0.0371
+        ],
+        [
+          "gsm8k",
+          166,
+          0.0103
+        ],
+        [
+          "math",
+          133,
+          0.0083
+        ],
+        [
+          "amc_aime",
+          71,
+          0.0044
+        ],
+        [
+          "UNMAPPED",
+          4,
+          0.0002
+        ]
+      ]
+    }
+  },
+  "benchmark_overlap_tfidf": {
+    "math500__lean_unfiltered": {
+      "mean_max_cosine": 0.16,
+      "median_max_cosine": 0.1449,
+      "share_max_cosine_ge_0.5": 0.01,
+      "share_max_cosine_ge_0.8": 0.0,
+      "n_ge_0.8": 0,
+      "train_rows_with_exact_benchmark_problem": 0
+    },
+    "math500__nl_math_control": {
+      "mean_max_cosine": 0.265,
+      "median_max_cosine": 0.2456,
+      "share_max_cosine_ge_0.5": 0.038,
+      "share_max_cosine_ge_0.8": 0.0,
+      "n_ge_0.8": 0,
+      "train_rows_with_exact_benchmark_problem": 0
+    },
+    "gsm8k__lean_unfiltered": {
+      "mean_max_cosine": 0.063,
+      "median_max_cosine": 0.0583,
+      "share_max_cosine_ge_0.5": 0.0,
+      "share_max_cosine_ge_0.8": 0.0,
+      "n_ge_0.8": 0,
+      "train_rows_with_exact_benchmark_problem": 0
+    },
+    "gsm8k__nl_math_control": {
+      "mean_max_cosine": 0.1926,
+      "median_max_cosine": 0.1805,
+      "share_max_cosine_ge_0.5": 0.003,
+      "share_max_cosine_ge_0.8": 0.0,
+      "n_ge_0.8": 0,
+      "train_rows_with_exact_benchmark_problem": 0
+    }
+  },
+  "overlap_method": "TF-IDF word 1-2 grams (sublinear tf, min_df=2), fit on both arms + both benchmarks; per benchmark problem, max cosine over all training rows (problem + solution). Exact = normalized problem string equality.",
+  "judge_sample": {
+    "seed": 20261202,
+    "n_per_arm": 200
+  }
+}

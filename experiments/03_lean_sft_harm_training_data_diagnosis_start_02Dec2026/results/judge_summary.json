@@ -1,0 +1,395 @@
+{
+  "label": "frontier-judge labels of training targets, not a benchmark score",
+  "lanes": {
+    "claude_vals": {
+      "lean_unfiltered": {
+        "n": 50,
+        "worked_computation": {
+          "k": 5,
+          "share": 0.1,
+          "wilson95": [
+            0.0435,
+            0.2136
+          ]
+        },
+        "explicit_final_answer": {
+          "k": 1,
+          "share": 0.02,
+          "wilson95": [
+            0.0035,
+            0.105
+          ]
+        },
+        "has_math_error_or_hallucination": {
+          "k": 31,
+          "share": 0.62,
+          "wilson95": [
+            0.4815,
+            0.7414
+          ]
+        },
+        "truncated_or_broken": {
+          "k": 3,
+          "share": 0.06,
+          "wilson95": [
+            0.0206,
+            0.1622
+          ]
+        },
+        "fidelity_1to5": {
+          "mean": 2.62,
+          "n": 50,
+          "dist": {
+            "1": 8,
+            "2": 15,
+            "3": 16,
+            "4": 10,
+            "5": 1
+          }
+        },
+        "quality_1to5": {
+          "mean": 1.48,
+          "n": 50,
+          "dist": {
+            "1": 27,
+            "2": 22,
+            "3": 1
+          }
+        },
+        "benchmark_skill_overlap_0to2": {
+          "mean": 0.26,
+          "n": 50,
+          "dist": {
+            "0": 37,
+            "1": 13
+          }
+        },
+        "task_type": {
+          "proof_of_statement": 46,
+          "definition_or_api_explanation": 3,
+          "computational_problem": 1
+        },
+        "topic": {
+          "order_lattice_set_logic": 13,
+          "abstract_algebra": 9,
+          "calculus_real_analysis": 6,
+          "category_theory": 5,
+          "algebra": 4,
+          "linear_algebra": 4,
+          "data_structures_cs": 3,
+          "topology_measure": 1,
+          "counting_probability": 1,
+          "other": 1,
+          "precalculus_intermediate_algebra": 1,
+          "number_theory": 1,
+          "geometry": 1
+        }
+      },
+      "nl_math_control": {
+        "n": 50,
+        "worked_computation": {
+          "k": 42,
+          "share": 0.84,
+          "wilson95": [
+            0.7149,
+            0.9166
+          ]
+        },
+        "explicit_final_answer": {
+          "k": 42,
+          "share": 0.84,
+          "wilson95": [
+            0.7149,
+            0.9166
+          ]
+        },
+        "has_math_error_or_hallucination": {
+          "k": 14,
+          "share": 0.28,
+          "wilson95": [
+            0.1747,
+            0.4167
+          ]
+        },
+        "truncated_or_broken": {
+          "k": 5,
+          "share": 0.1,
+          "wilson95": [
+            0.0435,
+            0.2136
+          ]
+        },
+        "fidelity_1to5": {
+          "mean": 3.78,
+          "n": 50,
+          "dist": {
+            "1": 7,
+            "2": 4,
+            "3": 7,
+            "4": 7,
+            "5": 25
+          }
+        },
+        "quality_1to5": {
+          "mean": 3.08,
+          "n": 50,
+          "dist": {
+            "1": 9,
+            "2": 10,
+            "3": 5,
+            "4": 20,
+            "5": 6
+          }
+        },
+        "benchmark_skill_overlap_0to2": {
+          "mean": 1.56,
+          "n": 50,
+          "dist": {
+            "0": 3,
+            "1": 16,
+            "2": 31
+          }
+        },
+        "task_type": {
+          "computational_problem": 40,
+          "other": 6,
+          "proof_of_statement": 4
+        },
+        "topic": {
+          "algebra": 14,
+          "precalculus_intermediate_algebra": 12,
+          "geometry": 9,
+          "arithmetic_word_problem": 6,
+          "number_theory": 3,
+          "order_lattice_set_logic": 2,
+          "other": 2,
+          "counting_probability": 1,
+          "data_structures_cs": 1
+        }
+      }
+    },
+    "codex_vals": {
+      "lean_unfiltered": {
+        "n": 200,
+        "worked_computation": {
+          "k": 53,
+          "share": 0.265,
+          "wilson95": [
+            0.2087,
+            0.3302
+          ]
+        },
+        "explicit_final_answer": {
+          "k": 6,
+          "share": 0.03,
+          "wilson95": [
+            0.0138,
+            0.0639
+          ]
+        },
+        "has_math_error_or_hallucination": {
+          "k": 132,
+          "share": 0.66,
+          "wilson95": [
+            0.5919,
+            0.7221
+          ]
+        },
+        "truncated_or_broken": {
+          "k": 4,
+          "share": 0.02,
+          "wilson95": [
+            0.0078,
+            0.0503
+          ]
+        },
+        "fidelity_1to5": {
+          "mean": 2.605,
+          "n": 200,
+          "dist": {
+            "1": 54,
+            "2": 47,
+            "3": 48,
+            "4": 26,
+            "5": 25
+          }
+        },
+        "quality_1to5": {
+          "mean": 1.575,
+          "n": 200,
+          "dist": {
+            "1": 107,
+            "2": 71,
+            "3": 22
+          }
+        },
+        "benchmark_skill_overlap_0to2": {
+          "mean": 0.745,
+          "n": 200,
+          "dist": {
+            "0": 84,
+            "1": 83,
+            "2": 33
+          }
+        },
+        "task_type": {
+          "proof_of_statement": 191,
+          "definition_or_api_explanation": 8,
+          "computational_problem": 1
+        },
+        "topic": {
+          "abstract_algebra": 33,
+          "order_lattice_set_logic": 31,
+          "data_structures_cs": 27,
+          "algebra": 17,
+          "topology_measure": 15,
+          "category_theory": 15,
+          "linear_algebra": 14,
+          "calculus_real_analysis": 13,
+          "number_theory": 13,
+          "counting_probability": 9,
+          "geometry": 6,
+          "prealgebra": 4,
+          "precalculus_intermediate_algebra": 2,
+          "other": 1
+        }
+      },
+      "nl_math_control": {
+        "n": 200,
+        "worked_computation": {
+          "k": 188,
+          "share": 0.94,
+          "wilson95": [
+            0.8981,
+            0.9653
+          ]
+        },
+        "explicit_final_answer": {
+          "k": 174,
+          "share": 0.87,
+          "wilson95": [
+            0.8163,
+            0.9097
+          ]
+        },
+        "has_math_error_or_hallucination": {
+          "k": 75,
+          "share": 0.375,
+          "wilson95": [
+            0.3109,
+            0.4439
+          ]
+        },
+        "truncated_or_broken": {
+          "k": 16,
+          "share": 0.08,
+          "wilson95": [
+            0.0498,
+            0.126
+          ]
+        },
+        "fidelity_1to5": {
+          "mean": 3.715,
+          "n": 200,
+          "dist": {
+            "1": 26,
+            "2": 28,
+            "3": 25,
+            "4": 19,
+            "5": 102
+          }
+        },
+        "quality_1to5": {
+          "mean": 3.36,
+          "n": 200,
+          "dist": {
+            "1": 36,
+            "2": 36,
+            "3": 19,
+            "4": 38,
+            "5": 71
+          }
+        },
+        "benchmark_skill_overlap_0to2": {
+          "mean": 1.91,
+          "n": 200,
+          "dist": {
+            "0": 1,
+            "1": 16,
+            "2": 183
+          }
+        },
+        "task_type": {
+          "computational_problem": 171,
+          "proof_of_statement": 20,
+          "other": 8,
+          "definition_or_api_explanation": 1
+        },
+        "topic": {
+          "algebra": 45,
+          "geometry": 38,
+          "arithmetic_word_problem": 34,
+          "precalculus_intermediate_algebra": 23,
+          "counting_probability": 18,
+          "number_theory": 16,
+          "prealgebra": 9,
+          "order_lattice_set_logic": 6,
+          "calculus_real_analysis": 6,
+          "linear_algebra": 3,
+          "other": 1,
+          "data_structures_cs": 1
+        }
+      }
+    }
+  },
+  "agreement": {
+    "claude_vals_vs_codex_vals": {
+      "n_common": 100,
+      "worked_computation_agree": 0.87,
+      "worked_computation_kappa": 0.743,
+      "explicit_final_answer_agree": 1.0,
+      "explicit_final_answer_kappa": 1.0,
+      "has_math_error_or_hallucination_agree": 0.9,
+      "has_math_error_or_hallucination_kappa": 0.802,
+      "truncated_or_broken_agree": 0.99,
+      "truncated_or_broken_kappa": 0.928,
+      "task_type_agree": 0.99,
+      "task_type_kappa": 0.983,
+      "fidelity_1to5_mean_abs_diff": 0.41,
+      "quality_1to5_mean_abs_diff": 0.38,
+      "benchmark_skill_overlap_0to2_mean_abs_diff": 0.43
+    },
+    "claude_vals_vs_codex_vals__lean_unfiltered": {
+      "n_common": 50,
+      "worked_computation_agree": 0.86,
+      "worked_computation_kappa": 0.521,
+      "explicit_final_answer_agree": 1.0,
+      "explicit_final_answer_kappa": 1.0,
+      "has_math_error_or_hallucination_agree": 0.92,
+      "has_math_error_or_hallucination_kappa": 0.823,
+      "truncated_or_broken_agree": 0.98,
+      "truncated_or_broken_kappa": 0.79,
+      "task_type_agree": 1.0,
+      "task_type_kappa": 1.0,
+      "fidelity_1to5_mean_abs_diff": 0.5,
+      "quality_1to5_mean_abs_diff": 0.26,
+      "benchmark_skill_overlap_0to2_mean_abs_diff": 0.5
+    },
+    "claude_vals_vs_codex_vals__nl_math_control": {
+      "n_common": 50,
+      "worked_computation_agree": 0.88,
+      "worked_computation_kappa": 0.359,
+      "explicit_final_answer_agree": 1.0,
+      "explicit_final_answer_kappa": 1.0,
+      "has_math_error_or_hallucination_agree": 0.88,
+      "has_math_error_or_hallucination_kappa": 0.737,
+      "truncated_or_broken_agree": 1.0,
+      "truncated_or_broken_kappa": 1.0,
+      "task_type_agree": 0.98,
+      "task_type_kappa": 0.941,
+      "fidelity_1to5_mean_abs_diff": 0.32,
+      "quality_1to5_mean_abs_diff": 0.5,
+      "benchmark_skill_overlap_0to2_mean_abs_diff": 0.36
+    }
+  }
+}

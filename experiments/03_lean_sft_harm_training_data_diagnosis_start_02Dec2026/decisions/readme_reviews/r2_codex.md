@@ -1,0 +1,5 @@
+- “This experiment asks which properties of the training targets explain that pattern.” → “This experiment describes training-target properties that motivate hypotheses about that pattern.”
+- “the Lean arm also gets none of the answer-ending, in-distribution practice that likely underlies the control's gain” → “the rebuilt Lean data contain much less explicit-final-answer practice than the control; whether this difference contributes to the control’s gain is untested”
+- “It is not due to missing answers, though the fallback parser adds noise.” → “The parser returns an answer for every GSM8K output, but its trailing-number fallback cannot establish whether the model supplied an intended final answer.”
+- “tests the format part directly” → “tests whether an explicit answer-format instruction improves scores; it does not isolate training-induced format drift”
+- “Decisions (frontier consensus; Brando was not asked, per his 12-02 9:17 PM instruction)” → “Decisions (2-of-3 majority of frontier advisers; Brando was not asked, per his 12-02 9:17 PM instruction)”
