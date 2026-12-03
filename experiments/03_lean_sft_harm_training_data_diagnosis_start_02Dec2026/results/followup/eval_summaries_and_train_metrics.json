@@ -1,0 +1,338 @@
+{
+ "base/seed_42/eval_boxed_instruction/eval_summary.json": {
+  "adapter": null,
+  "arm": "base",
+  "benchmarks": {
+   "GSM8K": {
+    "accuracy": 0.7520849128127369,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 7,
+    "n_correct": 992,
+    "n_grade_errors": 0,
+    "n_total": 1319,
+    "wilson95": [
+     0.7280722855626517,
+     0.7746334586259557
+    ]
+   },
+   "MATH-500": {
+    "accuracy": 0.55,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 275,
+    "n_grade_errors": 0,
+    "n_total": 500,
+    "wilson95": [
+     0.5061772177351765,
+     0.5930603482186684
+    ]
+   }
+  },
+  "decoding": {
+   "do_sample": false,
+   "gsm8k_stop_strings": [
+    "\nProblem:",
+    "\nQuestion:"
+   ],
+   "max_new_tokens": 1024,
+   "temperature": 0
+  },
+  "differential_testing": false,
+  "label": "benchmark score",
+  "lean_checked": false,
+  "model": "Qwen/Qwen3-4B-Base",
+  "n_answer_unrecoverable": 7,
+  "n_grade_errors": 0,
+  "seed": null
+ },
+ "base/seed_42/eval_exp01_prompt/eval_summary.json": {
+  "adapter": null,
+  "arm": "base",
+  "benchmarks": {
+   "GSM8K": {
+    "accuracy": 0.800606520090978,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 1056,
+    "n_grade_errors": 0,
+    "n_total": 1319,
+    "wilson95": [
+     0.778185132626412,
+     0.8212820179624083
+    ]
+   },
+   "MATH-500": {
+    "accuracy": 0.372,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 186,
+    "n_grade_errors": 0,
+    "n_total": 500,
+    "wilson95": [
+     0.3307607484885237,
+     0.4151910826696337
+    ]
+   }
+  },
+  "decoding": {
+   "do_sample": false,
+   "gsm8k_stop_strings": [
+    "\nProblem:",
+    "\nQuestion:"
+   ],
+   "max_new_tokens": 1024,
+   "temperature": 0
+  },
+  "differential_testing": false,
+  "label": "benchmark score",
+  "lean_checked": false,
+  "model": "Qwen/Qwen3-4B-Base",
+  "n_answer_unrecoverable": 0,
+  "n_grade_errors": 0,
+  "seed": null
+ },
+ "lean_2M/seed_42/eval_boxed_instruction/eval_summary.json": {
+  "adapter": "/lfs/skampere1/0/brando9/lean4ai_exp03/runs/lean_2M/seed_42/adapter",
+  "arm": "lean_unfiltered",
+  "benchmarks": {
+   "GSM8K": {
+    "accuracy": 0.8476118271417741,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 1118,
+    "n_grade_errors": 0,
+    "n_total": 1319,
+    "wilson95": [
+     0.8272088261560443,
+     0.8659959368829827
+    ]
+   },
+   "MATH-500": {
+    "accuracy": 0.488,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 244,
+    "n_grade_errors": 0,
+    "n_total": 500,
+    "wilson95": [
+     0.4444452370209479,
+     0.5317377471501294
+    ]
+   }
+  },
+  "decoding": {
+   "do_sample": false,
+   "gsm8k_stop_strings": [
+    "\nProblem:",
+    "\nQuestion:"
+   ],
+   "max_new_tokens": 1024,
+   "temperature": 0
+  },
+  "differential_testing": false,
+  "label": "benchmark score",
+  "lean_checked": false,
+  "model": "Qwen/Qwen3-4B-Base",
+  "n_answer_unrecoverable": 0,
+  "n_grade_errors": 0,
+  "seed": 42
+ },
+ "lean_2M/seed_42/eval_exp01_prompt/eval_summary.json": {
+  "adapter": "/lfs/skampere1/0/brando9/lean4ai_exp03/runs/lean_2M/seed_42/adapter",
+  "arm": "lean_unfiltered",
+  "benchmarks": {
+   "GSM8K": {
+    "accuracy": 0.7793783169067475,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 1028,
+    "n_grade_errors": 0,
+    "n_total": 1319,
+    "wilson95": [
+     0.7562066726026038,
+     0.8009273626861233
+    ]
+   },
+   "MATH-500": {
+    "accuracy": 0.3,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 150,
+    "n_grade_errors": 0,
+    "n_total": 500,
+    "wilson95": [
+     0.2614819321406983,
+     0.3415678040439227
+    ]
+   }
+  },
+  "decoding": {
+   "do_sample": false,
+   "gsm8k_stop_strings": [
+    "\nProblem:",
+    "\nQuestion:"
+   ],
+   "max_new_tokens": 1024,
+   "temperature": 0
+  },
+  "differential_testing": false,
+  "label": "benchmark score",
+  "lean_checked": false,
+  "model": "Qwen/Qwen3-4B-Base",
+  "n_answer_unrecoverable": 0,
+  "n_grade_errors": 0,
+  "seed": 42
+ },
+ "lean_2M/seed_42/train_metrics.json": {
+  "arm": "lean_unfiltered",
+  "global_step": 211,
+  "hyperparameters": {
+   "grad_accum": 16,
+   "learning_rate": 2e-05,
+   "lora_alpha": 32,
+   "lora_dropout": 0.05,
+   "lora_r": 16,
+   "max_seq_len": 1024,
+   "micro_batch": 2,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "warmup_ratio": 0.05,
+   "warmup_steps": 11
+  },
+  "label": "training log, not a benchmark score",
+  "model": "Qwen/Qwen3-4B-Base",
+  "seed": 42,
+  "train_loss": 0.5910386420539205,
+  "train_rows": 6750,
+  "train_tokens": 2000000
+ },
+ "nl_2M/seed_42/eval_boxed_instruction/eval_summary.json": {
+  "adapter": "/lfs/skampere1/0/brando9/lean4ai_exp03/runs/nl_2M/seed_42/adapter",
+  "arm": "nl_math_control",
+  "benchmarks": {
+   "GSM8K": {
+    "accuracy": 0.8726307808946171,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 1151,
+    "n_grade_errors": 0,
+    "n_total": 1319,
+    "wilson95": [
+     0.8535505238494188,
+     0.8895468393647179
+    ]
+   },
+   "MATH-500": {
+    "accuracy": 0.636,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 318,
+    "n_grade_errors": 0,
+    "n_total": 500,
+    "wilson95": [
+     0.5929376153133843,
+     0.6769885640810736
+    ]
+   }
+  },
+  "decoding": {
+   "do_sample": false,
+   "gsm8k_stop_strings": [
+    "\nProblem:",
+    "\nQuestion:"
+   ],
+   "max_new_tokens": 1024,
+   "temperature": 0
+  },
+  "differential_testing": false,
+  "label": "benchmark score",
+  "lean_checked": false,
+  "model": "Qwen/Qwen3-4B-Base",
+  "n_answer_unrecoverable": 0,
+  "n_grade_errors": 0,
+  "seed": 42
+ },
+ "nl_2M/seed_42/eval_exp01_prompt/eval_summary.json": {
+  "adapter": "/lfs/skampere1/0/brando9/lean4ai_exp03/runs/nl_2M/seed_42/adapter",
+  "arm": "nl_math_control",
+  "benchmarks": {
+   "GSM8K": {
+    "accuracy": 0.8756633813495072,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 1155,
+    "n_grade_errors": 0,
+    "n_total": 1319,
+    "wilson95": [
+     0.856757791640287,
+     0.8923871594738629
+    ]
+   },
+   "MATH-500": {
+    "accuracy": 0.63,
+    "label": "benchmark score",
+    "n_answer_unrecoverable": 0,
+    "n_correct": 315,
+    "n_grade_errors": 0,
+    "n_total": 500,
+    "wilson95": [
+     0.5868399352542358,
+     0.6711777362257606
+    ]
+   }
+  },
+  "decoding": {
+   "do_sample": false,
+   "gsm8k_stop_strings": [
+    "\nProblem:",
+    "\nQuestion:"
+   ],
+   "max_new_tokens": 1024,
+   "temperature": 0
+  },
+  "differential_testing": false,
+  "label": "benchmark score",
+  "lean_checked": false,
+  "model": "Qwen/Qwen3-4B-Base",
+  "n_answer_unrecoverable": 0,
+  "n_grade_errors": 0,
+  "seed": 42
+ },
+ "nl_2M/seed_42/train_metrics.json": {
+  "arm": "nl_math_control",
+  "global_step": 124,
+  "hyperparameters": {
+   "grad_accum": 16,
+   "learning_rate": 2e-05,
+   "lora_alpha": 32,
+   "lora_dropout": 0.05,
+   "lora_r": 16,
+   "max_seq_len": 1024,
+   "micro_batch": 2,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ],
+   "warmup_ratio": 0.05,
+   "warmup_steps": 6
+  },
+  "label": "training log, not a benchmark score",
+  "model": "Qwen/Qwen3-4B-Base",
+  "seed": 42,
+  "train_loss": 0.43058893661345204,
+  "train_rows": 3962,
+  "train_tokens": 2000000
+ }
+}
