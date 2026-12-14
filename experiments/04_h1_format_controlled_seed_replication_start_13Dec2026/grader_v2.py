@@ -1,4 +1,4 @@
-"""Grader v2 for lean4ai Exp 04: Exp 01's answers_equivalent plus two fixes, frozen before any Exp 04 seed 43/44 eval is read.
+r"""Grader v2 for lean4ai Exp 04: Exp 01's answers_equivalent plus two fixes, frozen before any Exp 04 seed 43/44 eval is read.
 
 Fix 1 (tuples): Exp 01 normalize_answer strips every comma, so "(1,2)" and "12" collapse and "(3, 4)" vs "(4, 3)" can match.
   v2 splits top-level comma lists. Thousands separators ("1,000", "12,345.5") are still joined into one number.
@@ -24,8 +24,10 @@ OPEN_CLOSE = {"(": ")", "[": "]", "\\{": "\\}"}
 
 
 def _clean(text: str) -> str:
-    t = (text or "").strip().replace("$", "")
+    t = (text or "").strip().replace("\\$", "").replace("$", "")
     t = t.replace("\\left", "").replace("\\right", "")
+    # v2.1 (amended 12-13-2026 before any seed 43/44 prediction existed): LaTeX spacing and escaped dollars
+    t = t.replace("\\!", "").replace("\\,", "").replace("\\;", "").replace("\\ ", "").replace("\\$", "")
     t = re.sub(r"\\text\s*\{\s*\}", "", t)
     t = t.strip()
     t = re.sub(r"(\\%|%)\s*$", "", t).strip()

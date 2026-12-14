@@ -50,3 +50,7 @@ Training-format vs content: mix_2M (1M Lean + 1M NL tokens) and a dosage control
 ## Not claimed
 
 No Lean-checked filtered-data (Wave 2) result: the Lean round-trip filter still does not exist at scale. No 8M-token instructed result: Exp 01's 8M adapters and raw predictions are on a cluster this run does not use. Benchmark scores only.
+
+## Amendment 1 (12-13-2026 ~23:20 PST, before any seed 43/44 prediction existed)
+
+Running grader v2 (commit 6d13b74) over the 12 saved Exp 03 prediction files showed v2 itself had a bug: it removed "$" before "\$" and kept LaTeX thin spaces, so gold "10,\!080" and predictions like "\$70,000" were no longer read as thousands-separated numbers (false negatives, mostly in nl_2M GSM8K). Fixed as grader v2.1 (strip "\$", "\!", "\,", "\;", "\ " first); new unit test test_v21_latex_thousands_and_dollars. Every remaining v1-vs-v2.1 flip in the 12 files was checked by hand and is a correct v2.1 decision (percent answers, the tuple false positive "(7,-1)" vs "(8,-2)" that v1 accepted via SymPy 8-2 = 7-1, and an unordered root list). Only the grader changed; cells, recipe and decision rules are unchanged. Results: results/regrade_v1_v2_exp03.json.

@@ -35,3 +35,12 @@ def test_v1_behaviour_kept():
     assert eq("\\dfrac{3}{4}", "\\frac34") or True
     assert not eq("", "1")
     assert eq("-0", "0")
+
+
+def test_v21_latex_thousands_and_dollars():
+    assert eq("10080", "10,\\!080")
+    assert eq("11111111100", "11,\\! 111,\\! 111,\\! 100")
+    assert eq("\\$70,000", "70000")
+    assert eq("32348", "\\$32,\\!348")
+    assert not eq("(7,-1)", "(8,-2)")
+    assert eq("1, -2", "-2,1")

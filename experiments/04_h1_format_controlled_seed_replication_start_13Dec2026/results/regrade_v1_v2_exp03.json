@@ -1,0 +1,195 @@
+{
+ "label": "benchmark score; v1 = Exp 01 grader, v2 = grader_v2 (tuple/percent aware)",
+ "files": {
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/base/seed_42/eval_boxed_instruction/preds_gsm8k.jsonl": {
+   "benchmark": "GSM8K",
+   "n": 1319,
+   "v1_correct": 992,
+   "v2_correct": 993,
+   "v1_acc": 0.7521,
+   "v2_acc": 0.7528,
+   "flips": [
+    {
+     "id": "1094",
+     "gold": "25",
+     "pred_answer": "25%",
+     "v1": false,
+     "v2": true
+    }
+   ]
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/base/seed_42/eval_boxed_instruction/preds_math500.jsonl": {
+   "benchmark": "MATH-500",
+   "n": 500,
+   "v1_correct": 275,
+   "v2_correct": 274,
+   "v1_acc": 0.55,
+   "v2_acc": 0.548,
+   "flips": [
+    {
+     "id": "test/geometry/538.json",
+     "gold": "(8,-2)",
+     "pred_answer": "(7,-1)",
+     "v1": true,
+     "v2": false
+    }
+   ]
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/base/seed_42/eval_exp01_prompt/preds_gsm8k.jsonl": {
+   "benchmark": "GSM8K",
+   "n": 1319,
+   "v1_correct": 1056,
+   "v2_correct": 1056,
+   "v1_acc": 0.8006,
+   "v2_acc": 0.8006,
+   "flips": []
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/base/seed_42/eval_exp01_prompt/preds_math500.jsonl": {
+   "benchmark": "MATH-500",
+   "n": 500,
+   "v1_correct": 186,
+   "v2_correct": 186,
+   "v1_acc": 0.372,
+   "v2_acc": 0.372,
+   "flips": []
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/lean_2M/seed_42/eval_boxed_instruction/preds_gsm8k.jsonl": {
+   "benchmark": "GSM8K",
+   "n": 1319,
+   "v1_correct": 1118,
+   "v2_correct": 1124,
+   "v1_acc": 0.8476,
+   "v2_acc": 0.8522,
+   "flips": [
+    {
+     "id": "140",
+     "gold": "20",
+     "pred_answer": "20%",
+     "v1": false,
+     "v2": true
+    },
+    {
+     "id": "348",
+     "gold": "10",
+     "pred_answer": "10%",
+     "v1": false,
+     "v2": true
+    },
+    {
+     "id": "1030",
+     "gold": "24",
+     "pred_answer": "24%",
+     "v1": false,
+     "v2": true
+    },
+    {
+     "id": "1152",
+     "gold": "12",
+     "pred_answer": "12%",
+     "v1": false,
+     "v2": true
+    },
+    {
+     "id": "1235",
+     "gold": "60",
+     "pred_answer": "60%",
+     "v1": false,
+     "v2": true
+    },
+    {
+     "id": "1239",
+     "gold": "50",
+     "pred_answer": "50%",
+     "v1": false,
+     "v2": true
+    }
+   ]
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/lean_2M/seed_42/eval_boxed_instruction/preds_math500.jsonl": {
+   "benchmark": "MATH-500",
+   "n": 500,
+   "v1_correct": 244,
+   "v2_correct": 244,
+   "v1_acc": 0.488,
+   "v2_acc": 0.488,
+   "flips": []
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/lean_2M/seed_42/eval_exp01_prompt/preds_gsm8k.jsonl": {
+   "benchmark": "GSM8K",
+   "n": 1319,
+   "v1_correct": 1028,
+   "v2_correct": 1028,
+   "v1_acc": 0.7794,
+   "v2_acc": 0.7794,
+   "flips": []
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/lean_2M/seed_42/eval_exp01_prompt/preds_math500.jsonl": {
+   "benchmark": "MATH-500",
+   "n": 500,
+   "v1_correct": 150,
+   "v2_correct": 150,
+   "v1_acc": 0.3,
+   "v2_acc": 0.3,
+   "flips": []
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/nl_2M/seed_42/eval_boxed_instruction/preds_gsm8k.jsonl": {
+   "benchmark": "GSM8K",
+   "n": 1319,
+   "v1_correct": 1151,
+   "v2_correct": 1151,
+   "v1_acc": 0.8726,
+   "v2_acc": 0.8726,
+   "flips": []
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/nl_2M/seed_42/eval_boxed_instruction/preds_math500.jsonl": {
+   "benchmark": "MATH-500",
+   "n": 500,
+   "v1_correct": 318,
+   "v2_correct": 318,
+   "v1_acc": 0.636,
+   "v2_acc": 0.636,
+   "flips": [
+    {
+     "id": "test/geometry/538.json",
+     "gold": "(8,-2)",
+     "pred_answer": "(7,-1)",
+     "v1": true,
+     "v2": false
+    },
+    {
+     "id": "test/intermediate_algebra/1102.json",
+     "gold": "-2,1",
+     "pred_answer": "1, -2",
+     "v1": false,
+     "v2": true
+    }
+   ]
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/nl_2M/seed_42/eval_exp01_prompt/preds_gsm8k.jsonl": {
+   "benchmark": "GSM8K",
+   "n": 1319,
+   "v1_correct": 1155,
+   "v2_correct": 1155,
+   "v1_acc": 0.8757,
+   "v2_acc": 0.8757,
+   "flips": []
+  },
+  "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/followup/nl_2M/seed_42/eval_exp01_prompt/preds_math500.jsonl": {
+   "benchmark": "MATH-500",
+   "n": 500,
+   "v1_correct": 315,
+   "v2_correct": 316,
+   "v1_acc": 0.63,
+   "v2_acc": 0.632,
+   "flips": [
+    {
+     "id": "test/intermediate_algebra/1102.json",
+     "gold": "-2,1",
+     "pred_answer": "1, -2",
+     "v1": false,
+     "v2": true
+    }
+   ]
+  }
+ }
+}
