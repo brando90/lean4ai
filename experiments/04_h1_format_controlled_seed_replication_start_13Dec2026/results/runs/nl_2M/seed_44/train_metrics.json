@@ -1,0 +1,30 @@
+{
+  "arm": "nl_math_control",
+  "global_step": 124,
+  "hyperparameters": {
+    "grad_accum": 16,
+    "learning_rate": 2e-05,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_r": 16,
+    "max_seq_len": 1024,
+    "micro_batch": 2,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "warmup_ratio": 0.05,
+    "warmup_steps": 6
+  },
+  "label": "training log, not a benchmark score",
+  "model": "Qwen/Qwen3-4B-Base",
+  "seed": 44,
+  "train_loss": 0.4309679298631607,
+  "train_rows": 3962,
+  "train_tokens": 2000000
+}
