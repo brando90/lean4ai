@@ -1,0 +1,136 @@
+{
+  "label": "benchmark score; descriptive paired stats from committed exp05b_8m_eval.json (Sherlock Slurm 57101169, grader v2.1; no Lean check; no DT)",
+  "means": {
+    "base": {
+      "math500": 0.532,
+      "gsm8k": 0.7589,
+      "mmlu_pooled": 0.5468
+    },
+    "lean_8M": {
+      "math500": 0.4767,
+      "gsm8k": 0.8469,
+      "mmlu_pooled": 0.5241
+    },
+    "nl_8M": {
+      "math500": 0.634,
+      "gsm8k": 0.8345,
+      "mmlu_pooled": 0.5362
+    }
+  },
+  "contrasts": {
+    "math500_lean_minus_nl": {
+      "deltas": [
+        -0.166,
+        -0.146,
+        -0.16
+      ],
+      "mean": -0.1573,
+      "sd": 0.0103,
+      "t": -26.552,
+      "p_two_sided": 0.001415,
+      "ci95": [
+        -0.1828,
+        -0.1318
+      ]
+    },
+    "math500_lean_minus_base": {
+      "deltas": [
+        -0.05,
+        -0.05,
+        -0.066
+      ],
+      "mean": -0.0553,
+      "sd": 0.0092,
+      "t": -10.375,
+      "p_two_sided": 0.009163,
+      "ci95": [
+        -0.0783,
+        -0.0324
+      ]
+    },
+    "math500_nl_minus_base": {
+      "deltas": [
+        0.116,
+        0.096,
+        0.094
+      ],
+      "mean": 0.102,
+      "sd": 0.0122,
+      "t": 14.522,
+      "p_two_sided": 0.004708,
+      "ci95": [
+        0.0718,
+        0.1322
+      ]
+    },
+    "gsm8k_lean_minus_nl": {
+      "deltas": [
+        0.0152,
+        0.0152,
+        0.0068
+      ],
+      "mean": 0.0124,
+      "sd": 0.0048,
+      "t": 4.455,
+      "p_two_sided": 0.04688,
+      "ci95": [
+        0.0004,
+        0.0243
+      ]
+    },
+    "mmlu_pooled_lean_minus_nl": {
+      "deltas": [
+        -0.017,
+        -0.0149,
+        -0.0043
+      ],
+      "mean": -0.0121,
+      "sd": 0.0068,
+      "t": -3.053,
+      "p_two_sided": 0.092607,
+      "ci95": [
+        -0.029,
+        0.0049
+      ]
+    },
+    "mmlu_pooled_lean_minus_base": {
+      "deltas": [
+        -0.0277,
+        -0.0234,
+        -0.017
+      ],
+      "mean": -0.0227,
+      "sd": 0.0054,
+      "t": -7.341,
+      "p_two_sided": 0.018054,
+      "ci95": [
+        -0.036,
+        -0.0094
+      ]
+    }
+  },
+  "format_sufficiency_bound_8m": {
+    "42": {
+      "acc_lean": 0.482,
+      "no_answer_lean": 0.136,
+      "UB_lean": 0.618,
+      "acc_nl": 0.648,
+      "UB_below_nl": true
+    },
+    "43": {
+      "acc_lean": 0.482,
+      "no_answer_lean": 0.126,
+      "UB_lean": 0.608,
+      "acc_nl": 0.628,
+      "UB_below_nl": true
+    },
+    "44": {
+      "acc_lean": 0.466,
+      "no_answer_lean": 0.144,
+      "UB_lean": 0.61,
+      "acc_nl": 0.626,
+      "UB_below_nl": true
+    },
+    "all_3_seeds_UB_below_nl": true
+  }
+}

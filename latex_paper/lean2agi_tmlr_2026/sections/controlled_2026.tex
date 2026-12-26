@@ -16,7 +16,9 @@ Table~\ref{tab:controlled2026} summarizes the main MATH-500 and GSM8K benchmark 
 \begin{table}[t]
 \centering
 \small
-\caption{\textbf{Controlled 2026 fine-tuning of Qwen3-4B-Base: informalized Lean lowers the MATH-500 benchmark score relative to a natural-language math control.} Means over seeds 42, 43, and 44 (benchmark score, \%). Rows marked ``(boxed)'' and all later rows use the instructed-boxed evaluation with grader v2.1; Exp.~01 rows use the original prompt. Dataset tokens is the size of the packed training file, and steps are optimizer updates recorded during training.
+\caption{\textbf{Controlled 2026 fine-tuning of Qwen3-4B-Base: informalized Lean lowers the MATH-500 benchmark score relative to a natural-language math control.} Means over seeds 42, 43, and 44 (benchmark score, \%).
+Rows marked ``(boxed)'' and all later rows use the instructed-boxed evaluation with grader v2.1; Exp.~01 rows use the original prompt.
+Dataset tokens is the size of the packed training file, and steps are optimizer updates recorded during training.
 Base rows are single evaluations.}
 \label{tab:controlled2026}
 \begin{tabular}{llrrrr}
@@ -34,6 +36,10 @@ Exp.~08a & Lean, capped at 124 steps & 2M & 124 & 48.00 & 85.75 \\
 Exp.~05 & NL math, 1M & 1M & 63 & 68.27 & 89.79 \\
 Exp.~05 & 1M Lean + 1M NL mixture & 2M & 170 & 61.60 & 88.12 \\
 Exp.~05 & Lean, syntax-cleaned & 2M & 214 & 47.87 & 85.06 \\
+\midrule
+Exp.~05b & base (boxed, \anon{L40S}{Sherlock L40S}) & 0 & -- & 53.20 & 75.89 \\
+Exp.~05b & Lean, 8M (boxed, \anon{L40S}{Sherlock L40S}) & 8M & -- & 47.67 & 84.69 \\
+Exp.~05b & NL math, 8M (boxed, \anon{L40S}{Sherlock L40S}) & 8M & -- & 63.40 & 83.44 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -64,7 +70,28 @@ On pooled MMLU mathematics subsets (abstract algebra, college mathematics, high 
 An exploratory CPU reading (Exp.~09) found that the mixture keeps NL-like answer formatting (94.8\% boxed, 5.2--5.6\% unanswered on MATH-500), so format does not explain its deficit.
 The same reading found that NL-only training scored 4.27 points lower on MATH-500 at 2M tokens than at 1M tokens, and that the mixture was 2.40 points below 2M NL ($p = 0.187$).
 The optimizer-step and token-schedule confound for the mixture therefore remains open.
-The planned instructed re-evaluation of the Exp.~01 8M models has no results in the repository and is not reported.
+\paragraph{Exp.~05b: 8M-token instructed-boxed and MMLU re-evaluation.}
+% Provenance: experiments/05_stage2_mixture_clean_and_mmlu_start_25Dec2026/results/exp05b_8m_eval.json and exp05b_8m_stats.json (Sherlock Slurm 57101169).
+Evaluating the already-trained Exp.~01 8M-token adapters under the same instructed-boxed prompt and grader v2.1 on \anon{L40S GPUs}{Sherlock L40S GPUs} (zero additional training; descriptive, not a separate preregistered gate) reproduces the 2M MATH-500 deficit at 8M scale: Lean scored 47.67\% versus 63.40\% for NL (mean $-15.73$ points, $-16.6$, $-14.6$, $-16.0$ across seeds 42--44; paired $t = -26.55$, $p = 0.0014$; $-5.53$ points below the \anon{L40S}{Sherlock L40S} instructed base score of 53.20\%, $p = 0.0092$).
+The format-sufficiency upper bound again holds on all three seeds (60.8--61.8\% versus 62.6--64.8\% for NL), ruling out missing-answer extraction as the sole cause at 8M tokens.
+On GSM8K at 8M tokens, Lean scored 84.69\% versus 83.44\% for NL ($+1.24$ points, $p = 0.0469$), and on 0-shot option log-probability MMLU Math ($n = 470$), 8M Lean scored 52.41\% versus 53.62\% for 8M NL ($-1.21$ points, $p = 0.093$) and 54.68\% for base ($-2.27$ points, $p = 0.018$).
+Figure~\ref{fig:controlled_sft} compares all controlled 2026 arms across MATH-500, GSM8K, and MMLU Math, and Figure~\ref{fig:mechanism_decomp} summarizes the deficit cascade and per-subject MATH-500 breakdown.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_controlled_sft.pdf}
+\caption{\textbf{Controlled 2026 \texttt{Qwen3-4B-Base} benchmark scores across MATH-500, GSM8K, and 0-shot MMLU Math.} Bars show 3-seed means ($\pm$ SD; single evaluations for base and descriptive 8M \anon{L40S}{Sherlock L40S} means on the right of the dotted divider) under the instructed-boxed evaluation with grader v2.1 (benchmark score, no Lean check, no DT).
+Unfiltered, syntax-cleaned, and step-matched Lean arms consistently trail both NL controls and untuned base on MATH-500.}
+\label{fig:controlled_sft}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_mechanism_decomp.pdf}
+\caption{\textbf{Diagnostic decomposition of the informalized-Lean MATH-500 deficit.} \textbf{(a)} Lean-minus-NL gap across format control (Exp.~01 to Exp.~04), 8M scale (Exp.~05b), 124-step matching (Exp.~08a), syntax cleaning (Exp.~05), dosage-controlled mixture (Exp.~05, $p = 0.0321$, inconclusive), and the Exp.~04 missing-answer upper bound.
+\textbf{(b)} Exp.~07 per-subject 3-seed means showing \texttt{lean\_2M} trailing \texttt{nl\_2M} on all 7/7 MATH-500 subjects.}
+\label{fig:mechanism_decomp}
+\end{figure}
 
 \paragraph{Exp.~08a: optimizer-step-matched Lean control.}
 At equal token budgets, Lean examples are shorter, so the 2M Lean arm took 211 optimizer updates versus 124 for 2M NL.

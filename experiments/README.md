@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/README.md>
 
-**Date:** 11-29-2026
+**Date:** 12-26-2026
 
 **TLDR:** All new work in `brando90/lean4ai` lives in experiment folders directly on `main` rather than feature branches, pull requests, or GitHub issues ([`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md), [`.cursor/rules/`](../.cursor/rules/experiment-folders-on-main.mdc)). Consolidated public results live in [`RESULTS.md`](RESULTS.md); archived PRs/branches/issues live in [`ISSUES.md`](ISSUES.md).
 
@@ -17,13 +17,19 @@
 
 | Path | Purpose | Status |
 |---|---|---|
-| [`RESULTS.md`](RESULTS.md) | Public consolidated metrics (`Lean-checked`, `benchmark score`, `reading`, `no DT`) | Active (`11-29-2026`) |
+| [`RESULTS.md`](RESULTS.md) | Public consolidated metrics (`Lean-checked`, `benchmark score`, `reading`, `no DT`) | Active (`12-26-2026`) |
 | [`ISSUES.md`](ISSUES.md) | Inventory of folded PRs (`#2`–`#6`), branches, and closed GitHub Issue `#1` | Active (`0` open PRs/issues) |
 | [`lean2agi_tmlr_2026/`](lean2agi_tmlr_2026/) | Joint paper governance (`qa.md`, `mega_prompt.md`, `HYPOTHESIS_CRITICAL_AUDIT_11-29-2026.md`) | Active |
-| [`lean_to_nl_modern_pilot_2026/`](lean_to_nl_modern_pilot_2026/) | Mathlib `v4.35.0` round-trip pilot (`167/200`) & staleness audit | Folded from branch `bcce657` (`11-29-2026`) |
+| [`lean_to_nl_modern_pilot_2026/`](lean_to_nl_modern_pilot_2026/) | Mathlib `v4.35.0` round-trip pilot (`167/200`) & staleness audit | Folded (`11-29-2026`) |
 | [`qwen3_repro_2026_11_01/`](qwen3_repro_2026_11_01/) | ProofNet-v3 `Qwen3-Base` compile `pass@k` reproduction | Completed (`11-01-2026`) |
 | [`pantograph_sft_scaling_2026/`](pantograph_sft_scaling_2026/) | Separate planned Pantograph `SFT` scaling study (`00`–`13` subfolders) | Planned (`0` runs) |
-| [`01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/`](01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/) | Preregistered Qwen3-4B LoRA SFT: public informalized Lean vs token-matched NL-math control | Preregistered (`11-29-2026`, `0` runs) |
-| [`02_exp01_prediction_diagnostics_start_01Dec2026/`](02_exp01_prediction_diagnostics_start_01Dec2026/) | Exploratory CPU diagnostics of saved Exp 01 predictions (`feats.csv.gz`, format vs truncation vs substantive gap) | Done (`12-01-2026`, all `7/7` configs analyzed incl. `nl_math_control` seed `44`; same verdict) |
-| [`03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/`](03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/) | CPU + frontier-judge diagnosis of Exp 01's rebuilt training targets (Lean prompts are bare identifiers; `0.65%` of Lean targets vs `93.5%` of control targets have an answer marker); preregistered 2M-token SNAP follow-up on format-instruction recovery | Done (`12-03-2026`): format instruction recovers about `55%` of the Lean-vs-NL MATH-500 benchmark-score gap at 2M tokens ([`results.md`](03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results.md)) |
+| [`01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/`](01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/) | Preregistered `Qwen3-4B-Base` 8M LoRA SFT: unfiltered Lean vs token-matched NL control (`3` seeds) | Done (`12-01-2026`): H1 not supported (`-36.20 pp` MATH-500, `p = 0.00027`; `-10.69 pp` GSM8K, `p = 0.0071`) |
+| [`02_exp01_prediction_diagnostics_start_01Dec2026/`](02_exp01_prediction_diagnostics_start_01Dec2026/) | Exploratory CPU diagnostics of saved Exp 01 predictions (`12,733` rows) | Done (`12-01-2026`): `joint_format_and_substantive` (`46.6%` vs `5.3%` unextracted MATH-500) |
+| [`03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/`](03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/) | Training-data audit (regex + Codex/Claude judges) + 2M seed-42 format-instruction recovery | Done (`12-03-2026`): instruction recovers `55.2%` of MATH-500 gap (`-33.0 -> -14.8 pp`); SHA-256 verified identical to Sherlock Exp 01 |
+| [`04_h1_format_controlled_seed_replication_start_13Dec2026/`](04_h1_format_controlled_seed_replication_start_13Dec2026/) | 2M 3-seed format-controlled instructed-boxed replication + tuple/percent-aware grader v2.1 | Done (`12-14-2026`): **H1 refuted (harm)** (`-15.40 pp` MATH-500, `p = 0.00039`; format UB holds `3/3` seeds) |
+| [`05_stage2_mixture_clean_and_mmlu_start_25Dec2026/`](05_stage2_mixture_clean_and_mmlu_start_25Dec2026/) | Stage 2 mixture (`mix_2M` vs `nl_1M`), syntax-cleaned Lean (`lean_clean_2M`), 0-shot MMLU Math, + Exp 05b 8M Sherlock instructed/MMLU eval | Done (`12-26-2026`): Stage 2 `mix - nl_1M = -6.67 pp` (`p = 0.0321`, inconclusive); `lean_clean - nl_2M = -16.13 pp`; Exp 05b 8M instructed `-15.73 pp` (`p = 0.0014`) |
+| [`06_roundtrip_filter_stub_and_survivor_audit_start_25Dec2026/`](06_roundtrip_filter_stub_and_survivor_audit_start_25Dec2026/) | Mathlib `v4.35.0` stub-exposure stratification (`n=200`, Lean-checked) + blinded dual-model survivor audit (`n=30`, reading) | Done (`12-25-2026`): stubs `86.0%` vs `81.3%` (`p = 0.446`); `4/30` (`13.3%`) consensus errors (`kappa = 0.67`), all in `stub_exposed` |
+| [`07_mechanism_analysis_and_icml_qa_start_26Dec2026/`](07_mechanism_analysis_and_icml_qa_start_26Dec2026/) | Per-subject MATH-500 forgetting, length compression, optimizer-step audit + two-lane ICML QA | Done (`12-26-2026`): Lean loses on `7/7` subjects, `-13.6%` length, `73.3` forgets/seed |
+| [`08_step_matched_and_llama3_replication_start_26Dec2026/`](08_step_matched_and_llama3_replication_start_26Dec2026/) | Exp 08a `124`-step-matched Qwen control (`lean_124steps`); Exp 08b `Meta-Llama-3.1-8B` replication | Exp 08a Done (`12-26-2026`): `-16.00 pp` MATH-500 (`p = 0.00021`, **step-confound ruled out**); Exp 08b scripted, awaiting free 80GB GPU |
+| [`09_mix_step_context_and_format_analysis_start_26Dec2026/`](09_mix_step_context_and_format_analysis_start_26Dec2026/) | Exploratory CPU mixture step-context & format reading + manuscript QA reports | Done (`12-26-2026`): `mix_2M` keeps `94.8%` boxing; `nl_1M` beats `nl_2M` `+4.27 pp` (`p = 0.0039`) |
 | `march/` & `pass_at_k/` | Early historical scripts/logs | Historical |

@@ -1,8 +1,8 @@
-# lean4ai results, consolidated (updated 11-29-2026)
+# lean4ai results, consolidated (updated 12-26-2026)
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/RESULTS.md>
 
-**TLDR:** Public 2026 Lean-checked results only. The 2024 internship scores, including a proprietary 8B model, stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
+**TLDR:** Public 2026 Lean-checked measurements and controlled `Qwen3-4B-Base` LoRA fine-tuning results (Exp 01–09) only. The 2024 internship scores, including a proprietary 8B model, stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
 
 One place for the lean4ai results that can be public. Every number carries a label:
 **Lean-checked** (Lean 4 decided it), **benchmark score** (answer accuracy against a key), **reading** (a person or model judged text).
@@ -14,7 +14,39 @@ As of 11-27-2026: when Brando referred to the Amazon “data” from Soonho, he 
 
 ## Current results (2026)
 
-### Qwen3-Base pass@k on ProofNet-v3 test (Lean-checked compile, not translation correctness)
+### 1. Controlled `Qwen3-4B-Base` LoRA SFT on Public Informalized Lean (Exp 01–05b, 07–09; **benchmark score**, no Lean check, no DT)
+
+All controlled 2026 runs fine-tuned `Qwen/Qwen3-4B-Base` (LoRA `r=16, alpha=32, dropout=0.05`, `lr=2e-5`, seeds `42, 43, 44`, greedy `max_new_tokens=1024`) on public `AI4M/leandojo-informalized` (unfiltered or syntactically cleaned) versus token-matched `AI-MO/NuminaMath-CoT` controls. Instructed-boxed rows use `"Put your final answer within \boxed{}."` and frozen tuple/percent-aware grader v2.1.
+
+| Experiment | Arm | Dataset tokens | Updates | MATH-500 (`n=500`, 3-seed mean) | GSM8K (`n=1,319`, 3-seed mean) | MMLU Math 0-shot (`n=470`, 3-seed mean) |
+|---|---|---:|---:|---:|---:|---:|
+| Exp 01 (orig. prompt) | `base` (1 run) | 0 | -- | 33.60% | 80.52% | -- |
+| Exp 01 (orig. prompt) | `lean_unfiltered` | 8M | -- | 27.47% | 78.06% | -- |
+| Exp 01 (orig. prompt) | `nl_math_control` | 8M | -- | 63.67% | 88.75% | -- |
+| Exp 04 (instructed, SNAP) | `base` (1 run) | 0 | -- | 54.80% | 75.28% | 54.26% |
+| Exp 04 (instructed, SNAP) | `lean_2M` | 2M | 211 | 48.60% | 85.70% | 53.97% |
+| Exp 04 (instructed, SNAP) | `nl_2M` | 2M | 124 | 64.00% | 87.64% | 54.96% |
+| Exp 08a (step-matched) | `lean_124steps` | 2M* | 124 | 48.00% | 85.75% | 52.98% |
+| Exp 05 (Stage 2, SNAP) | `nl_1M` | 1M | 63 | 68.27% | 89.79% | 55.32% |
+| Exp 05 (Stage 2, SNAP) | `mix_2M` (1M Lean + 1M NL) | 2M | 170 | 61.60% | 88.12% | 54.75% |
+| Exp 05 (clean ablation) | `lean_clean_2M` | 2M | 214 | 47.87% | 85.06% | 53.19% |
+| Exp 05b (8M instructed, Sherlock L40S) | `base` (1 run) | 0 | -- | 53.20% | 75.89% | 54.68% |
+| Exp 05b (8M instructed, Sherlock L40S) | `lean_unfiltered` (8M) | 8M | -- | 47.67% | 84.69% | 52.41% |
+| Exp 05b (8M instructed, Sherlock L40S) | `nl_math_control` (8M) | 8M | -- | 63.40% | 83.44% | 53.62% |
+
+*\*`lean_124steps` capped training at `124` updates (processing 3,968 of 6,750 rows) to match `nl_2M`'s exact update count.*
+
+Key paired contrasts (3 seeds, `df = 2`, two-sided paired `t`-test):
+- **Exp 01 (8M, original prompt, frozen gate):** MATH-500 `lean - nl = -36.20 pp` (`p = 0.00027`), GSM8K `-10.69 pp` (`p = 0.0071`). Verdict: **H1 not supported**. Sherlock Exp 01 JSONLs verified byte-identical (SHA-256) to Exp 03 rebuilt arms; grader v2.1 regrade preserves direction and verdict.
+- **Exp 03 (2M seed 42, format recovery):** Instructed-boxed prompt recovers `55.15%` (`95%` bootstrap CI `[41.6%, 67.3%]`) of the MATH-500 gap (`-33.0 pp -> -14.8 pp`), below the `0.80` "mostly format" line. Training-data audit (**reading** + regex): `100%` bare-identifier Lean prompts, `0.65%` vs `93.5%` answer markers, `95.5%` general proofs vs `85.5%` computational problems, `66.0%` vs `37.5%` error/hallucination rate (Codex `n=200`, Claude `n=50`, per-arm `kappa = 0.74–1.00`).
+- **Exp 04 (2M instructed, 3 seeds, grader v2.1, frozen gate):** MATH-500 `lean_2M - nl_2M = -15.40 pp` (`t = -50.41, p = 0.00039`, `95% CI [-16.7, -14.1] pp`), `lean_2M - base = -6.20 pp` (`p = 0.00035`); format-sufficiency upper bound `UB_lean = 0.610–0.620 < 0.636–0.642` holds on all 3 seeds. GSM8K `-1.95 pp` (`p = 0.0476`, not significant at `0.025`; `+10.4 pp` above base). Verdict: **H1 refuted (harm) for unfiltered informalized Lean under this recipe**.
+- **Exp 05b (8M instructed + MMLU, Sherlock L40S, descriptive):** MATH-500 `lean_8M - nl_8M = -15.73 pp` (`t = -26.55, p = 0.0014`, 3/3 seeds negative; format-sufficiency upper bound `0.608–0.618 < 0.626–0.648` holds on all 3 seeds), `lean_8M - base = -5.53 pp` (`p = 0.0092`); GSM8K `+1.24 pp` (`p = 0.0469`); pooled MMLU Math `-1.21 pp` vs NL (`p = 0.0926`) and `-2.27 pp` vs base (`p = 0.0181`).
+- **Exp 08a (124-step-matched Lean control, frozen gate):** MATH-500 `lean_124steps - nl_2M = -16.00 pp` (`t = -69.28, p = 0.00021`), `lean_124steps - base = -6.80 pp` (`p = 0.00029`), `lean_124steps - lean_2M = -0.60 pp` (`p = 0.095`). Verdict: **step-confound ruled out**.
+- **Exp 05 (Stage 2 mixture & syntax cleaning, frozen gate):** MATH-500 `mix_2M - nl_1M = -6.67 pp` (`t = -5.45, p = 0.0321`, all 3 seeds negative but misses `0.025` Bonferroni bar; **inconclusive / moderate shift**, arms not step-matched: `170` vs `63` updates); GSM8K `-1.67 pp` (`p = 0.00069`); `lean_clean_2M - nl_2M = -16.13 pp` (`p = 0.0102`); pooled MMLU Math `mix_2M - nl_1M = -0.57 pp` (`p = 0.287`).
+- **Exp 07 & Exp 09 (diagnostics, exploratory):** `lean_2M` trails `nl_2M` on `7/7` MATH-500 subjects, forgets `73.3` base-correct items/seed (`75.5%` with extractable wrong boxed answers), and compresses reasoning length `-13.6%` (`907 -> 784` chars); `mix_2M` retains NL-like `94.8%` boxing while `nl_1M` beats `nl_2M` by `+4.27 pp` (`p = 0.0039`).
+- **Not yet run:** Exp 08b (`Meta-Llama-3.1-8B` second-family replication, scripted, awaiting an idle 80GB GPU) and Wave 2 (training on Lean-checked round-trip-filtered informalizations).
+
+### 2. Qwen3-Base pass@k on ProofNet-v3 test (Lean-checked compile, not translation correctness)
 183 tasks, N=100 samples per task, Lean 4.15 + Mathlib. Details and runner: `experiments/qwen3_repro_2026_11_01/`.
 
 | Model | pass@1 | pass@5 | pass@10 | pass@50 | pass@100 | tasks with >=1 pass | gold compiles |
@@ -23,13 +55,13 @@ As of 11-27-2026: when Brando referred to the Amazon “data” from Soonho, he 
 | Qwen3-4B-Base | 0.234 | 0.589 | 0.756 | 0.977 | 0.989 | 181/183 | 183/183 |
 | Qwen3-8B-Base | 0.186 | 0.493 | 0.657 | 0.941 | 0.995 | 182/183 | 183/183 |
 
-### Lean to text to Lean round trip, 200 modern Mathlib statements (Lean-checked)
-167 of 200 survive (83.5%, 95% Wilson CI 77.7 to 88.0%), a Lean-checked round-trip survival rate (an automated fidelity proxy pending human audit, not an unconditional fidelity bound on English statements): 116 tier 1, 51 tier 2, 29 fail, 3 timeout, 1 not compiled. Note (reading): survivor `p167` (`IsRightContinuous.inv₀`) misstates right-continuity on arbitrary preorders while blind re-formalization restores `IsRightContinuous`. Figure: `experiments/lean2agi_tmlr_2026/paper/fig_roundtrip.pdf`; code: `experiments/lean_to_nl_modern_pilot_2026/` (copied onto `main` from `exp/lean-to-nl-modern-pilot` at `bcce657` on 11-29-2026). Not done: human check, scaling, whether training on such pairs helps natural-language reasoning.
+### 3. Lean to text to Lean round trip, 200 modern Mathlib statements (Lean-checked + Exp 06 audit)
+167 of 200 survive (83.5%, 95% Wilson CI 77.7 to 88.0%), a Lean-checked round-trip survival rate (an automated fidelity proxy pending human audit, not an unconditional fidelity bound on English statements): 116 tier 1, 51 tier 2, 29 fail, 3 timeout, 1 not compiled (`153` Round 1 + `14/16` Round-2 repaired). **Exp 06 (`06_roundtrip_filter_stub_and_survivor_audit_start_25Dec2026/`):** truncated `def ... :=` stubs (`93/200`) do not statistically explain overall survival (`80/93 = 86.0%` vs `87/107 = 81.3%`, Fisher `p = 0.446`; Tier-1 `64.5%` vs `52.3%`, `p = 0.087`, **Lean-checked**); `99/167` (`59.3%`) survivors carry writer uncertainties. In a blinded dual-model audit of `n=30` stratified survivors (**reading**, `codex` `gpt-6.3-astra` + `agy` `gemini-4-carbon-high`, `90.0%` overall agreement, `kappa = 0.6715`; proof `kappa = 0.7115`), both judges flagged `4/30` (`13.3%`, `[5.3%, 29.7%]`) consensus statement/proof errors (all 4 in `stub_exposed` vs `0/15` `stub_free`; `0/30` consensus statement errors; `7/30 = 23.3%` union). Note (**reading**): survivor `p167` (`IsRightContinuous.inv₀`) misstates right-continuity on arbitrary preorders while blind re-formalization restores `IsRightContinuous`. Figure: `experiments/lean2agi_tmlr_2026/paper/fig_roundtrip.pdf`; code: `experiments/lean_to_nl_modern_pilot_2026/`. Not done: human mathematician audit, scaling, downstream training on filtered pairs.
 
-### Compile versus faithful
+### 4. Compile versus faithful
 In `brando90/agi4lean`, `experiments/03_passk_small_models` (Lean-checked): the pipeline accepts 94.5% of ProofNet gold statements taken from a different task (99.1% on MiniF2F); exact match with gold is at most 0.3% at pass@1.
 
-### Pantograph SFT scaling (`pantograph_sft_scaling_2026/`)
+### 5. Pantograph SFT scaling (`pantograph_sft_scaling_2026/`)
 Plan only, no results yet.
 
 ## Appendix: superseded results (kept)
