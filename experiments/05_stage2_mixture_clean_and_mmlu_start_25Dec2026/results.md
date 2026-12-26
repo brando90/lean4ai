@@ -107,7 +107,7 @@ All accuracy metrics are **benchmark scores** (no Lean check, no differential te
 
 MMLU subsets (correct of n): `base` abstract_algebra 47/100, college_mathematics 57/100, high_school_mathematics 153/270; `lean_unfiltered` 42/43/44: 47, 47, 47 / 50, 49, 52 / 147, 150, 150; `nl_math_control` 42/43/44: 48, 47, 47 / 50, 50, 49 / 154, 156, 155. Per-file counts are in `results/exp05b_8m_eval.json`.
 
-**Grading note.** The online grade differs from v2.1 on 14 flags: MATH-500 `base` 267 → 266 and `nl_math_control` +1 on each seed; GSM8K `base` 999 → 1001, `lean_unfiltered` +4, +4, +6. Online counts and every flip are in `results/exp05b_8m_eval.json` (`regrade_v1_v2`).
+**Grading note.** The online grade differs from v2.1 on 20 flags (14 files regraded): MATH-500 `base` 267 → 266 and `nl_math_control` +1 on each seed; GSM8K `base` 999 → 1001, `lean_unfiltered` +4, +4, +6. Online counts and every flip are in `results/exp05b_8m_eval.json` (`regrade_v1_v2`).
 
 **Caveats.** (1) These are descriptive per-seed numbers only; no preregistered test is attached to Exp 05b and no t-test was run here. (2) `base` here (MATH-500 53.2, GSM8K 75.89, MMLU 54.68) differs slightly from the SNAP `mercury2` `base` row (54.8, 75.28, 54.26): same greedy decoding, different GPU (L40S vs mercury2) and batch layout, so small numeric drift between hosts is expected. (3) Do not compare these 8M rows with the earlier Exp 01 non-instructed MATH-500 numbers (`base` 33.0): the eval harness differs. (4) Adapters are not optimizer-step matched across arms.
 
