@@ -21,6 +21,7 @@ Lean then checks whether the original and re-formalized statements are definitio
 In our 200-statement pilot on Mathlib~v4.35.0, 167 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) survive the Lean-checked round trip.
 Separately, public Qwen3-Base evaluations on ProofNet-v3 (183 test tasks, 100 samples each) reach compile pass@100 rates of 0.967--0.995 while measuring syntax and type-checking rather than semantic equivalence.
 None of these public 2026 measurements use differential testing (no DT), and no controlled downstream training run has yet been performed on the filtered pairs.
+We did run controlled fine-tuning on the unfiltered public informalized LeanDojo corpus (Section~\ref{sec:controlled2026}): on Qwen3-4B-Base, Lean fine-tuning lowered the MATH-500 benchmark score relative to a token-matched natural-language math control, and matching optimizer updates did not remove the gap.
 
 \anon{This manuscript records the public-safe state of our joint investigation across two separate tracks.
 A prior course technical report remains distinct from this work, and 2024 industry internship benchmark tables---including those for a proprietary 8B model---are withheld from this version pending collaborator release approval.}{This manuscript records the public-safe state of the joint investigation by Brando Miranda (first author), Soonho Kong (Amazon Web Services, AWS), and Zhizhen Qin (AWS), kept distinct from the prior Stanford CS~197 technical report (\path{latex_paper/lean4agi_cs197/}, where Brando Miranda is senior author).
@@ -30,5 +31,7 @@ We make the following contributions:
 \begin{enumerate}
 \item We separate verified public 2026 Lean-checked measurements from withheld 2024 industry benchmark evaluations and document the exact confounds---missing no-Lean controls, unrecorded recipes, and unresolved corpus licensing---that prevent positive causal claims.
 \item We demonstrate with Lean-checked ProofNet-v3 controls and Qwen3-Base pass@k measurements that compile success does not measure translation fidelity.
+\item We report preregistered, seed-replicated controlled fine-tuning of Qwen3-4B-Base on public informalized LeanDojo data (Section~\ref{sec:controlled2026}): the Lean arm is below the natural-language control on MATH-500 at 8M tokens under the original evaluation prompt ($-36.20$ points) and at 2M tokens under a format-controlled evaluation ($-15.40$ points, $p = 0.0004$), and a 124-update step-matched Lean arm remains $-16.00$ points below the control.
+A mixture of Lean and natural-language data is $-6.67$ points below dosage-matched natural-language data, which is inconclusive under the preregistered rule and not step-matched.
 \item We formalize and evaluate a Lean-checked round-trip fidelity filter on 200 modern Mathlib~v4.35.0 declarations, establishing an 83.5\% (167/200) round-trip survival rate (an automated fidelity proxy pending human semantic audit) alongside a staleness audit of 2023 LeanDojo theorem names.
 \end{enumerate}

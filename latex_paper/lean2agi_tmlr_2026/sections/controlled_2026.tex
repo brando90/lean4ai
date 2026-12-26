@@ -1,0 +1,89 @@
+% !TEX root = ../main.tex
+% Provenance: experiments/01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/results.md, experiments/02_exp01_prediction_diagnostics_start_01Dec2026/results.md,
+% experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results.md, experiments/04_h1_format_controlled_seed_replication_start_13Dec2026/results.md,
+% experiments/05_stage2_mixture_clean_and_mmlu_start_25Dec2026/results.md, experiments/06_roundtrip_filter_stub_and_survivor_audit_start_25Dec2026/results.md,
+% experiments/07_mechanism_analysis_and_icml_qa_start_26Dec2026/results.md, experiments/08_step_matched_and_llama3_replication_start_26Dec2026/results.md,
+% experiments/09_mix_step_context_and_format_analysis_start_26Dec2026/results.md. All accuracies are benchmark scores.
+\subsection{Controlled 2026 fine-tuning on public informalized Lean}
+\label{sec:controlled2026}
+
+After the 11-29-2026 draft, we ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, and 08a), together with diagnostic and audit analyses (Exp.~02, 06, 07, and the exploratory Exp.~09) on \texttt{Qwen3-4B-Base} with LoRA, using only the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})} and a token-matched natural-language mathematics control\anon{}{ (\path{AI-MO/NuminaMath-CoT})}.
+Every run uses seeds 42, 43, and 44 unless noted, greedy decoding, and the same LoRA recipe.
+All accuracies in this subsection are \textbf{benchmark scores} (no Lean check, no differential testing).
+From Exp.~03 onward, evaluation appends the instruction ``Put your final answer within \verb|\boxed{}|.'' and, from Exp.~04 onward, grades with a tuple- and percent-aware grader (v2.1); the instruction removes about half of the answer-format penalty described below.
+Table~\ref{tab:controlled2026} summarizes the main MATH-500 and GSM8K benchmark scores.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Controlled 2026 fine-tuning of Qwen3-4B-Base: informalized Lean lowers the MATH-500 benchmark score relative to a natural-language math control.} Means over seeds 42, 43, and 44 (benchmark score, \%). Rows marked ``(boxed)'' and all later rows use the instructed-boxed evaluation with grader v2.1; Exp.~01 rows use the original prompt. Dataset tokens is the size of the packed training file, and steps are optimizer updates recorded during training.
+Base rows are single evaluations.}
+\label{tab:controlled2026}
+\begin{tabular}{llrrrr}
+\toprule
+Experiment & Arm & Dataset tokens & Steps & MATH-500 & GSM8K \\
+\midrule
+Exp.~01 & base (original prompt) & 0 & -- & 33.60 & 80.52 \\
+Exp.~01 & Lean, unfiltered & 8M & -- & 27.47 & 78.06 \\
+Exp.~01 & NL math control & 8M & -- & 63.67 & 88.75 \\
+\midrule
+Exp.~04 & base (boxed) & 0 & -- & 54.80 & 75.28 \\
+Exp.~04 & Lean, 2M & 2M & 211 & 48.60 & 85.70 \\
+Exp.~04 & NL math, 2M & 2M & 124 & 64.00 & 87.64 \\
+Exp.~08a & Lean, capped at 124 steps & 2M & 124 & 48.00 & 85.75 \\
+Exp.~05 & NL math, 1M & 1M & 63 & 68.27 & 89.79 \\
+Exp.~05 & 1M Lean + 1M NL mixture & 2M & 170 & 61.60 & 88.12 \\
+Exp.~05 & Lean, syntax-cleaned & 2M & 214 & 47.87 & 85.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exp.~01: 8M-token Wave 1.}
+At 8M training tokens under the original evaluation prompt, the Lean arm scored 36.20 percentage points below the NL control on MATH-500 (paired $t$, $p = 0.0003$) and 10.69 points below it on GSM8K ($p = 0.007$), and 6.13 points below the unmodified base model on MATH-500.
+The preregistered hypothesis that informalized Lean beats the token-matched control was not supported.
+A diagnostic of the saved predictions (Exp.~02) found that Lean-trained models left 46.6\% of MATH-500 items without an extractable answer, versus 5.3\% for the control, so answer format explained part, but not all, of the gap.
+A later regrade of copies of the saved Exp.~01 predictions with grader v2.1 gives a MATH-500 Lean-minus-NL difference of $-35.33$ points instead of $-36.20$, because those copies differ from the frozen Exp.~01 counts by one Lean item and by five to six NL control items per seed; the direction and the verdict are unchanged.
+
+\paragraph{Exp.~03 and Exp.~04: format-controlled evaluation.}
+Adding the boxed-answer instruction recovered about 55\% of the Lean-versus-NL MATH-500 gap at 2M tokens (from $-33.0$ to $-14.8$ points, one seed; Exp.~03).
+With the instructed evaluation and three seeds (Exp.~04), Lean was below NL on MATH-500 in every seed ($-14.8$, $-15.8$, $-15.6$ points; mean $-15.40$ points, $p = 0.0004$), which meets the preregistered refutation rule.
+Lean was also 6.2 points below the instructed base model on MATH-500, while NL was 9.2 points above it.
+On GSM8K, Lean was 1.95 points below NL ($p = 0.048$, not significant at the 0.025 threshold) but 10.4 points above base.
+Even if every MATH-500 item that the Lean models left unanswered were counted as correct, Lean would remain 2.2--2.6 points below NL in every seed, so missing answers alone do not explain the gap.
+Seed 42 had been inspected before the Exp.~04 rule was fixed; seeds 43 and 44 alone give $p = 0.0041$ with both differences negative.
+Seeds 43 and 44 ran on a different GPU model from seed 42.
+
+\paragraph{Exp.~05: mixture, syntax cleaning, and MMLU Math.}
+The Stage~2 mixture arm (1M Lean tokens plus 1M NL tokens) tests whether Lean data hurts when NL math data is also present.
+Against the NL-dosage-matched 1M NL arm, the mixture was lower on MATH-500 in every seed (mean $-6.67$ points, $p = 0.0321$).
+Because $p$ is above the preregistered 0.025 threshold, the preregistered verdict is \emph{inconclusive / moderate shift}, not harm.
+On GSM8K the mixture was 1.67 points below the 1M NL arm ($p = 0.0007$).
+These primary arms are not matched on optimizer updates: the 1M NL arm took 63 updates, the mixture 170, and the syntax-cleaned Lean arm 214.
+Removing Lean syntax leaks and short stubs from the Lean corpus did not recover the deficit: syntax-cleaned Lean was 16.13 points below 2M NL on MATH-500 ($p = 0.010$).
+On pooled MMLU mathematics subsets (abstract algebra, college mathematics, high school mathematics; $n = 470$), scored by option log-probability and so free of answer-extraction effects, the mixture was 0.57 points below the 1M NL arm ($p = 0.287$), and Lean arms were within about 2 points of base.
+An exploratory CPU reading (Exp.~09) found that the mixture keeps NL-like answer formatting (94.8\% boxed, 5.2--5.6\% unanswered on MATH-500), so format does not explain its deficit.
+The same reading found that NL-only training scored 4.27 points lower on MATH-500 at 2M tokens than at 1M tokens, and that the mixture was 2.40 points below 2M NL ($p = 0.187$).
+The optimizer-step and token-schedule confound for the mixture therefore remains open.
+The planned instructed re-evaluation of the Exp.~01 8M models has no results in the repository and is not reported.
+
+\paragraph{Exp.~08a: optimizer-step-matched Lean control.}
+At equal token budgets, Lean examples are shorter, so the 2M Lean arm took 211 optimizer updates versus 124 for 2M NL.
+Capping Lean training at 124 updates left the MATH-500 benchmark score at 48.00, 16.00 points below 2M NL (negative in all seeds, $p = 0.0002$) and 6.80 points below base ($p = 0.0003$).
+The capped arm matches the control in optimizer updates, but not necessarily in consumed tokens: its training log records the 2M-token size of its dataset, while the 124-update cap ends before a full pass over the 6,750 Lean rows, so it processed fewer examples than the uncapped Lean arm.
+The preregistered verdict is that the optimizer-step confound is ruled out for the pure Lean arm, and the capped arm did not improve over the 211-step Lean arm ($-0.60$ points, $p = 0.095$).
+
+\paragraph{Exp.~07: mechanism diagnostics.}
+Relative to 2M NL, the 2M Lean arm had a lower MATH-500 benchmark score in all seven MATH-500 subjects, with the largest drops below base in intermediate algebra ($-15.5$ points) and counting and probability ($-14.9$ points).
+The Lean arm lost 73.3 base-correct MATH-500 items per seed on average, and 75.5\% of those losses still produced an extractable but wrong boxed answer.
+Its generated MATH-500 solutions were 13.6\% shorter than base and 17.2\% shorter than 2M NL, without a spike in leaked Lean tactics.
+These are descriptive diagnostics, not causal tests.
+
+\paragraph{Exp.~06: audit of the round-trip filter.}
+Across the 200 Mathlib~v4.35.0 pilot statements, truncated definition stubs in the file context did not significantly change round-trip survival (86.0\% with stubs versus 81.3\% without, Fisher $p = 0.446$).
+In a blinded audit of 30 surviving statements by two language-model judges (a \textbf{reading}, not a human or Lean check), the judges agreed on 90.0\% of items and both flagged a statement or proof error in 4 of 30 survivors (13.3\%, 95\% Wilson interval 5.3--29.7\%), all four among stub-exposed items; both judges agreed on a statement error in 0 of 30.
+Round-trip survival is therefore a useful automated statement-fidelity proxy, not an error-free oracle.
+
+\paragraph{Scope of the controlled results.}
+All controlled 2026 fine-tuning used one base model, Qwen3-4B-Base, and one public informalized Lean corpus that was not filtered by the round-trip check.
+A second-model-family replication (\texttt{Meta-Llama-3.1-8B}, step-matched, three seeds) is scripted but had not run when this draft was written because no suitable GPU was free.
+No fine-tuning arm has yet been trained on round-trip-filtered informalizations.

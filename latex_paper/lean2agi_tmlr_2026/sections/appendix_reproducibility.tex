@@ -18,6 +18,7 @@ Measurement & Evidence label & Denominator / Split & Toolchain / Source \\
 Mismatched-task compile control & Lean-checked (no DT) & ProofNet / MiniF2F & \anon{Prior autoformalization control~\citep{chan2025leaning}}{\path{brando90/agi4lean} (\path{03_passk_small_models})} \\
 Qwen3-Base compile pass@$k$ & Lean-checked (no DT) & 183 tasks ($N=100$) & Lean~4.15 + Mathlib (\anon{public runner}{\path{experiments/qwen3_repro_2026_11_01/}}) \\
 Mathlib round-trip fidelity filter & Lean-checked (no DT) & 200 statements & Lean~v4.35.0 + Mathlib (\anon{pilot}{\path{experiments/lean_to_nl_modern_pilot_2026/}}) \\
+Controlled 2026 fine-tuning (Exp.~01--09) & Benchmark score (no DT) & MATH-500 (500), GSM8K (1,319), MMLU Math (470) & Qwen3-4B-Base, LoRA (\anon{experiment folders}{\path{experiments/01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/} through \path{experiments/09_mix_step_context_and_format_analysis_start_26Dec2026/}}) \\
 Course Llama~3~8B QLoRA pilot & Benchmark score (prelim.) & MATH / MMLU subset & \anon{June 2024 course report on public informalized LeanDojo}{06-14-2024 CS~197 PDF on \path{AI4M/leandojo-informalized}} \\
 \bottomrule
 \end{tabular}

@@ -92,7 +92,10 @@ This measures statement round-trip survival as an automated fidelity proxy pendi
 \label{fig:roundtrip}
 \end{figure}
 
-\subsection{Planned controlled evaluation (not yet run)}
+\input{sections/controlled_2026}
+
+\subsection{Remaining controlled evaluation: round-trip-filtered training data}
 \label{sec:planned}
 
-\anon{A planned scaling study remains unstarted (0 runs completed) and is kept separate from this report.}{The separate Pantograph SFT scaling plan (\path{experiments/pantograph_sft_scaling_2026/}) remains unstarted (zero runs completed) and is not part of this manuscript.} Any future modernization experiment for this line of work requires three controls on a license-clean public corpus (such as \anon{the public DeepSeekMath-informalized LeanDojo corpus}{\path{AI4M/leandojo-informalized}} or newly filtered Mathlib~v4.35.0 pairs): an unmodified base model, an informalized-Lean fine-tune filtered directly by the Lean-checked round-trip check, and a matched-size natural-language mathematics control trained under identical hyperparameters across multiple seeds.
+\anon{A planned scaling study remains unstarted (0 runs completed) and is kept separate from this report.}{The separate Pantograph SFT scaling plan (\path{experiments/pantograph_sft_scaling_2026/}) remains unstarted (zero runs completed) and is not part of this manuscript.} The controlled 2026 runs in Section~\ref{sec:controlled2026} supply the base model and the matched natural-language control, but not a round-trip-filtered Lean arm.
+Any future modernization experiment for this line of work requires three controls on a license-clean public corpus (such as \anon{the public DeepSeekMath-informalized LeanDojo corpus}{\path{AI4M/leandojo-informalized}} or newly filtered Mathlib~v4.35.0 pairs): an unmodified base model, an informalized-Lean fine-tune filtered directly by the Lean-checked round-trip check, and a matched-size natural-language mathematics control trained under identical hyperparameters across multiple seeds.
