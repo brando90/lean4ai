@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #SBATCH -p gpu
 #SBATCH -G 1
+#SBATCH --constraint=GPU_SKU:L40S
 #SBATCH -c 8
 #SBATCH --mem=48G
 #SBATCH -t 04:00:00
