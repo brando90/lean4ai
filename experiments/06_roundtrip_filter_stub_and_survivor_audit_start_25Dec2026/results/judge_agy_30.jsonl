@@ -1,0 +1,30 @@
+{"audit_id": "A01", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A02", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A03", "statement_faithful": true, "proof_valid": false, "failure_mode": "proof_gap_or_hallucination", "note": "The proof reverses composition order relative to the statement, falsely writing the counit of ho ⊣ N as N ∘ ho ≅ id_Cat (instead of ho ∘ N ≅ id_Cat) and writing the ill-typed naturality equation φ^F_{C,D} ∘ (α_C × α_D) = α_{C×D} ∘ φ^N_{C,D}."}
+{"audit_id": "A04", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A05", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A06", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A07", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A08", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A09", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A10", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A11", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A12", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A13", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A14", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A15", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A16", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A17", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A18", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A19", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A20", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A21", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A22", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A23", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A24", "statement_faithful": true, "proof_valid": false, "failure_mode": "proof_gap_or_hallucination", "note": "The proof reverses composition order relative to the statement's functional ∘ convention by writing θ ∘ i instead of i ∘ θ, which is ill-typed for θ : cycles(1) → Z_1(G,A) and i : Z_1(G,A) → (G →_0 A)."}
+{"audit_id": "A25", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A26", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A27", "statement_faithful": true, "proof_valid": false, "failure_mode": "proof_gap_or_hallucination", "note": "The proof reverses composition order relative to the statement's convention ι(s) ∘ f = f', writing ill-typed equations e⁻¹ ∘ E, f = c_i ∘ g, and c_i ∘ s = c_i ∘ s' and left-canceling the epimorphism c_i."}
+{"audit_id": "A28", "statement_faithful": true, "proof_valid": false, "failure_mode": "proof_gap_or_hallucination", "note": "The proof erroneously cites μ_{X,I} (rather than μ_{X,I}⁻¹) being a monomorphism to justify canceling post-composition with μ_{X,I}⁻¹, and cites μ ∘ μ⁻¹ = id instead of μ⁻¹ ∘ μ = id when simplifying μ⁻¹ composed with the left-hand side."}
+{"audit_id": "A29", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A30", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}

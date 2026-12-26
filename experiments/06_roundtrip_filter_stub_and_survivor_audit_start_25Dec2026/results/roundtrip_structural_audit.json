@@ -1,0 +1,260 @@
+{
+  "label": "Lean-checked structural stratification of Mathlib v4.35.0 round-trip pilot (n=200; no DT)",
+  "overall": {
+    "n": 200,
+    "status_counts": {
+      "tier1": 116,
+      "tier2": 51,
+      "fail": 29,
+      "x_not_compiled": 1,
+      "timeout": 3
+    },
+    "survived": 167,
+    "survival_rate": 0.835,
+    "wilson95": [
+      0.7773,
+      0.88
+    ],
+    "round1_survived": 153,
+    "round2_repaired_survived": 14,
+    "round2_attempted_total": 16,
+    "uncertainty_among_survivors": 99,
+    "uncertainty_rate_among_survivors": 0.5928,
+    "uncertainty_among_non_survivors": 24,
+    "uncertainty_vs_survival_fisher_p": 0.173249
+  },
+  "stub_stratification": {
+    "stub_exposed": {
+      "n": 93,
+      "survived": 80,
+      "survival_rate": 0.8602,
+      "wilson95": [
+        0.7754,
+        0.9165
+      ],
+      "tier1": 60,
+      "tier2": 20,
+      "round1_survived": 71,
+      "round2_repaired_survived": 9,
+      "uncertainty_all": 56,
+      "uncertainty_among_survivors": 49,
+      "uncertainty_rate_among_survivors": 0.6125
+    },
+    "stub_free": {
+      "n": 107,
+      "survived": 87,
+      "survival_rate": 0.8131,
+      "wilson95": [
+        0.7289,
+        0.8756
+      ],
+      "tier1": 56,
+      "tier2": 31,
+      "round1_survived": 82,
+      "round2_repaired_survived": 5,
+      "uncertainty_all": 67,
+      "uncertainty_among_survivors": 50,
+      "uncertainty_rate_among_survivors": 0.5747
+    },
+    "survival_diff_exposed_minus_free": 0.0471,
+    "fisher_exact_survival_p": 0.446307,
+    "tier1_diff_exposed_minus_free": 0.1218,
+    "fisher_exact_tier1_p": 0.087022
+  },
+  "totalized_conventions": {
+    "nat_sub": {
+      "n_all": 4,
+      "share_all": 0.02,
+      "n_survived": 4,
+      "survival_rate": 1.0
+    },
+    "div_inv": {
+      "n_all": 15,
+      "share_all": 0.075,
+      "n_survived": 11,
+      "survival_rate": 0.7333
+    },
+    "preorder": {
+      "n_all": 6,
+      "share_all": 0.03,
+      "n_survived": 2,
+      "survival_rate": 0.3333
+    },
+    "subsingleton": {
+      "n_all": 0,
+      "share_all": 0.0,
+      "n_survived": 0,
+      "survival_rate": 0.0
+    }
+  },
+  "by_mathlib_area": {
+    "Algebra": {
+      "n": 16,
+      "survived": 15,
+      "survival_rate": 0.9375,
+      "stub_exposed": 8
+    },
+    "Analysis": {
+      "n": 15,
+      "survived": 11,
+      "survival_rate": 0.7333,
+      "stub_exposed": 5
+    },
+    "CategoryTheory": {
+      "n": 14,
+      "survived": 14,
+      "survival_rate": 1.0,
+      "stub_exposed": 5
+    },
+    "RingTheory": {
+      "n": 14,
+      "survived": 12,
+      "survival_rate": 0.8571,
+      "stub_exposed": 4
+    },
+    "Order": {
+      "n": 12,
+      "survived": 10,
+      "survival_rate": 0.8333,
+      "stub_exposed": 5
+    },
+    "Topology": {
+      "n": 12,
+      "survived": 12,
+      "survival_rate": 1.0,
+      "stub_exposed": 6
+    },
+    "AlgebraicGeometry": {
+      "n": 11,
+      "survived": 8,
+      "survival_rate": 0.7273,
+      "stub_exposed": 9
+    },
+    "Data": {
+      "n": 10,
+      "survived": 10,
+      "survival_rate": 1.0,
+      "stub_exposed": 6
+    },
+    "MeasureTheory": {
+      "n": 10,
+      "survived": 9,
+      "survival_rate": 0.9,
+      "stub_exposed": 3
+    },
+    "AlgebraicTopology": {
+      "n": 9,
+      "survived": 9,
+      "survival_rate": 1.0,
+      "stub_exposed": 5
+    },
+    "NumberTheory": {
+      "n": 9,
+      "survived": 7,
+      "survival_rate": 0.7778,
+      "stub_exposed": 3
+    },
+    "Probability": {
+      "n": 8,
+      "survived": 4,
+      "survival_rate": 0.5,
+      "stub_exposed": 2
+    },
+    "Combinatorics": {
+      "n": 7,
+      "survived": 5,
+      "survival_rate": 0.7143,
+      "stub_exposed": 5
+    },
+    "GroupTheory": {
+      "n": 7,
+      "survived": 6,
+      "survival_rate": 0.8571,
+      "stub_exposed": 3
+    },
+    "LinearAlgebra": {
+      "n": 7,
+      "survived": 5,
+      "survival_rate": 0.7143,
+      "stub_exposed": 3
+    },
+    "SetTheory": {
+      "n": 6,
+      "survived": 6,
+      "survival_rate": 1.0,
+      "stub_exposed": 6
+    },
+    "Tactic": {
+      "n": 6,
+      "survived": 3,
+      "survival_rate": 0.5,
+      "stub_exposed": 3
+    },
+    "FieldTheory": {
+      "n": 5,
+      "survived": 3,
+      "survival_rate": 0.6,
+      "stub_exposed": 0
+    },
+    "Basic": {
+      "n": 4,
+      "survived": 2,
+      "survival_rate": 0.5,
+      "stub_exposed": 2
+    },
+    "Geometry": {
+      "n": 4,
+      "survived": 3,
+      "survival_rate": 0.75,
+      "stub_exposed": 1
+    },
+    "RepresentationTheory": {
+      "n": 3,
+      "survived": 3,
+      "survival_rate": 1.0,
+      "stub_exposed": 2
+    },
+    "Computability": {
+      "n": 2,
+      "survived": 2,
+      "survival_rate": 1.0,
+      "stub_exposed": 1
+    },
+    "Condensed": {
+      "n": 2,
+      "survived": 1,
+      "survival_rate": 0.5,
+      "stub_exposed": 2
+    },
+    "Dynamics": {
+      "n": 2,
+      "survived": 2,
+      "survival_rate": 1.0,
+      "stub_exposed": 1
+    },
+    "Logic": {
+      "n": 2,
+      "survived": 2,
+      "survival_rate": 1.0,
+      "stub_exposed": 2
+    },
+    "ModelTheory": {
+      "n": 2,
+      "survived": 2,
+      "survival_rate": 1.0,
+      "stub_exposed": 0
+    },
+    "Control": {
+      "n": 1,
+      "survived": 1,
+      "survival_rate": 1.0,
+      "stub_exposed": 1
+    }
+  },
+  "blinded_audit_sample": {
+    "seed": 42,
+    "n_total": 30,
+    "n_stub_exposed": 15,
+    "n_stub_free": 15
+  }
+}

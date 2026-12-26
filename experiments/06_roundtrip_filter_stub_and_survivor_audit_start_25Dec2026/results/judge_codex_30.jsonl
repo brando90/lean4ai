@@ -1,0 +1,30 @@
+{"audit_id": "A01", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A02", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A03", "statement_faithful": true, "proof_valid": false, "failure_mode": "proof_gap_or_hallucination", "note": "Under standard composition notation the counit gives ho ∘ N ≅ Id_Cat, and the proof also reverses both composites in the naturality equation."}
+{"audit_id": "A04", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A05", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A06", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A07", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A08", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A09", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A10", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A11", "statement_faithful": false, "proof_valid": true, "failure_mode": "wrong_definition_or_quantifier", "note": "The definition of FinitaryExtensive omits pullbacks along coproduct inclusions, although these exist here because pullbacks are computed pointwise."}
+{"audit_id": "A12", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A13", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A14", "statement_faithful": false, "proof_valid": true, "failure_mode": "missing_hypothesis", "note": "The stated functional calculus omits Lean's compactness, injectivity and spectral mapping requirements, although the proof is valid under the full Lean hypothesis."}
+{"audit_id": "A15", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A16", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A17", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A18", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A19", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A20", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A21", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A22", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A23", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A24", "statement_faithful": true, "proof_valid": false, "failure_mode": "proof_gap_or_hallucination", "note": "The proof writes the ill-typed composite θ ∘ i where compatibility with the cycle inclusion requires i ∘ θ."}
+{"audit_id": "A25", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A26", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A27", "statement_faithful": true, "proof_valid": false, "failure_mode": "proof_gap_or_hallucination", "note": "The proof reverses composition relative to its statement, since precomposition gives E ∘ e⁻¹ and the factorization must be f = ι(g) ∘ cᵢ."}
+{"audit_id": "A28", "statement_faithful": false, "proof_valid": true, "failure_mode": "wrong_definition_or_quantifier", "note": "Pairing the images of the projections defines the inverse comparison δ, whereas the displayed lax monoidal map μ goes in the opposite direction."}
+{"audit_id": "A29", "statement_faithful": true, "proof_valid": true, "failure_mode": "none", "note": "ok"}
+{"audit_id": "A30", "statement_faithful": false, "proof_valid": false, "failure_mode": "wrong_definition_or_quantifier", "note": "The calculus definition omits the explicit nonempty-spectrum condition for nontrivial A, and the proof incorrectly claims that continuous functions valued in a commutative semiring necessarily form a ring."}

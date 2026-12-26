@@ -1,0 +1,272 @@
+[
+  {
+    "audit_id": "A01",
+    "pilot_id": "p143",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "Algebra"
+  },
+  {
+    "audit_id": "A02",
+    "pilot_id": "p176",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "Topology"
+  },
+  {
+    "audit_id": "A03",
+    "pilot_id": "p223",
+    "stub_exposed": true,
+    "status": "tier2",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "AlgebraicTopology"
+  },
+  {
+    "audit_id": "A04",
+    "pilot_id": "p195",
+    "stub_exposed": false,
+    "status": "tier2",
+    "round": 2,
+    "has_uncertainty": false,
+    "area": "LinearAlgebra"
+  },
+  {
+    "audit_id": "A05",
+    "pilot_id": "p192",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "Order"
+  },
+  {
+    "audit_id": "A06",
+    "pilot_id": "p045",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "SetTheory"
+  },
+  {
+    "audit_id": "A07",
+    "pilot_id": "p204",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "MeasureTheory"
+  },
+  {
+    "audit_id": "A08",
+    "pilot_id": "p226",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "ModelTheory"
+  },
+  {
+    "audit_id": "A09",
+    "pilot_id": "p059",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "RingTheory"
+  },
+  {
+    "audit_id": "A10",
+    "pilot_id": "p002",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "Algebra"
+  },
+  {
+    "audit_id": "A11",
+    "pilot_id": "p171",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "CategoryTheory"
+  },
+  {
+    "audit_id": "A12",
+    "pilot_id": "p089",
+    "stub_exposed": true,
+    "status": "tier2",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "Dynamics"
+  },
+  {
+    "audit_id": "A13",
+    "pilot_id": "p096",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "GroupTheory"
+  },
+  {
+    "audit_id": "A14",
+    "pilot_id": "p207",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "Analysis"
+  },
+  {
+    "audit_id": "A15",
+    "pilot_id": "p009",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "GroupTheory"
+  },
+  {
+    "audit_id": "A16",
+    "pilot_id": "p098",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "AlgebraicTopology"
+  },
+  {
+    "audit_id": "A17",
+    "pilot_id": "p005",
+    "stub_exposed": true,
+    "status": "tier2",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "MeasureTheory"
+  },
+  {
+    "audit_id": "A18",
+    "pilot_id": "p065",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "Basic"
+  },
+  {
+    "audit_id": "A19",
+    "pilot_id": "p075",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "AlgebraicTopology"
+  },
+  {
+    "audit_id": "A20",
+    "pilot_id": "p241",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "SetTheory"
+  },
+  {
+    "audit_id": "A21",
+    "pilot_id": "p081",
+    "stub_exposed": false,
+    "status": "tier2",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "RingTheory"
+  },
+  {
+    "audit_id": "A22",
+    "pilot_id": "p227",
+    "stub_exposed": true,
+    "status": "tier2",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "SetTheory"
+  },
+  {
+    "audit_id": "A23",
+    "pilot_id": "p110",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "Order"
+  },
+  {
+    "audit_id": "A24",
+    "pilot_id": "p100",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 2,
+    "has_uncertainty": true,
+    "area": "RepresentationTheory"
+  },
+  {
+    "audit_id": "A25",
+    "pilot_id": "p144",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "Data"
+  },
+  {
+    "audit_id": "A26",
+    "pilot_id": "p151",
+    "stub_exposed": false,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "FieldTheory"
+  },
+  {
+    "audit_id": "A27",
+    "pilot_id": "p044",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "Topology"
+  },
+  {
+    "audit_id": "A28",
+    "pilot_id": "p091",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 2,
+    "has_uncertainty": true,
+    "area": "AlgebraicTopology"
+  },
+  {
+    "audit_id": "A29",
+    "pilot_id": "p042",
+    "stub_exposed": true,
+    "status": "tier1",
+    "round": 1,
+    "has_uncertainty": false,
+    "area": "Combinatorics"
+  },
+  {
+    "audit_id": "A30",
+    "pilot_id": "p008",
+    "stub_exposed": true,
+    "status": "tier2",
+    "round": 1,
+    "has_uncertainty": true,
+    "area": "Analysis"
+  }
+]
