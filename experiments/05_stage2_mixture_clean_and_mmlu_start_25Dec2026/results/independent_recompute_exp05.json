@@ -1,0 +1,127 @@
+{
+  "label": "independent recompute of Exp 05 benchmark scores using frozen grader v2.1",
+  "grader": "experiments/04_h1_format_controlled_seed_replication_start_13Dec2026/grader_v2.py v2.1",
+  "note": "Saved prediction files contain a pre-v2.1 'correct' field. Regrading with v2.1 flips only known tuple-order MATH-500 cases ('-2,1' vs '1, -2') and percent-suffixed GSM8K answers. Analysis and this recompute use grader v2.1.",
+  "cells_regraded": {
+    "nl_1M/seed_42/math500": {
+      "correct": 342,
+      "n": 500,
+      "acc": 0.684
+    },
+    "nl_1M/seed_42/gsm8k": {
+      "correct": 1188,
+      "n": 1319,
+      "acc": 0.9007
+    },
+    "nl_1M/seed_43/math500": {
+      "correct": 341,
+      "n": 500,
+      "acc": 0.682
+    },
+    "nl_1M/seed_43/gsm8k": {
+      "correct": 1184,
+      "n": 1319,
+      "acc": 0.8976
+    },
+    "nl_1M/seed_44/math500": {
+      "correct": 341,
+      "n": 500,
+      "acc": 0.682
+    },
+    "nl_1M/seed_44/gsm8k": {
+      "correct": 1181,
+      "n": 1319,
+      "acc": 0.8954
+    },
+    "mix_2M/seed_42/math500": {
+      "correct": 307,
+      "n": 500,
+      "acc": 0.614
+    },
+    "mix_2M/seed_42/gsm8k": {
+      "correct": 1167,
+      "n": 1319,
+      "acc": 0.8848
+    },
+    "mix_2M/seed_43/math500": {
+      "correct": 319,
+      "n": 500,
+      "acc": 0.638
+    },
+    "mix_2M/seed_43/gsm8k": {
+      "correct": 1161,
+      "n": 1319,
+      "acc": 0.8802
+    },
+    "mix_2M/seed_44/math500": {
+      "correct": 298,
+      "n": 500,
+      "acc": 0.596
+    },
+    "mix_2M/seed_44/gsm8k": {
+      "correct": 1159,
+      "n": 1319,
+      "acc": 0.8787
+    },
+    "lean_clean_2M/seed_42/math500": {
+      "correct": 247,
+      "n": 500,
+      "acc": 0.494
+    },
+    "lean_clean_2M/seed_42/gsm8k": {
+      "correct": 1126,
+      "n": 1319,
+      "acc": 0.8537
+    },
+    "lean_clean_2M/seed_43/math500": {
+      "correct": 224,
+      "n": 500,
+      "acc": 0.448
+    },
+    "lean_clean_2M/seed_43/gsm8k": {
+      "correct": 1122,
+      "n": 1319,
+      "acc": 0.8506
+    },
+    "lean_clean_2M/seed_44/math500": {
+      "correct": 247,
+      "n": 500,
+      "acc": 0.494
+    },
+    "lean_clean_2M/seed_44/gsm8k": {
+      "correct": 1118,
+      "n": 1319,
+      "acc": 0.8476
+    }
+  },
+  "primary": {
+    "math500": {
+      "deltas": [
+        -0.07,
+        -0.044,
+        -0.086
+      ],
+      "mean": -0.06666666666666672,
+      "sd": 0.021197484127446212,
+      "t": -5.447347107028432,
+      "p_two_sided": 0.03208682643493177,
+      "matches_summary": true
+    },
+    "gsm8k": {
+      "deltas": [
+        -0.0159,
+        -0.0174,
+        -0.0167
+      ],
+      "mean": -0.01667930250189542,
+      "sd": 0.0007581501137224889,
+      "t": -38.10511776651682,
+      "p_two_sided": 0.0006879945774852514,
+      "matches_summary": true
+    }
+  },
+  "mmlu_prediction_files_checked": 48,
+  "mmlu_mismatches": [],
+  "mismatches": [],
+  "passed": true
+}

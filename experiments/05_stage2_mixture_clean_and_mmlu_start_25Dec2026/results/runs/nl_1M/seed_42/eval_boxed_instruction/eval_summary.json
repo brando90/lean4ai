@@ -1,0 +1,46 @@
+{
+  "adapter": "/tmp/brando9_lean4ai_exp05/runs/nl_1M/seed_42/adapter",
+  "arm": "nl_1M",
+  "benchmarks": {
+    "GSM8K": {
+      "accuracy": 0.9006823351023503,
+      "label": "benchmark score",
+      "n_answer_unrecoverable": 0,
+      "n_correct": 1188,
+      "n_grade_errors": 0,
+      "n_total": 1319,
+      "wilson95": [
+        0.8833594935941242,
+        0.9156780576951358
+      ]
+    },
+    "MATH-500": {
+      "accuracy": 0.682,
+      "label": "benchmark score",
+      "n_answer_unrecoverable": 0,
+      "n_correct": 341,
+      "n_grade_errors": 0,
+      "n_total": 500,
+      "wilson95": [
+        0.6399250012484168,
+        0.7212997388235782
+      ]
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "gsm8k_stop_strings": [
+      "\nProblem:",
+      "\nQuestion:"
+    ],
+    "max_new_tokens": 1024,
+    "temperature": 0
+  },
+  "differential_testing": false,
+  "label": "benchmark score",
+  "lean_checked": false,
+  "model": "Qwen/Qwen3-4B-Base",
+  "n_answer_unrecoverable": 0,
+  "n_grade_errors": 0,
+  "seed": 42
+}

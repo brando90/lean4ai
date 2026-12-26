@@ -1,0 +1,1448 @@
+{
+  "label": "benchmark score; Exp 05 Stage 2 (mix_2M vs nl_1M, lean_clean_2M) + MMLU; grader v2.1; no Lean check; no DT",
+  "cells": {
+    "base/math500": {
+      "n": 500,
+      "correct": 274,
+      "acc": 0.548,
+      "wilson95": [
+        0.5042,
+        0.5911
+      ],
+      "boxed_share": 0.888,
+      "no_answer_share": 0.112
+    },
+    "lean_2M/seed_42/math500": {
+      "n": 500,
+      "correct": 244,
+      "acc": 0.488,
+      "wilson95": [
+        0.4444,
+        0.5317
+      ],
+      "boxed_share": 0.878,
+      "no_answer_share": 0.122
+    },
+    "nl_2M/seed_42/math500": {
+      "n": 500,
+      "correct": 318,
+      "acc": 0.636,
+      "wilson95": [
+        0.5929,
+        0.677
+      ],
+      "boxed_share": 0.954,
+      "no_answer_share": 0.046
+    },
+    "nl_1M/seed_42/math500": {
+      "n": 500,
+      "correct": 342,
+      "acc": 0.684,
+      "wilson95": [
+        0.642,
+        0.7232
+      ],
+      "boxed_share": 0.936,
+      "no_answer_share": 0.064
+    },
+    "mix_2M/seed_42/math500": {
+      "n": 500,
+      "correct": 307,
+      "acc": 0.614,
+      "wilson95": [
+        0.5706,
+        0.6556
+      ],
+      "boxed_share": 0.948,
+      "no_answer_share": 0.052
+    },
+    "lean_clean_2M/seed_42/math500": {
+      "n": 500,
+      "correct": 247,
+      "acc": 0.494,
+      "wilson95": [
+        0.4504,
+        0.5377
+      ],
+      "boxed_share": 0.854,
+      "no_answer_share": 0.146
+    },
+    "lean_2M/seed_43/math500": {
+      "n": 500,
+      "correct": 242,
+      "acc": 0.484,
+      "wilson95": [
+        0.4405,
+        0.5278
+      ],
+      "boxed_share": 0.866,
+      "no_answer_share": 0.134
+    },
+    "nl_2M/seed_43/math500": {
+      "n": 500,
+      "correct": 321,
+      "acc": 0.642,
+      "wilson95": [
+        0.599,
+        0.6828
+      ],
+      "boxed_share": 0.934,
+      "no_answer_share": 0.066
+    },
+    "nl_1M/seed_43/math500": {
+      "n": 500,
+      "correct": 341,
+      "acc": 0.682,
+      "wilson95": [
+        0.6399,
+        0.7213
+      ],
+      "boxed_share": 0.94,
+      "no_answer_share": 0.062
+    },
+    "mix_2M/seed_43/math500": {
+      "n": 500,
+      "correct": 319,
+      "acc": 0.638,
+      "wilson95": [
+        0.595,
+        0.6789
+      ],
+      "boxed_share": 0.948,
+      "no_answer_share": 0.056
+    },
+    "lean_clean_2M/seed_43/math500": {
+      "n": 500,
+      "correct": 224,
+      "acc": 0.448,
+      "wilson95": [
+        0.405,
+        0.4918
+      ],
+      "boxed_share": 0.864,
+      "no_answer_share": 0.136
+    },
+    "lean_2M/seed_44/math500": {
+      "n": 500,
+      "correct": 243,
+      "acc": 0.486,
+      "wilson95": [
+        0.4425,
+        0.5297
+      ],
+      "boxed_share": 0.866,
+      "no_answer_share": 0.134
+    },
+    "nl_2M/seed_44/math500": {
+      "n": 500,
+      "correct": 321,
+      "acc": 0.642,
+      "wilson95": [
+        0.599,
+        0.6828
+      ],
+      "boxed_share": 0.954,
+      "no_answer_share": 0.046
+    },
+    "nl_1M/seed_44/math500": {
+      "n": 500,
+      "correct": 341,
+      "acc": 0.682,
+      "wilson95": [
+        0.6399,
+        0.7213
+      ],
+      "boxed_share": 0.938,
+      "no_answer_share": 0.062
+    },
+    "mix_2M/seed_44/math500": {
+      "n": 500,
+      "correct": 298,
+      "acc": 0.596,
+      "wilson95": [
+        0.5524,
+        0.6381
+      ],
+      "boxed_share": 0.948,
+      "no_answer_share": 0.056
+    },
+    "lean_clean_2M/seed_44/math500": {
+      "n": 500,
+      "correct": 247,
+      "acc": 0.494,
+      "wilson95": [
+        0.4504,
+        0.5377
+      ],
+      "boxed_share": 0.89,
+      "no_answer_share": 0.11
+    },
+    "base/gsm8k": {
+      "n": 1319,
+      "correct": 993,
+      "acc": 0.7528,
+      "wilson95": [
+        0.7289,
+        0.7754
+      ],
+      "boxed_share": 0.765,
+      "no_answer_share": 0.0053
+    },
+    "lean_2M/seed_42/gsm8k": {
+      "n": 1319,
+      "correct": 1124,
+      "acc": 0.8522,
+      "wilson95": [
+        0.832,
+        0.8703
+      ],
+      "boxed_share": 0.8438,
+      "no_answer_share": 0.0
+    },
+    "nl_2M/seed_42/gsm8k": {
+      "n": 1319,
+      "correct": 1151,
+      "acc": 0.8726,
+      "wilson95": [
+        0.8536,
+        0.8895
+      ],
+      "boxed_share": 0.997,
+      "no_answer_share": 0.0
+    },
+    "nl_1M/seed_42/gsm8k": {
+      "n": 1319,
+      "correct": 1188,
+      "acc": 0.9007,
+      "wilson95": [
+        0.8834,
+        0.9157
+      ],
+      "boxed_share": 0.9795,
+      "no_answer_share": 0.0
+    },
+    "mix_2M/seed_42/gsm8k": {
+      "n": 1319,
+      "correct": 1167,
+      "acc": 0.8848,
+      "wilson95": [
+        0.8664,
+        0.9009
+      ],
+      "boxed_share": 0.9879,
+      "no_answer_share": 0.0
+    },
+    "lean_clean_2M/seed_42/gsm8k": {
+      "n": 1319,
+      "correct": 1126,
+      "acc": 0.8537,
+      "wilson95": [
+        0.8336,
+        0.8717
+      ],
+      "boxed_share": 0.8378,
+      "no_answer_share": 0.0
+    },
+    "lean_2M/seed_43/gsm8k": {
+      "n": 1319,
+      "correct": 1134,
+      "acc": 0.8597,
+      "wilson95": [
+        0.84,
+        0.8774
+      ],
+      "boxed_share": 0.8491,
+      "no_answer_share": 0.0
+    },
+    "nl_2M/seed_43/gsm8k": {
+      "n": 1319,
+      "correct": 1169,
+      "acc": 0.8863,
+      "wilson95": [
+        0.868,
+        0.9023
+      ],
+      "boxed_share": 0.9977,
+      "no_answer_share": 0.0
+    },
+    "nl_1M/seed_43/gsm8k": {
+      "n": 1319,
+      "correct": 1184,
+      "acc": 0.8976,
+      "wilson95": [
+        0.8801,
+        0.9129
+      ],
+      "boxed_share": 0.9879,
+      "no_answer_share": 0.0
+    },
+    "mix_2M/seed_43/gsm8k": {
+      "n": 1319,
+      "correct": 1161,
+      "acc": 0.8802,
+      "wilson95": [
+        0.8616,
+        0.8966
+      ],
+      "boxed_share": 0.9924,
+      "no_answer_share": 0.0
+    },
+    "lean_clean_2M/seed_43/gsm8k": {
+      "n": 1319,
+      "correct": 1122,
+      "acc": 0.8506,
+      "wilson95": [
+        0.8304,
+        0.8689
+      ],
+      "boxed_share": 0.8658,
+      "no_answer_share": 0.0
+    },
+    "lean_2M/seed_44/gsm8k": {
+      "n": 1319,
+      "correct": 1133,
+      "acc": 0.859,
+      "wilson95": [
+        0.8392,
+        0.8767
+      ],
+      "boxed_share": 0.8514,
+      "no_answer_share": 0.0
+    },
+    "nl_2M/seed_44/gsm8k": {
+      "n": 1319,
+      "correct": 1148,
+      "acc": 0.8704,
+      "wilson95": [
+        0.8511,
+        0.8874
+      ],
+      "boxed_share": 0.9985,
+      "no_answer_share": 0.0
+    },
+    "nl_1M/seed_44/gsm8k": {
+      "n": 1319,
+      "correct": 1181,
+      "acc": 0.8954,
+      "wilson95": [
+        0.8777,
+        0.9108
+      ],
+      "boxed_share": 0.9879,
+      "no_answer_share": 0.0
+    },
+    "mix_2M/seed_44/gsm8k": {
+      "n": 1319,
+      "correct": 1159,
+      "acc": 0.8787,
+      "wilson95": [
+        0.86,
+        0.8952
+      ],
+      "boxed_share": 0.9939,
+      "no_answer_share": 0.0
+    },
+    "lean_clean_2M/seed_44/gsm8k": {
+      "n": 1319,
+      "correct": 1118,
+      "acc": 0.8476,
+      "wilson95": [
+        0.8272,
+        0.866
+      ],
+      "boxed_share": 0.79,
+      "no_answer_share": 0.0
+    }
+  },
+  "stage2_primary": {
+    "math500": {
+      "deltas": [
+        -0.07,
+        -0.044,
+        -0.086
+      ],
+      "mean": -0.0667,
+      "sd": 0.0212,
+      "t": -5.447,
+      "p_two_sided": 0.03208682643493177,
+      "ci95": [
+        -0.1193,
+        -0.014
+      ],
+      "per_seed": {
+        "42": {
+          "delta": -0.07,
+          "a_only": 28,
+          "b_only": 63,
+          "mcnemar_p": 0.00031283899640671654
+        },
+        "43": {
+          "delta": -0.044,
+          "a_only": 30,
+          "b_only": 52,
+          "mcnemar_p": 0.019826915845841595
+        },
+        "44": {
+          "delta": -0.086,
+          "a_only": 22,
+          "b_only": 65,
+          "mcnemar_p": 4.348703111758686e-06
+        }
+      }
+    },
+    "gsm8k": {
+      "deltas": [
+        -0.0159,
+        -0.0174,
+        -0.0167
+      ],
+      "mean": -0.0167,
+      "sd": 0.0008,
+      "t": -38.105,
+      "p_two_sided": 0.0006879945774852514,
+      "ci95": [
+        -0.0186,
+        -0.0148
+      ],
+      "per_seed": {
+        "42": {
+          "delta": -0.0159,
+          "a_only": 44,
+          "b_only": 65,
+          "mcnemar_p": 0.054908817775760344
+        },
+        "43": {
+          "delta": -0.0174,
+          "a_only": 36,
+          "b_only": 59,
+          "mcnemar_p": 0.023488002836921148
+        },
+        "44": {
+          "delta": -0.0167,
+          "a_only": 50,
+          "b_only": 72,
+          "mcnemar_p": 0.05682268892317514
+        }
+      }
+    }
+  },
+  "secondary": {
+    "math500/mix_2M_minus_nl_2M": {
+      "deltas": [
+        -0.022,
+        -0.004,
+        -0.046
+      ],
+      "mean": -0.024,
+      "sd": 0.0211,
+      "t": -1.973,
+      "p_two_sided": 0.1872574462256844,
+      "ci95": [
+        -0.0763,
+        0.0283
+      ],
+      "per_seed": {
+        "42": {
+          "delta": -0.022,
+          "a_only": 38,
+          "b_only": 49,
+          "mcnemar_p": 0.2836071084054854
+        },
+        "43": {
+          "delta": -0.004,
+          "a_only": 39,
+          "b_only": 41,
+          "mcnemar_p": 0.9110721212260928
+        },
+        "44": {
+          "delta": -0.046,
+          "a_only": 33,
+          "b_only": 56,
+          "mcnemar_p": 0.01918660866014697
+        }
+      }
+    },
+    "math500/nl_1M_minus_nl_2M": {
+      "deltas": [
+        0.048,
+        0.04,
+        0.04
+      ],
+      "mean": 0.0427,
+      "sd": 0.0046,
+      "t": 16.0,
+      "p_two_sided": 0.003883509816495434,
+      "ci95": [
+        0.0312,
+        0.0541
+      ],
+      "per_seed": {
+        "42": {
+          "delta": 0.048,
+          "a_only": 52,
+          "b_only": 28,
+          "mcnemar_p": 0.00968284992305757
+        },
+        "43": {
+          "delta": 0.04,
+          "a_only": 54,
+          "b_only": 34,
+          "mcnemar_p": 0.04221061162240416
+        },
+        "44": {
+          "delta": 0.04,
+          "a_only": 50,
+          "b_only": 30,
+          "mcnemar_p": 0.03299261842647618
+        }
+      }
+    },
+    "math500/lean_clean_2M_minus_lean_2M": {
+      "deltas": [
+        0.006,
+        -0.036,
+        0.008
+      ],
+      "mean": -0.0073,
+      "sd": 0.0248,
+      "t": -0.511,
+      "p_two_sided": 0.6600466350315233,
+      "ci95": [
+        -0.0691,
+        0.0544
+      ],
+      "per_seed": {
+        "42": {
+          "delta": 0.006,
+          "a_only": 38,
+          "b_only": 35,
+          "mcnemar_p": 0.8151212352249975
+        },
+        "43": {
+          "delta": -0.036,
+          "a_only": 33,
+          "b_only": 51,
+          "mcnemar_p": 0.06297225703616971
+        },
+        "44": {
+          "delta": 0.008,
+          "a_only": 43,
+          "b_only": 39,
+          "mcnemar_p": 0.7406528413457828
+        }
+      }
+    },
+    "math500/lean_clean_2M_minus_nl_2M": {
+      "deltas": [
+        -0.142,
+        -0.194,
+        -0.148
+      ],
+      "mean": -0.1613,
+      "sd": 0.0284,
+      "t": -9.822,
+      "p_two_sided": 0.010206321847671784,
+      "ci95": [
+        -0.232,
+        -0.0907
+      ],
+      "per_seed": {
+        "42": {
+          "delta": -0.142,
+          "a_only": 25,
+          "b_only": 96,
+          "mcnemar_p": 5.303093183678633e-11
+        },
+        "43": {
+          "delta": -0.194,
+          "a_only": 22,
+          "b_only": 119,
+          "mcnemar_p": 2.6544582333728382e-17
+        },
+        "44": {
+          "delta": -0.148,
+          "a_only": 25,
+          "b_only": 99,
+          "mcnemar_p": 1.297755995567177e-11
+        }
+      }
+    },
+    "math500/lean_clean_2M_minus_base": {
+      "deltas": [
+        -0.054,
+        -0.1,
+        -0.054
+      ],
+      "mean": -0.0693,
+      "sd": 0.0266,
+      "t": -4.522,
+      "p_two_sided": 0.04559036058338528,
+      "ci95": [
+        -0.1353,
+        -0.0034
+      ]
+    },
+    "gsm8k/mix_2M_minus_nl_2M": {
+      "deltas": [
+        0.0121,
+        -0.0061,
+        0.0083
+      ],
+      "mean": 0.0048,
+      "sd": 0.0096,
+      "t": 0.866,
+      "p_two_sided": 0.47763547073319723,
+      "ci95": [
+        -0.019,
+        0.0286
+      ],
+      "per_seed": {
+        "42": {
+          "delta": 0.0121,
+          "a_only": 65,
+          "b_only": 49,
+          "mcnemar_p": 0.1597615077850183
+        },
+        "43": {
+          "delta": -0.0061,
+          "a_only": 46,
+          "b_only": 54,
+          "mcnemar_p": 0.4841184136072915
+        },
+        "44": {
+          "delta": 0.0083,
+          "a_only": 65,
+          "b_only": 54,
+          "mcnemar_p": 0.35935826390511105
+        }
+      }
+    },
+    "gsm8k/nl_1M_minus_nl_2M": {
+      "deltas": [
+        0.0281,
+        0.0114,
+        0.025
+      ],
+      "mean": 0.0215,
+      "sd": 0.0089,
+      "t": 4.188,
+      "p_two_sided": 0.052568190097982304,
+      "ci95": [
+        -0.0006,
+        0.0436
+      ],
+      "per_seed": {
+        "42": {
+          "delta": 0.0281,
+          "a_only": 79,
+          "b_only": 42,
+          "mcnemar_p": 0.000983028497126898
+        },
+        "43": {
+          "delta": 0.0114,
+          "a_only": 57,
+          "b_only": 42,
+          "mcnemar_p": 0.15906965188123784
+        },
+        "44": {
+          "delta": 0.025,
+          "a_only": 76,
+          "b_only": 43,
+          "mcnemar_p": 0.0031831844482176504
+        }
+      }
+    },
+    "gsm8k/lean_clean_2M_minus_lean_2M": {
+      "deltas": [
+        0.0015,
+        -0.0091,
+        -0.0114
+      ],
+      "mean": -0.0063,
+      "sd": 0.0069,
+      "t": -1.591,
+      "p_two_sided": 0.25264840555506374,
+      "ci95": [
+        -0.0234,
+        0.0108
+      ],
+      "per_seed": {
+        "42": {
+          "delta": 0.0015,
+          "a_only": 56,
+          "b_only": 54,
+          "mcnemar_p": 0.9240973917982829
+        },
+        "43": {
+          "delta": -0.0091,
+          "a_only": 47,
+          "b_only": 59,
+          "mcnemar_p": 0.28528442186565817
+        },
+        "44": {
+          "delta": -0.0114,
+          "a_only": 58,
+          "b_only": 73,
+          "mcnemar_p": 0.22111601916299536
+        }
+      }
+    },
+    "gsm8k/lean_clean_2M_minus_nl_2M": {
+      "deltas": [
+        -0.019,
+        -0.0356,
+        -0.0227
+      ],
+      "mean": -0.0258,
+      "sd": 0.0087,
+      "t": -5.106,
+      "p_two_sided": 0.036276636714306476,
+      "ci95": [
+        -0.0475,
+        -0.0041
+      ],
+      "per_seed": {
+        "42": {
+          "delta": -0.019,
+          "a_only": 70,
+          "b_only": 95,
+          "mcnemar_p": 0.06137832710948886
+        },
+        "43": {
+          "delta": -0.0356,
+          "a_only": 54,
+          "b_only": 101,
+          "mcnemar_p": 0.0001986124230187889
+        },
+        "44": {
+          "delta": -0.0227,
+          "a_only": 68,
+          "b_only": 98,
+          "mcnemar_p": 0.02410343067314692
+        }
+      }
+    },
+    "gsm8k/lean_clean_2M_minus_base": {
+      "deltas": [
+        0.1008,
+        0.0978,
+        0.0948
+      ],
+      "mean": 0.0978,
+      "sd": 0.003,
+      "t": 55.859,
+      "p_two_sided": 0.00032033956815302744,
+      "ci95": [
+        0.0903,
+        0.1053
+      ]
+    }
+  },
+  "verdict_stage2_math500": "inconclusive_or_moderate_shift",
+  "mmlu": {
+    "cells": {
+      "base": {
+        "abstract_algebra": 0.48,
+        "college_mathematics": 0.53,
+        "high_school_mathematics": 0.57037,
+        "pooled": 0.542553
+      },
+      "lean_2M/seed_42": {
+        "abstract_algebra": 0.49,
+        "college_mathematics": 0.51,
+        "high_school_mathematics": 0.562963,
+        "pooled": 0.53617
+      },
+      "lean_2M/seed_43": {
+        "abstract_algebra": 0.49,
+        "college_mathematics": 0.51,
+        "high_school_mathematics": 0.566667,
+        "pooled": 0.538298
+      },
+      "lean_2M/seed_44": {
+        "abstract_algebra": 0.51,
+        "college_mathematics": 0.5,
+        "high_school_mathematics": 0.574074,
+        "pooled": 0.544681
+      },
+      "nl_2M/seed_42": {
+        "abstract_algebra": 0.5,
+        "college_mathematics": 0.54,
+        "high_school_mathematics": 0.577778,
+        "pooled": 0.553191
+      },
+      "nl_2M/seed_43": {
+        "abstract_algebra": 0.47,
+        "college_mathematics": 0.54,
+        "high_school_mathematics": 0.581481,
+        "pooled": 0.548936
+      },
+      "nl_2M/seed_44": {
+        "abstract_algebra": 0.49,
+        "college_mathematics": 0.54,
+        "high_school_mathematics": 0.57037,
+        "pooled": 0.546809
+      },
+      "nl_1M/seed_42": {
+        "abstract_algebra": 0.47,
+        "college_mathematics": 0.54,
+        "high_school_mathematics": 0.592593,
+        "pooled": 0.555319
+      },
+      "nl_1M/seed_43": {
+        "abstract_algebra": 0.48,
+        "college_mathematics": 0.54,
+        "high_school_mathematics": 0.581481,
+        "pooled": 0.551064
+      },
+      "nl_1M/seed_44": {
+        "abstract_algebra": 0.47,
+        "college_mathematics": 0.54,
+        "high_school_mathematics": 0.588889,
+        "pooled": 0.553191
+      },
+      "mix_2M/seed_42": {
+        "abstract_algebra": 0.5,
+        "college_mathematics": 0.52,
+        "high_school_mathematics": 0.574074,
+        "pooled": 0.546809
+      },
+      "mix_2M/seed_43": {
+        "abstract_algebra": 0.47,
+        "college_mathematics": 0.54,
+        "high_school_mathematics": 0.588889,
+        "pooled": 0.553191
+      },
+      "mix_2M/seed_44": {
+        "abstract_algebra": 0.5,
+        "college_mathematics": 0.52,
+        "high_school_mathematics": 0.566667,
+        "pooled": 0.542553
+      },
+      "lean_clean_2M/seed_42": {
+        "abstract_algebra": 0.5,
+        "college_mathematics": 0.51,
+        "high_school_mathematics": 0.559259,
+        "pooled": 0.53617
+      },
+      "lean_clean_2M/seed_43": {
+        "abstract_algebra": 0.47,
+        "college_mathematics": 0.52,
+        "high_school_mathematics": 0.548148,
+        "pooled": 0.525532
+      },
+      "lean_clean_2M/seed_44": {
+        "abstract_algebra": 0.5,
+        "college_mathematics": 0.5,
+        "high_school_mathematics": 0.559259,
+        "pooled": 0.534043
+      }
+    },
+    "contrasts_vs_nl_2M": {
+      "lean_2M/abstract_algebra": {
+        "deltas": [
+          -0.01,
+          0.02,
+          0.02
+        ],
+        "mean": 0.01,
+        "sd": 0.0173,
+        "t": 1.0,
+        "p_two_sided": 0.42264973081037416,
+        "ci95": [
+          -0.033,
+          0.053
+        ]
+      },
+      "nl_1M/abstract_algebra": {
+        "deltas": [
+          -0.03,
+          0.01,
+          -0.02
+        ],
+        "mean": -0.0133,
+        "sd": 0.0208,
+        "t": -1.109,
+        "p_two_sided": 0.38278660015163235,
+        "ci95": [
+          -0.065,
+          0.0384
+        ]
+      },
+      "mix_2M/abstract_algebra": {
+        "deltas": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "mean": 0.0033,
+        "sd": 0.0058,
+        "t": 1.0,
+        "p_two_sided": 0.42264973081037427,
+        "ci95": [
+          -0.011,
+          0.0177
+        ]
+      },
+      "lean_clean_2M/abstract_algebra": {
+        "deltas": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "mean": 0.0033,
+        "sd": 0.0058,
+        "t": 1.0,
+        "p_two_sided": 0.42264973081037427,
+        "ci95": [
+          -0.011,
+          0.0177
+        ]
+      },
+      "lean_2M/college_mathematics": {
+        "deltas": [
+          -0.03,
+          -0.03,
+          -0.04
+        ],
+        "mean": -0.0333,
+        "sd": 0.0058,
+        "t": -10.0,
+        "p_two_sided": 0.009852457023325822,
+        "ci95": [
+          -0.0477,
+          -0.019
+        ]
+      },
+      "nl_1M/college_mathematics": {
+        "deltas": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "sd": 0.0,
+        "t": null,
+        "p_two_sided": 1.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "mix_2M/college_mathematics": {
+        "deltas": [
+          -0.02,
+          0.0,
+          -0.02
+        ],
+        "mean": -0.0133,
+        "sd": 0.0115,
+        "t": -2.0,
+        "p_two_sided": 0.18350341907227397,
+        "ci95": [
+          -0.042,
+          0.0154
+        ]
+      },
+      "lean_clean_2M/college_mathematics": {
+        "deltas": [
+          -0.03,
+          -0.02,
+          -0.04
+        ],
+        "mean": -0.03,
+        "sd": 0.01,
+        "t": -5.196,
+        "p_two_sided": 0.03509871864598468,
+        "ci95": [
+          -0.0548,
+          -0.0052
+        ]
+      },
+      "lean_2M/high_school_mathematics": {
+        "deltas": [
+          -0.0148,
+          -0.0148,
+          0.0037
+        ],
+        "mean": -0.0086,
+        "sd": 0.0107,
+        "t": -1.4,
+        "p_two_sided": 0.2964858645923363,
+        "ci95": [
+          -0.0352,
+          0.0179
+        ]
+      },
+      "nl_1M/high_school_mathematics": {
+        "deltas": [
+          0.0148,
+          0.0,
+          0.0185
+        ],
+        "mean": 0.0111,
+        "sd": 0.0098,
+        "t": 1.964,
+        "p_two_sided": 0.1884979225870388,
+        "ci95": [
+          -0.0132,
+          0.0355
+        ]
+      },
+      "mix_2M/high_school_mathematics": {
+        "deltas": [
+          -0.0037,
+          0.0074,
+          -0.0037
+        ],
+        "mean": 0.0,
+        "sd": 0.0064,
+        "t": 0.0,
+        "p_two_sided": 0.999936362617329,
+        "ci95": [
+          -0.0159,
+          0.0159
+        ]
+      },
+      "lean_clean_2M/high_school_mathematics": {
+        "deltas": [
+          -0.0185,
+          -0.0333,
+          -0.0111
+        ],
+        "mean": -0.021,
+        "sd": 0.0113,
+        "t": -3.213,
+        "p_two_sided": 0.08474823854237634,
+        "ci95": [
+          -0.0491,
+          0.0071
+        ]
+      },
+      "lean_2M/pooled": {
+        "deltas": [
+          -0.017,
+          -0.0106,
+          -0.0021
+        ],
+        "mean": -0.0099,
+        "sd": 0.0075,
+        "t": -2.302,
+        "p_two_sided": 0.14797886961492102,
+        "ci95": [
+          -0.0285,
+          0.0086
+        ]
+      },
+      "nl_1M/pooled": {
+        "deltas": [
+          0.0021,
+          0.0021,
+          0.0064
+        ],
+        "mean": 0.0035,
+        "sd": 0.0025,
+        "t": 2.501,
+        "p_two_sided": 0.12955221793683802,
+        "ci95": [
+          -0.0026,
+          0.0096
+        ]
+      },
+      "mix_2M/pooled": {
+        "deltas": [
+          -0.0064,
+          0.0043,
+          -0.0043
+        ],
+        "mean": -0.0021,
+        "sd": 0.0056,
+        "t": -0.655,
+        "p_two_sided": 0.5798888769676753,
+        "ci95": [
+          -0.0161,
+          0.0119
+        ]
+      },
+      "lean_clean_2M/pooled": {
+        "deltas": [
+          -0.017,
+          -0.0234,
+          -0.0128
+        ],
+        "mean": -0.0177,
+        "sd": 0.0054,
+        "t": -5.735,
+        "p_two_sided": 0.02907954475011032,
+        "ci95": [
+          -0.031,
+          -0.0044
+        ]
+      }
+    },
+    "contrasts_vs_base": {
+      "lean_2M/abstract_algebra": {
+        "deltas": [
+          0.01,
+          0.01,
+          0.03
+        ],
+        "mean": 0.0167,
+        "sd": 0.0115,
+        "t": 2.5,
+        "p_two_sided": 0.1296117202215108,
+        "ci95": [
+          -0.012,
+          0.0454
+        ]
+      },
+      "nl_2M/abstract_algebra": {
+        "deltas": [
+          0.02,
+          -0.01,
+          0.01
+        ],
+        "mean": 0.0067,
+        "sd": 0.0153,
+        "t": 0.756,
+        "p_two_sided": 0.5285954792089683,
+        "ci95": [
+          -0.0313,
+          0.0446
+        ]
+      },
+      "nl_1M/abstract_algebra": {
+        "deltas": [
+          -0.01,
+          0.0,
+          -0.01
+        ],
+        "mean": -0.0067,
+        "sd": 0.0058,
+        "t": -2.0,
+        "p_two_sided": 0.18350341907227397,
+        "ci95": [
+          -0.021,
+          0.0077
+        ]
+      },
+      "mix_2M/abstract_algebra": {
+        "deltas": [
+          0.02,
+          -0.01,
+          0.02
+        ],
+        "mean": 0.01,
+        "sd": 0.0173,
+        "t": 1.0,
+        "p_two_sided": 0.42264973081037416,
+        "ci95": [
+          -0.033,
+          0.053
+        ]
+      },
+      "lean_clean_2M/abstract_algebra": {
+        "deltas": [
+          0.02,
+          -0.01,
+          0.02
+        ],
+        "mean": 0.01,
+        "sd": 0.0173,
+        "t": 1.0,
+        "p_two_sided": 0.42264973081037416,
+        "ci95": [
+          -0.033,
+          0.053
+        ]
+      },
+      "lean_2M/college_mathematics": {
+        "deltas": [
+          -0.02,
+          -0.02,
+          -0.03
+        ],
+        "mean": -0.0233,
+        "sd": 0.0058,
+        "t": -7.0,
+        "p_two_sided": 0.019803941180393192,
+        "ci95": [
+          -0.0377,
+          -0.009
+        ]
+      },
+      "nl_2M/college_mathematics": {
+        "deltas": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "mean": 0.01,
+        "sd": 0.0,
+        "t": null,
+        "p_two_sided": 0.0,
+        "ci95": [
+          0.01,
+          0.01
+        ]
+      },
+      "nl_1M/college_mathematics": {
+        "deltas": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "mean": 0.01,
+        "sd": 0.0,
+        "t": null,
+        "p_two_sided": 0.0,
+        "ci95": [
+          0.01,
+          0.01
+        ]
+      },
+      "mix_2M/college_mathematics": {
+        "deltas": [
+          -0.01,
+          0.01,
+          -0.01
+        ],
+        "mean": -0.0033,
+        "sd": 0.0115,
+        "t": -0.5,
+        "p_two_sided": 0.6666666666666667,
+        "ci95": [
+          -0.032,
+          0.0254
+        ]
+      },
+      "lean_clean_2M/college_mathematics": {
+        "deltas": [
+          -0.02,
+          -0.01,
+          -0.03
+        ],
+        "mean": -0.02,
+        "sd": 0.01,
+        "t": -3.464,
+        "p_two_sided": 0.07417990022744858,
+        "ci95": [
+          -0.0448,
+          0.0048
+        ]
+      },
+      "lean_2M/high_school_mathematics": {
+        "deltas": [
+          -0.0074,
+          -0.0037,
+          0.0037
+        ],
+        "mean": -0.0025,
+        "sd": 0.0057,
+        "t": -0.756,
+        "p_two_sided": 0.5286591237514939,
+        "ci95": [
+          -0.0165,
+          0.0116
+        ]
+      },
+      "nl_2M/high_school_mathematics": {
+        "deltas": [
+          0.0074,
+          0.0111,
+          0.0
+        ],
+        "mean": 0.0062,
+        "sd": 0.0057,
+        "t": 1.89,
+        "p_two_sided": 0.19935258030579606,
+        "ci95": [
+          -0.0079,
+          0.0202
+        ]
+      },
+      "nl_1M/high_school_mathematics": {
+        "deltas": [
+          0.0222,
+          0.0111,
+          0.0185
+        ],
+        "mean": 0.0173,
+        "sd": 0.0057,
+        "t": 5.291,
+        "p_two_sided": 0.03391194327844793,
+        "ci95": [
+          0.0032,
+          0.0313
+        ]
+      },
+      "mix_2M/high_school_mathematics": {
+        "deltas": [
+          0.0037,
+          0.0185,
+          -0.0037
+        ],
+        "mean": 0.0062,
+        "sd": 0.0113,
+        "t": 0.945,
+        "p_two_sided": 0.44441111227777663,
+        "ci95": [
+          -0.0219,
+          0.0343
+        ]
+      },
+      "lean_clean_2M/high_school_mathematics": {
+        "deltas": [
+          -0.0111,
+          -0.0222,
+          -0.0111
+        ],
+        "mean": -0.0148,
+        "sd": 0.0064,
+        "t": -4.0,
+        "p_two_sided": 0.057190958417935756,
+        "ci95": [
+          -0.0308,
+          0.0011
+        ]
+      },
+      "lean_2M/pooled": {
+        "deltas": [
+          -0.0064,
+          -0.0043,
+          0.0021
+        ],
+        "mean": -0.0028,
+        "sd": 0.0044,
+        "t": -1.109,
+        "p_two_sided": 0.3828280429917683,
+        "ci95": [
+          -0.0138,
+          0.0082
+        ]
+      },
+      "nl_2M/pooled": {
+        "deltas": [
+          0.0106,
+          0.0064,
+          0.0043
+        ],
+        "mean": 0.0071,
+        "sd": 0.0032,
+        "t": 3.78,
+        "p_two_sided": 0.06339565536784098,
+        "ci95": [
+          -0.001,
+          0.0152
+        ]
+      },
+      "nl_1M/pooled": {
+        "deltas": [
+          0.0128,
+          0.0085,
+          0.0106
+        ],
+        "mean": 0.0106,
+        "sd": 0.0021,
+        "t": 8.661,
+        "p_two_sided": 0.01307044984110961,
+        "ci95": [
+          0.0054,
+          0.0159
+        ]
+      },
+      "mix_2M/pooled": {
+        "deltas": [
+          0.0043,
+          0.0106,
+          0.0
+        ],
+        "mean": 0.005,
+        "sd": 0.0054,
+        "t": 1.606,
+        "p_two_sided": 0.2495003764071082,
+        "ci95": [
+          -0.0083,
+          0.0183
+        ]
+      },
+      "lean_clean_2M/pooled": {
+        "deltas": [
+          -0.0064,
+          -0.017,
+          -0.0085
+        ],
+        "mean": -0.0106,
+        "sd": 0.0056,
+        "t": -3.273,
+        "p_two_sided": 0.0820178169697573,
+        "ci95": [
+          -0.0246,
+          0.0033
+        ]
+      }
+    },
+    "mix_vs_nl_1M": {
+      "abstract_algebra": {
+        "deltas": [
+          0.03,
+          -0.01,
+          0.03
+        ],
+        "mean": 0.0167,
+        "sd": 0.0231,
+        "t": 1.25,
+        "p_two_sided": 0.3377338214674781,
+        "ci95": [
+          -0.0407,
+          0.074
+        ]
+      },
+      "college_mathematics": {
+        "deltas": [
+          -0.02,
+          0.0,
+          -0.02
+        ],
+        "mean": -0.0133,
+        "sd": 0.0115,
+        "t": -2.0,
+        "p_two_sided": 0.18350341907227397,
+        "ci95": [
+          -0.042,
+          0.0154
+        ]
+      },
+      "high_school_mathematics": {
+        "deltas": [
+          -0.0185,
+          0.0074,
+          -0.0222
+        ],
+        "mean": -0.0111,
+        "sd": 0.0161,
+        "t": -1.192,
+        "p_two_sided": 0.35550910689769044,
+        "ci95": [
+          -0.0512,
+          0.029
+        ]
+      },
+      "pooled": {
+        "deltas": [
+          -0.0085,
+          0.0021,
+          -0.0106
+        ],
+        "mean": -0.0057,
+        "sd": 0.0068,
+        "t": -1.437,
+        "p_two_sided": 0.2872774341967359,
+        "ci95": [
+          -0.0227,
+          0.0113
+        ]
+      }
+    }
+  }
+}

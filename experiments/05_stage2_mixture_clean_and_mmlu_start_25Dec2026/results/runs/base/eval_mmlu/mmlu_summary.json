@@ -1,0 +1,54 @@
+{
+  "adapter": null,
+  "arm": "base",
+  "label": "benchmark score (0-shot option log-prob MMLU; no Lean check; no DT)",
+  "model": "Qwen/Qwen3-4B-Base",
+  "option_token_ids": {
+    "A": 362,
+    "B": 425,
+    "C": 356,
+    "D": 422
+  },
+  "pooled": {
+    "accuracy": 0.542553,
+    "n_correct": 255,
+    "n_total": 470,
+    "wilson95": [
+      0.497351,
+      0.587066
+    ]
+  },
+  "seed": "none",
+  "subsets": {
+    "abstract_algebra": {
+      "accuracy": 0.48,
+      "n_correct": 48,
+      "n_total": 100,
+      "subset": "abstract_algebra",
+      "wilson95": [
+        0.384646,
+        0.576834
+      ]
+    },
+    "college_mathematics": {
+      "accuracy": 0.53,
+      "n_correct": 53,
+      "n_total": 100,
+      "subset": "college_mathematics",
+      "wilson95": [
+        0.432889,
+        0.624892
+      ]
+    },
+    "high_school_mathematics": {
+      "accuracy": 0.57037,
+      "n_correct": 154,
+      "n_total": 270,
+      "subset": "high_school_mathematics",
+      "wilson95": [
+        0.510744,
+        0.628022
+      ]
+    }
+  }
+}
