@@ -7,7 +7,7 @@
 \subsection{Controlled 2026 fine-tuning on public informalized Lean}
 \label{sec:controlled2026}
 
-After the 11-29-2026 draft, we ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, and 08a), together with diagnostic and audit analyses (Exp.~02, 06, 07, and the exploratory Exp.~09) on \texttt{Qwen3-4B-Base} with LoRA, using only the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})} and a token-matched natural-language mathematics control\anon{}{ (\path{AI-MO/NuminaMath-CoT})}.
+\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, and 08a), together with diagnostic and audit analyses (Exp.~02, 06, 07, and the exploratory Exp.~09) on \texttt{Qwen3-4B-Base} with LoRA, using only the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})} and a token-matched natural-language mathematics control (\texttt{AI-MO/NuminaMath-CoT}).
 Every run uses seeds 42, 43, and 44 unless noted, greedy decoding, and the same LoRA recipe.
 All accuracies in this subsection are \textbf{benchmark scores} (no Lean check, no differential testing).
 From Exp.~03 onward, evaluation appends the instruction ``Put your final answer within \verb|\boxed{}|.'' and, from Exp.~04 onward, grades with a tuple- and percent-aware grader (v2.1); the instruction removes about half of the answer-format penalty described below.
@@ -39,7 +39,7 @@ Exp.~05 & Lean, syntax-cleaned & 2M & 214 & 47.87 & 85.06 \\
 \midrule
 Exp.~05b & base (boxed, \anon{L40S}{Sherlock L40S}) & 0 & -- & 53.20 & 75.89 \\
 Exp.~05b & Lean, 8M (boxed, \anon{L40S}{Sherlock L40S}) & 8M & -- & 47.67 & 84.69 \\
-Exp.~05b & NL math, 8M (boxed, \anon{L40S}{Sherlock L40S}) & 8M & -- & 63.40 & 83.44 \\
+Exp.~05b & NL math, 8M (boxed, \anon{L40S}{Sherlock L40S}) & 8M & -- & 63.40 & 83.45 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -48,7 +48,7 @@ Exp.~05b & NL math, 8M (boxed, \anon{L40S}{Sherlock L40S}) & 8M & -- & 63.40 & 8
 At 8M training tokens under the original evaluation prompt, the Lean arm scored 36.20 percentage points below the NL control on MATH-500 (paired $t$, $p = 0.0003$) and 10.69 points below it on GSM8K ($p = 0.007$), and 6.13 points below the unmodified base model on MATH-500.
 The preregistered hypothesis that informalized Lean beats the token-matched control was not supported.
 A diagnostic of the saved predictions (Exp.~02) found that Lean-trained models left 46.6\% of MATH-500 items without an extractable answer, versus 5.3\% for the control, so answer format explained part, but not all, of the gap.
-A later regrade of copies of the saved Exp.~01 predictions with grader v2.1 gives a MATH-500 Lean-minus-NL difference of $-35.33$ points instead of $-36.20$, because those copies differ from the frozen Exp.~01 counts by one Lean item and by five to six NL control items per seed; the direction and the verdict are unchanged.
+A later regrade of copies of the saved Exp.~01 predictions with grader v2.1 gives a MATH-500 Lean-minus-NL difference of $-35.33$ points instead of $-36.20$, because those copies differ from the frozen Exp.~01 counts by $0$, $-1$, and $0$ items across Lean seeds (one item total), by $-4$, $-5$, and $-5$ items across NL control seeds (and $-3$ on base); the direction and the verdict are unchanged.
 
 \paragraph{Exp.~03 and Exp.~04: format-controlled evaluation.}
 Adding the boxed-answer instruction recovered about 55\% of the Lean-versus-NL MATH-500 gap at 2M tokens (from $-33.0$ to $-14.8$ points, one seed; Exp.~03).
@@ -66,7 +66,7 @@ Because $p$ is above the preregistered 0.025 threshold, the preregistered verdic
 On GSM8K the mixture was 1.67 points below the 1M NL arm ($p = 0.0007$).
 These primary arms are not matched on optimizer updates: the 1M NL arm took 63 updates, the mixture 170, and the syntax-cleaned Lean arm 214.
 Removing Lean syntax leaks and short stubs from the Lean corpus did not recover the deficit: syntax-cleaned Lean was 16.13 points below 2M NL on MATH-500 ($p = 0.010$).
-On pooled MMLU mathematics subsets (abstract algebra, college mathematics, high school mathematics; $n = 470$), scored by option log-probability and so free of answer-extraction effects, the mixture was 0.57 points below the 1M NL arm ($p = 0.287$), and Lean arms were within about 2 points of base.
+On pooled MMLU mathematics subsets (abstract algebra, college mathematics, high school mathematics; $n = 470$), scored by option log-probability and so free of answer-extraction effects, the mixture was 0.57 points below the 1M NL arm ($p = 0.287$), and the 2M Lean arms were within 1.3 points of base.
 An exploratory CPU reading (Exp.~09) found that the mixture keeps NL-like answer formatting (94.8\% boxed, 5.2--5.6\% unanswered on MATH-500), so format does not explain its deficit.
 The same reading found that NL-only training scored 4.27 points lower on MATH-500 at 2M tokens than at 1M tokens, and that the mixture was 2.40 points below 2M NL ($p = 0.187$).
 The optimizer-step and token-schedule confound for the mixture therefore remains open.
@@ -74,14 +74,15 @@ The optimizer-step and token-schedule confound for the mixture therefore remains
 % Provenance: experiments/05_stage2_mixture_clean_and_mmlu_start_25Dec2026/results/exp05b_8m_eval.json and exp05b_8m_stats.json (Sherlock Slurm 57101169).
 Evaluating the already-trained Exp.~01 8M-token adapters under the same instructed-boxed prompt and grader v2.1 on \anon{L40S GPUs}{Sherlock L40S GPUs} (zero additional training; descriptive, not a separate preregistered gate) reproduces the 2M MATH-500 deficit at 8M scale: Lean scored 47.67\% versus 63.40\% for NL (mean $-15.73$ points, $-16.6$, $-14.6$, $-16.0$ across seeds 42--44; paired $t = -26.55$, $p = 0.0014$; $-5.53$ points below the \anon{L40S}{Sherlock L40S} instructed base score of 53.20\%, $p = 0.0092$).
 The format-sufficiency upper bound again holds on all three seeds (60.8--61.8\% versus 62.6--64.8\% for NL), ruling out missing-answer extraction as the sole cause at 8M tokens.
-On GSM8K at 8M tokens, Lean scored 84.69\% versus 83.44\% for NL ($+1.24$ points, $p = 0.0469$), and on 0-shot option log-probability MMLU Math ($n = 470$), 8M Lean scored 52.41\% versus 53.62\% for 8M NL ($-1.21$ points, $p = 0.093$) and 54.68\% for base ($-2.27$ points, $p = 0.018$).
+On GSM8K at 8M tokens, Lean scored 84.69\% versus 83.45\% for NL ($+1.24$ points, $p = 0.0469$), a sign reversal relative to Exp.~01 driven by instructed 8M NL dropping $-5.30$ points from 88.75\% while 8M Lean rose $+6.63$ points from 78.06\%; on 0-shot option log-probability MMLU Math ($n = 470$), 8M Lean scored 52.41\% versus 53.62\% for 8M NL ($-1.21$ points, $p = 0.093$) and 54.68\% for base ($-2.27$ points, $p = 0.018$).
+Under identical greedy decoding and grader v2.1, unmodified base MATH-500 shifted by $-1.60$ points between hosts (54.80\% on the 2M host versus 53.20\% on the \anon{L40S host}{Sherlock L40S host}), so 8M arms are compared only against their same-host base.
 Figure~\ref{fig:controlled_sft} compares all controlled 2026 arms across MATH-500, GSM8K, and MMLU Math, and Figure~\ref{fig:mechanism_decomp} summarizes the deficit cascade and per-subject MATH-500 breakdown.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_controlled_sft.pdf}
-\caption{\textbf{Controlled 2026 \texttt{Qwen3-4B-Base} benchmark scores across MATH-500, GSM8K, and 0-shot MMLU Math.} Bars show 3-seed means ($\pm$ SD; single evaluations for base and descriptive 8M \anon{L40S}{Sherlock L40S} means on the right of the dotted divider) under the instructed-boxed evaluation with grader v2.1 (benchmark score, no Lean check, no DT).
-Unfiltered, syntax-cleaned, and step-matched Lean arms consistently trail both NL controls and untuned base on MATH-500.}
+\caption{\textbf{Controlled 2026 \texttt{Qwen3-4B-Base} benchmark scores across MATH-500, GSM8K, and 0-shot MMLU Math.} Bars show single-run base evaluations (one per host) and 3-seed means ($\pm$ SD) for all fine-tuned arms under the instructed-boxed evaluation with grader v2.1 (benchmark score, no Lean check, no DT); the dotted divider separates 2M-host arms (left) from descriptive 8M \anon{L40S}{Sherlock L40S} arms and their matched base (right).
+Unfiltered, syntax-cleaned, and step-matched Lean arms consistently trail both NL controls and their same-host base on MATH-500.}
 \label{fig:controlled_sft}
 \end{figure}
 
@@ -107,7 +108,8 @@ These are descriptive diagnostics, not causal tests.
 
 \paragraph{Exp.~06: audit of the round-trip filter.}
 Across the 200 Mathlib~v4.35.0 pilot statements, truncated definition stubs in the file context did not significantly change round-trip survival (86.0\% with stubs versus 81.3\% without, Fisher $p = 0.446$).
-In a blinded audit of 30 surviving statements by two language-model judges (a \textbf{reading}, not a human or Lean check), the judges agreed on 90.0\% of items and both flagged a statement or proof error in 4 of 30 survivors (13.3\%, 95\% Wilson interval 5.3--29.7\%), all four among stub-exposed items; both judges agreed on a statement error in 0 of 30.
+In a blinded audit of 30 surviving statements by two language-model judges (a \textbf{reading}, not a human or Lean check), the judges agreed on 90.0\% of items overall ($\kappa = 0.67$; proof validity 93.3\%, $\kappa = 0.71$) and both flagged an error in 4 of 30 survivors (13.3\%, 95\% Wilson interval 5.3--29.7\%, all four stub-exposed): 3 of 30 were same-type proof-error consensus, while on the fourth item (\texttt{A28}) one judge flagged a statement error and the other a proof error.
+At least one judge flagged an error in 7 of 30 survivors (23.3\%, Wilson interval 11.8--40.9\%), and statement-error agreement was degenerate ($\kappa = 0.0$) because one judge flagged 0 of 30 statements whereas the second judge---which had read-only access to local Mathlib definitions---flagged 4 of 30 statements (13.3\%, including 2 stub-free items).
 Round-trip survival is therefore a useful automated statement-fidelity proxy, not an error-free oracle.
 
 \paragraph{Scope of the controlled results.}

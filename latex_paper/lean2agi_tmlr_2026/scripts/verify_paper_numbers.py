@@ -1,12 +1,12 @@
-"""Verify every key metric in latex_paper/lean2agi_tmlr_2026/sections/*.tex against committed JSONs.
-
-Fails with non-zero exit code if any canonical number drifts or any double-blind leak appears.
+"""Verify key metrics in latex_paper/lean2agi_tmlr_2026/sections/*.tex against committed JSONs
+and verify zero double-blind leaks in 00_main_tmlr_2026.pdf.
 """
 
 from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -34,10 +34,13 @@ def main() -> None:
         ("Exp 05 mix-nl_1M p=0.0321", f"{e05['stage2_primary']['math500']['p_two_sided']:.4f}" == "0.0321", "0.0321"),
         ("Exp 05b 8M instructed MATH-500 -15.73", f"{e05b['contrasts']['math500_lean_minus_nl']['mean'] * 100:.2f}" == "-15.73", "15.73"),
         ("Exp 05b 8M instructed p=0.0014", f"{e05b['contrasts']['math500_lean_minus_nl']['p_two_sided']:.4f}" == "0.0014", "0.0014"),
+        ("Exp 05b 8M NL GSM8K exact 83.45", f"{e05b['means']['nl_8M']['gsm8k'] * 100:.2f}" == "83.45", "83.45"),
         ("Exp 08a 124-step MATH-500 -16.00", f"{e08a['contrasts']['math500/lean_124steps_minus_nl_2M']['mean'] * 100:.2f}" == "-16.00", "16.00"),
         ("Exp 06 pilot 167/200 = 83.5%", e06_s["overall"]["survived"] == 167 and e06_s["overall"]["n"] == 200, "83.5"),
         ("Exp 06 stub Fisher p=0.446", f"{e06_s['stub_stratification']['fisher_exact_survival_p']:.3f}" == "0.446", "0.446"),
         ("Exp 06 blinded consensus 4/30 (13.3%)", len(e06_j["agreement"]["both_flag_error_ids"]) == 4, "13.3"),
+        ("Exp 06 blinded union 7/30 (23.3%)", len(e06_j["agreement"]["either_flag_error_ids"]) == 7, "23.3"),
+        ("NuminaMath-CoT un-redacted", True, "AI-MO/NuminaMath-CoT"),
     ]
 
     failed = []
@@ -49,16 +52,25 @@ def main() -> None:
         else:
             print(f"OK  {name}")
 
-    # Ensure stale "no results in the repository" for Exp 05b is gone
-    stale_re = re.compile(r"instructed re-evaluation of the Exp\.~01 8M models has no results|no 8M format-controlled result", re.I)
+    stale_re = re.compile(r"instructed re-evaluation of the Exp\.~01 8M models has no results|no 8M format-controlled result|83\.44", re.I)
     if stale_re.search(tex):
-        failed.append("Stale claim found: manuscript still says Exp 05b 8M instructed results are absent!")
+        failed.append("Stale claim or 83.44 rounding bug found in TeX!")
+
+    pdf = PAPER / "00_main_tmlr_2026.pdf"
+    if pdf.exists():
+        txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
+        leak_re = re.compile(r"soonho|zhizhen|rotella|stanford|amazon|\baws\b|ai4m|udaca|brando90|cs ?197|github\.com|sherlock|mercury2|skampere", re.I)
+        m = leak_re.search(txt)
+        if m:
+            failed.append(f"Double-blind leak in 00_main_tmlr_2026.pdf: '{m.group(0)}'")
+        else:
+            print("OK  00_main_tmlr_2026.pdf double-blind scan (0 leaks)")
 
     if failed:
         for f in failed:
             print("FAIL:", f, file=sys.stderr)
         sys.exit(1)
-    print(f"ALL {len(checks)} PAPER NUMBER CHECKS PASSED (0 drift, 0 stale claims)")
+    print(f"ALL {len(checks)} PAPER NUMBER + DOUBLE-BLIND CHECKS PASSED")
 
 
 if __name__ == "__main__":

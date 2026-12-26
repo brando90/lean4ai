@@ -32,7 +32,7 @@ All controlled 2026 runs fine-tuned `Qwen/Qwen3-4B-Base` (LoRA `r=16, alpha=32, 
 | Exp 05 (clean ablation) | `lean_clean_2M` | 2M | 214 | 47.87% | 85.06% | 53.19% |
 | Exp 05b (8M instructed, Sherlock L40S) | `base` (1 run) | 0 | -- | 53.20% | 75.89% | 54.68% |
 | Exp 05b (8M instructed, Sherlock L40S) | `lean_unfiltered` (8M) | 8M | -- | 47.67% | 84.69% | 52.41% |
-| Exp 05b (8M instructed, Sherlock L40S) | `nl_math_control` (8M) | 8M | -- | 63.40% | 83.44% | 53.62% |
+| Exp 05b (8M instructed, Sherlock L40S) | `nl_math_control` (8M) | 8M | -- | 63.40% | 83.45% | 53.62% |
 
 *\*`lean_124steps` capped training at `124` updates (processing 3,968 of 6,750 rows) to match `nl_2M`'s exact update count.*
 
