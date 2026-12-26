@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/05_stage2_mixture_clean_and_mmlu_start_25Dec2026/results.md>
 
 **Status:** SNAP `mercury2` cells DONE. Analysis, independent recompute, and two-lane non-Anthropic QA DONE.
-**Last updated:** 12-26-2026 02:00 CST
+**Last updated:** 12-26-2026 07:25 CST (Exp 05b added)
 
 All accuracy metrics are **benchmark scores** (no Lean check, no differential testing). Plan frozen before launch in [`PREREG.md`](PREREG.md) (`b7776c6`). Grader: frozen Exp 04 `grader_v2.py` (v2.1).
 
@@ -19,7 +19,7 @@ Pooled MMLU Math `mix_2M − nl_1M` mean **−0.57 pp** (p = 0.287), no signific
 
 Caveat: the primary arms are not optimizer-step matched. `nl_1M` ran 63 steps, `mix_2M` 170 steps, and `lean_clean_2M` 214 steps.
 
-Exp 05b (Sherlock 8M instructed + MMLU eval-only, Slurm `57101169`) was not rechecked in this SNAP pass.
+Exp 05b (Sherlock 8M instructed + MMLU eval-only, Slurm `57101169`) finished: all 7 cells COMPLETED. At 8M tokens `lean_unfiltered − nl_math_control` on MATH-500 is −15.73 pp (mean, all 3 seeds negative); see the Exp 05b section below.
 
 ## Phase Table
 
@@ -32,7 +32,7 @@ Exp 05b (Sherlock 8M instructed + MMLU eval-only, Slurm `57101169`) was not rech
 | `mix_2M` (seeds `42, 43, 44`) train + instructed eval + MMLU | SNAP `mercury2` | DONE | `CELL_ALL_DONE` 12-25-2026 22:42–22:45 PST |
 | `lean_clean_2M` (seeds `42, 43, 44`) train + instructed eval + MMLU | SNAP `mercury2` | DONE | `CELL_ALL_DONE` 12-25-2026 22:41–22:46 PST |
 | Existing 2M adapters MMLU (`base`, `lean_2M`, `nl_2M` seeds 42–44) | SNAP `mercury2` | DONE | `MMLU_DONE` 12-25-2026 21:06–21:09 PST |
-| Exp 05b 8M instructed + MMLU eval-only | Sherlock Slurm `57101169` | NOT RECHECKED | Outside this SNAP monitoring pass |
+| Exp 05b 8M instructed + MMLU eval-only | Sherlock Slurm `57101169` (L40S) | DONE | All 7 array tasks COMPLETED exit 0, 12-26-2026 03:17–05:11 PST; `results/exp05b_8m_eval.json` |
 | Analysis + independent recompute | Mac CPU | DONE | `results/exp05_summary.json`, `results/independent_recompute_exp05.json`; `recompute_exp05.py` reported 0 mismatches |
 | Non-Anthropic round-robin QA | personal-codex + vals-codex, gpt-6.3-astra | DONE | Both lanes: PASS, verdict inconclusive / moderate shift |
 
@@ -82,6 +82,34 @@ Preregistered MATH-500 rule applied: **inconclusive / moderate shift**.
 | `nl_2M` | 55.32 / 54.89 / 54.68 | 54.96 |
 
 Pooled `mix_2M − nl_1M`: deltas −0.85, +0.21, −1.06 pp; mean −0.57 pp; p = 0.287.
+
+## Exp 05b: Exp 01 8M adapters, eval-only on Sherlock (Slurm `57101169`)
+
+All accuracy metrics are **benchmark scores** (no Lean check, no differential testing). Eval-only, zero training, on `base` and the six already-trained Exp 01 8M-token adapters (`lean_unfiltered`, `nl_math_control`, seeds 42, 43, 44). Model `Qwen/Qwen3-4B-Base`; instructed-boxed MATH-500 (n = 500) and GSM8K (n = 1,319), greedy (`do_sample=false`, `max_new_tokens=1024`, GSM8K stop strings `\nProblem:`, `\nQuestion:`), batch 16, harness `experiments/03_*/eval_formatted.py`; MMLU Math 0-shot option log-probability (pooled n = 470, `eval_mmlu.py`); reported scores use grader v2.1 (`experiments/04_*/regrade_v2.py`).
+
+**Job history.** `57099783` (all 7 cells FAILED in 3 to 5 min: CUDA out of memory at batch 16 on 11 GB RTX 2080 Ti nodes, `7c737c0`) → pinned to L40S. `57101026` and `57101140` were cancelled by us while still pending (0 s elapsed, no node; Slurm mail fixed to both addresses, `bca32b6`). `57101169` (array 0-6, L40S, 8 CPU, 48 GB, 4 h limit) is the only run with results: tasks 0 to 6 all COMPLETED exit 0, 29 to 40 min each. Nothing was resubmitted after it. Each cell has `CELL_DONE`, `MMLU_DONE`, both summaries and all five prediction files on Sherlock under `/scratch/users/brando9/lean4ai_exp01/exp05b_8m_eval/<arm>/seed_<seed>/`.
+
+| Task | Arm | Seed | MATH-500 (v2.1) | GSM8K (v2.1) | MMLU Math pooled | Task time |
+|---|---|---|---:|---:|---:|---|
+| `57101169_0` | `base` | none | 53.20 (266) | 75.89 (1001) | 54.68 (257) | 29:36 |
+| `57101169_1` | `lean_unfiltered` | 42 | 48.20 (241) | 84.99 (1121) | 51.91 (244) | 39:00 |
+| `57101169_2` | `lean_unfiltered` | 43 | 48.20 (241) | 84.76 (1118) | 52.34 (246) | 39:35 |
+| `57101169_3` | `lean_unfiltered` | 44 | 46.60 (233) | 84.31 (1112) | 52.98 (249) | 38:56 |
+| `57101169_4` | `nl_math_control` | 42 | 64.80 (324) | 83.47 (1101) | 53.62 (252) | 37:33 |
+| `57101169_5` | `nl_math_control` | 43 | 62.80 (314) | 83.24 (1098) | 53.83 (253) | 39:11 |
+| `57101169_6` | `nl_math_control` | 44 | 62.60 (313) | 83.62 (1103) | 53.40 (251) | 39:04 |
+
+| Arm | MATH-500 mean | GSM8K mean | MMLU Math mean |
+|---|---:|---:|---:|
+| `lean_unfiltered` (8M) | 47.67 | 84.69 | 52.41 |
+| `nl_math_control` (8M) | 63.40 | 83.44 | 53.62 |
+| `lean_unfiltered − nl_math_control` (per seed 42 / 43 / 44) | −16.6 / −14.6 / −16.0, mean **−15.73 pp** | +1.52 / +1.52 / +0.69, mean +1.24 pp | −1.71 / −1.49 / −0.42, mean −1.21 pp |
+
+MMLU subsets (correct of n): `base` abstract_algebra 47/100, college_mathematics 57/100, high_school_mathematics 153/270; `lean_unfiltered` 42/43/44: 47, 47, 47 / 50, 49, 52 / 147, 150, 150; `nl_math_control` 42/43/44: 48, 47, 47 / 50, 50, 49 / 154, 156, 155. Per-file counts are in `results/exp05b_8m_eval.json`.
+
+**Grading note.** The online grade differs from v2.1 on 14 flags: MATH-500 `base` 267 → 266 and `nl_math_control` +1 on each seed; GSM8K `base` 999 → 1001, `lean_unfiltered` +4, +4, +6. Online counts and every flip are in `results/exp05b_8m_eval.json` (`regrade_v1_v2`).
+
+**Caveats.** (1) These are descriptive per-seed numbers only; no preregistered test is attached to Exp 05b and no t-test was run here. (2) `base` here (MATH-500 53.2, GSM8K 75.89, MMLU 54.68) differs slightly from the SNAP `mercury2` `base` row (54.8, 75.28, 54.26): same greedy decoding, different GPU (L40S vs mercury2) and batch layout, so small numeric drift between hosts is expected. (3) Do not compare these 8M rows with the earlier Exp 01 non-instructed MATH-500 numbers (`base` 33.0): the eval harness differs. (4) Adapters are not optimizer-step matched across arms.
 
 ## Grading note
 
