@@ -16,6 +16,12 @@ Optimization hyperparameters for the main Qwen2-1.5B and Llama~3.1~8B corpus run
 \subsection{Withheld 2024 industry evaluation}
 \label{sec:heldback}
 
+\ifanonymous%
+Four 2024 industry fine-tuning evaluations (covering Qwen2-1.5B, Llama~3.1~8B, additional smaller open-weight recipe comparisons, and two setups of a proprietary 8B model) are omitted from this public manuscript pending written collaborator release approval.
+In the private draft record, these fine-tuned models did not establish a consistent gain on natural-language mathematics, and methodological confounds (missing no-Lean controls, unrecorded optimization recipes, and single-seed runs) block any causal attribution.
+The proprietary 8B evaluation also lacked a matched control without informalized Lean data, preventing isolation of any Lean-specific effect.
+If written release approval is declined for any withheld evaluation, those entries will be dropped permanently rather than paraphrased.
+\else%
 Table~\ref{tab:heldback} records the 2024 fine-tuning evaluations whose numerical scores are omitted from this public manuscript pending written collaborator approval.
 In the private draft record, these fine-tuned models did not establish a consistent gain on natural-language mathematics, and methodological confounds block any causal attribution.
 The proprietary 8B evaluation also lacked a matched control without informalized Lean data, preventing isolation of any Lean-specific effect.
@@ -23,7 +29,7 @@ If written release approval is declined for any withheld table, those entries wi
 
 \begin{table}[t]
 \centering
-\caption{\textbf{2024 industry fine-tuning evaluations remain withheld pending written collaborator approval.} \anon{Benchmark accuracies, standard errors, and proprietary 8B curves are omitted from this public manuscript until all collaborators approve public release.}{Benchmark accuracies, standard errors, and curves for the proprietary 8B model are omitted from this public repository until Soonho Kong and Zhizhen Qin approve public release in writing.}}
+\caption{\textbf{2024 industry fine-tuning evaluations remain withheld pending written collaborator approval.} Benchmark accuracies, standard errors, and curves for the proprietary 8B model are omitted from this public repository until Soonho Kong and Zhizhen Qin approve public release in writing.}
 \label{tab:heldback}
 \begin{tabular}{ll}
 \toprule
@@ -36,6 +42,7 @@ Proprietary 8B model (two training setups) & Omitted pending approval \\
 \bottomrule
 \end{tabular}
 \end{table}
+\fi%
 
 \subsection{Public historical course experiments}
 \label{sec:cs197}
