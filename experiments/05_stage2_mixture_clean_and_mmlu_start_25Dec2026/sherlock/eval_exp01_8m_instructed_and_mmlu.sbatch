@@ -8,7 +8,7 @@
 #SBATCH --requeue
 #SBATCH --array=0-6
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brando.science@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com,brandojazz@gmail.com
 #SBATCH --job-name=exp05b_8m_eval
 #SBATCH --output=/scratch/users/%u/lean4ai_exp01/logs/%x-%A_%a.out
 #SBATCH --error=/scratch/users/%u/lean4ai_exp01/logs/%x-%A_%a.err
