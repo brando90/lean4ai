@@ -1,0 +1,35 @@
+{
+  "arms": {
+    "lean_clean_2M": {
+      "clean_lean_pairs": 14675,
+      "filter_rule": "no code fence (```), no Lean 3 begin block, len >= 100 chars, lean_markers_per_kchar < 10.0",
+      "md5": "6b7d632aaa9817207c111992b4db1497",
+      "rows": 6818,
+      "sha256": "2d425b25e5029146f2463581cd9f84c53175b8354ecaffc1c18cfc98abdb6e7b",
+      "tokens": 2000000,
+      "total_lean_pairs": 31127
+    },
+    "mix_2M": {
+      "lean_rows": 3397,
+      "lean_tokens": 1000000,
+      "md5": "3f5ada48b341b73d9c75293d7795eede",
+      "nl_rows": 2013,
+      "nl_tokens": 1000000,
+      "rows": 5410,
+      "sha256": "8120a248861fa414c5f4ef8c849c866be3ab64a11c5fe019479e12fcf330eb1d",
+      "tokens": 2000000
+    },
+    "nl_1M": {
+      "md5": "36c793a94b05bf57a6eabbe8e4981fd3",
+      "rows": 2013,
+      "sha256": "46f89a81439dbf8d1725b944c8677d635d75258e2fdce51f91970cc61e6a",
+      "tokens": 1000000
+    }
+  },
+  "label": "Exp 05 training-arm manifest (not a benchmark score)",
+  "shuffle_seed": 42,
+  "source_data_2m": {
+    "lean_unfiltered_md5": "511bea5e1294656cad14598c718f2229",
+    "nl_math_control_md5": "3fd043c467ecb6859e51bd7e59d9539a"
+  }
+}
