@@ -1,0 +1,20 @@
+{
+ "label": "benchmark score; Exp 01 8M Sherlock raw predictions regraded with v1 (Exp 01 current eval_math.py) vs v2.1 (grader_v2.py, tuple/percent aware); no Lean check; no DT",
+ "verified_date": "12-25-2026",
+ "files": {
+  "base/preds_gsm8k.jsonl": {"benchmark": "GSM8K", "n": 1319, "v1_correct": 1062, "v2_correct": 1062, "v1_acc": 0.8052, "v2_acc": 0.8052, "flips": []},
+  "base/preds_math500.jsonl": {"benchmark": "MATH-500", "n": 500, "v1_correct": 165, "v2_correct": 165, "v1_acc": 0.33, "v2_acc": 0.33, "flips": []},
+  "lean_unfiltered/seed_42/preds_gsm8k.jsonl": {"benchmark": "GSM8K", "n": 1319, "v1_correct": 1038, "v2_correct": 1038, "v1_acc": 0.787, "v2_acc": 0.787, "flips": []},
+  "lean_unfiltered/seed_42/preds_math500.jsonl": {"benchmark": "MATH-500", "n": 500, "v1_correct": 133, "v2_correct": 133, "v1_acc": 0.266, "v2_acc": 0.266, "flips": []},
+  "lean_unfiltered/seed_43/preds_gsm8k.jsonl": {"benchmark": "GSM8K", "n": 1319, "v1_correct": 1030, "v2_correct": 1030, "v1_acc": 0.7809, "v2_acc": 0.7809, "flips": []},
+  "lean_unfiltered/seed_43/preds_math500.jsonl": {"benchmark": "MATH-500", "n": 500, "v1_correct": 134, "v2_correct": 134, "v1_acc": 0.268, "v2_acc": 0.268, "flips": []},
+  "lean_unfiltered/seed_44/preds_gsm8k.jsonl": {"benchmark": "GSM8K", "n": 1319, "v1_correct": 1021, "v2_correct": 1021, "v1_acc": 0.7741, "v2_acc": 0.7741, "flips": []},
+  "lean_unfiltered/seed_44/preds_math500.jsonl": {"benchmark": "MATH-500", "n": 500, "v1_correct": 144, "v2_correct": 144, "v1_acc": 0.288, "v2_acc": 0.288, "flips": []},
+  "nl_math_control/seed_42/preds_gsm8k.jsonl": {"benchmark": "GSM8K", "n": 1319, "v1_correct": 1160, "v2_correct": 1160, "v1_acc": 0.8795, "v2_acc": 0.8795, "flips": []},
+  "nl_math_control/seed_42/preds_math500.jsonl": {"benchmark": "MATH-500", "n": 500, "v1_correct": 315, "v2_correct": 316, "v1_acc": 0.63, "v2_acc": 0.632, "flips": [{"id": "test/intermediate_algebra/1102.json", "gold": "-2,1", "pred_answer": "1, -2", "v1": false, "v2": true}]},
+  "nl_math_control/seed_43/preds_gsm8k.jsonl": {"benchmark": "GSM8K", "n": 1319, "v1_correct": 1168, "v2_correct": 1168, "v1_acc": 0.8855, "v2_acc": 0.8855, "flips": []},
+  "nl_math_control/seed_43/preds_math500.jsonl": {"benchmark": "MATH-500", "n": 500, "v1_correct": 307, "v2_correct": 308, "v1_acc": 0.614, "v2_acc": 0.616, "flips": [{"id": "test/intermediate_algebra/1102.json", "gold": "-2,1", "pred_answer": "1, -2", "v1": false, "v2": true}]},
+  "nl_math_control/seed_44/preds_gsm8k.jsonl": {"benchmark": "GSM8K", "n": 1319, "v1_correct": 1184, "v2_correct": 1184, "v1_acc": 0.8976, "v2_acc": 0.8976, "flips": []},
+  "nl_math_control/seed_44/preds_math500.jsonl": {"benchmark": "MATH-500", "n": 500, "v1_correct": 316, "v2_correct": 317, "v1_acc": 0.632, "v2_acc": 0.634, "flips": [{"id": "test/intermediate_algebra/1102.json", "gold": "-2,1", "pred_answer": "1, -2", "v1": false, "v2": true}]}
+ }
+}

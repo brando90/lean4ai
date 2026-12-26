@@ -1,0 +1,24 @@
+{
+  "label": "Sherlock Exp 01 data manifest SHA-256 verification against Exp 03 rebuilt arms (not a benchmark score)",
+  "verified_date": "12-25-2026",
+  "sherlock_manifest_path": "$SCRATCH/lean4ai_exp01/data/data_manifest.json",
+  "exp03_manifest_path": "experiments/03_lean_sft_harm_training_data_diagnosis_start_02Dec2026/results/manifest.json",
+  "lean_unfiltered": {
+    "sherlock_rows": 26961,
+    "exp03_rows": 26961,
+    "sherlock_tokens": 8000000,
+    "exp03_tokens": 8000000,
+    "sherlock_sha256": "581302569907f0e351c92513498cbd45584fdc26fbb6c9f4d1206e9314bc1df1",
+    "exp03_sha256": "581302569907f0e351c92513498cbd45584fdc26fbb6c9f4d1206e9314bc1df1",
+    "byte_identical": true
+  },
+  "nl_math_control": {
+    "sherlock_rows": 16042,
+    "exp03_rows": 16042,
+    "sherlock_tokens": 8000000,
+    "exp03_tokens": 8000000,
+    "sherlock_sha256": "8ca19fd043c6fe83a471ea54c8f93c2988fad4ba9e4465d36224197d84891c01",
+    "exp03_sha256": "8ca19fd043c6fe83a471ea54c8f93c2988fad4ba9e4465d36224197d84891c01",
+    "byte_identical": true
+  }
+}
