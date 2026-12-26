@@ -1,0 +1,256 @@
+{
+  "label": "benchmark score (MATH-500 instructed-boxed eval, grader v2.1; no Lean check; no DT)",
+  "n_total": 500,
+  "cells": {
+    "base": {
+      "n_total": 500,
+      "n_correct": 274,
+      "benchmark_score": 0.548,
+      "no_answer_count": 56,
+      "no_answer_rate": 0.112,
+      "wrong_with_answer_count": 170,
+      "wrong_with_answer_rate": 0.34,
+      "mean_chars": 906.8,
+      "median_chars": 752.5,
+      "lean_tactic_leak_count": 11
+    },
+    "lean_42": {
+      "n_total": 500,
+      "n_correct": 244,
+      "benchmark_score": 0.488,
+      "no_answer_count": 61,
+      "no_answer_rate": 0.122,
+      "wrong_with_answer_count": 195,
+      "wrong_with_answer_rate": 0.39,
+      "mean_chars": 781.5,
+      "median_chars": 638.0,
+      "lean_tactic_leak_count": 6
+    },
+    "lean_43": {
+      "n_total": 500,
+      "n_correct": 242,
+      "benchmark_score": 0.484,
+      "no_answer_count": 67,
+      "no_answer_rate": 0.134,
+      "wrong_with_answer_count": 191,
+      "wrong_with_answer_rate": 0.382,
+      "mean_chars": 789.2,
+      "median_chars": 642.5,
+      "lean_tactic_leak_count": 6
+    },
+    "lean_44": {
+      "n_total": 500,
+      "n_correct": 243,
+      "benchmark_score": 0.486,
+      "no_answer_count": 67,
+      "no_answer_rate": 0.134,
+      "wrong_with_answer_count": 190,
+      "wrong_with_answer_rate": 0.38,
+      "mean_chars": 780.6,
+      "median_chars": 632.5,
+      "lean_tactic_leak_count": 10
+    },
+    "nl_42": {
+      "n_total": 500,
+      "n_correct": 318,
+      "benchmark_score": 0.636,
+      "no_answer_count": 23,
+      "no_answer_rate": 0.046,
+      "wrong_with_answer_count": 159,
+      "wrong_with_answer_rate": 0.318,
+      "mean_chars": 950.7,
+      "median_chars": 806.5,
+      "lean_tactic_leak_count": 16
+    },
+    "nl_43": {
+      "n_total": 500,
+      "n_correct": 321,
+      "benchmark_score": 0.642,
+      "no_answer_count": 33,
+      "no_answer_rate": 0.066,
+      "wrong_with_answer_count": 146,
+      "wrong_with_answer_rate": 0.292,
+      "mean_chars": 956.7,
+      "median_chars": 806.0,
+      "lean_tactic_leak_count": 13
+    },
+    "nl_44": {
+      "n_total": 500,
+      "n_correct": 321,
+      "benchmark_score": 0.642,
+      "no_answer_count": 23,
+      "no_answer_rate": 0.046,
+      "wrong_with_answer_count": 156,
+      "wrong_with_answer_rate": 0.312,
+      "mean_chars": 932.8,
+      "median_chars": 780.5,
+      "lean_tactic_leak_count": 12
+    }
+  },
+  "per_subject": {
+    "algebra": {
+      "n": 124,
+      "base": 0.733871,
+      "lean_mean": 0.688172,
+      "nl_mean": 0.825269,
+      "lean_minus_base": -0.045699,
+      "lean_minus_nl": -0.137097
+    },
+    "counting_and_probability": {
+      "n": 38,
+      "base": 0.526316,
+      "lean_mean": 0.377193,
+      "nl_mean": 0.552632,
+      "lean_minus_base": -0.149123,
+      "lean_minus_nl": -0.175439
+    },
+    "geometry": {
+      "n": 41,
+      "base": 0.365854,
+      "lean_mean": 0.430894,
+      "nl_mean": 0.512195,
+      "lean_minus_base": 0.065041,
+      "lean_minus_nl": -0.081301
+    },
+    "intermediate_algebra": {
+      "n": 97,
+      "base": 0.412371,
+      "lean_mean": 0.257732,
+      "nl_mean": 0.439863,
+      "lean_minus_base": -0.154639,
+      "lean_minus_nl": -0.182131
+    },
+    "number_theory": {
+      "n": 62,
+      "base": 0.612903,
+      "lean_mean": 0.521505,
+      "nl_mean": 0.752688,
+      "lean_minus_base": -0.091398,
+      "lean_minus_nl": -0.231183
+    },
+    "prealgebra": {
+      "n": 82,
+      "base": 0.634146,
+      "lean_mean": 0.658537,
+      "nl_mean": 0.747967,
+      "lean_minus_base": 0.02439,
+      "lean_minus_nl": -0.089431
+    },
+    "precalculus": {
+      "n": 56,
+      "base": 0.321429,
+      "lean_mean": 0.255952,
+      "nl_mean": 0.446429,
+      "lean_minus_base": -0.065476,
+      "lean_minus_nl": -0.190476
+    }
+  },
+  "transitions_vs_base": {
+    "lean": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "keep_correct": 202,
+          "forget": 72,
+          "forget_with_extractable_answer": 53,
+          "gain": 42,
+          "keep_wrong": 184,
+          "net": -30
+        },
+        {
+          "seed": 43,
+          "keep_correct": 196,
+          "forget": 78,
+          "forget_with_extractable_answer": 62,
+          "gain": 46,
+          "keep_wrong": 180,
+          "net": -32
+        },
+        {
+          "seed": 44,
+          "keep_correct": 204,
+          "forget": 70,
+          "forget_with_extractable_answer": 51,
+          "gain": 39,
+          "keep_wrong": 187,
+          "net": -31
+        }
+      ],
+      "mean_forget": 73.33,
+      "mean_forget_with_extractable_answer": 55.33,
+      "mean_gain": 42.33,
+      "mean_net": -31,
+      "unanimous_3of3_forget": 46,
+      "unanimous_3of3_forget_with_extractable_answer": 30,
+      "unanimous_3of3_gain": 27
+    },
+    "nl": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "keep_correct": 237,
+          "forget": 37,
+          "forget_with_extractable_answer": 34,
+          "gain": 81,
+          "keep_wrong": 145,
+          "net": 44
+        },
+        {
+          "seed": 43,
+          "keep_correct": 236,
+          "forget": 38,
+          "forget_with_extractable_answer": 33,
+          "gain": 85,
+          "keep_wrong": 141,
+          "net": 47
+        },
+        {
+          "seed": 44,
+          "keep_correct": 236,
+          "forget": 38,
+          "forget_with_extractable_answer": 35,
+          "gain": 85,
+          "keep_wrong": 141,
+          "net": 47
+        }
+      ],
+      "mean_forget": 37.67,
+      "mean_forget_with_extractable_answer": 34,
+      "mean_gain": 83.67,
+      "mean_net": 46,
+      "unanimous_3of3_forget": 21,
+      "unanimous_3of3_forget_with_extractable_answer": 17,
+      "unanimous_3of3_gain": 60
+    }
+  },
+  "optimizer_update_audit": {
+    "lean_43": {
+      "train_rows": 6750,
+      "train_tokens": 2000000,
+      "global_step": 211,
+      "warmup_ratio": 0.05,
+      "train_loss": 0.591577
+    },
+    "lean_44": {
+      "train_rows": 6750,
+      "train_tokens": 2000000,
+      "global_step": 211,
+      "warmup_ratio": 0.05,
+      "train_loss": 0.591302
+    },
+    "nl_43": {
+      "train_rows": 3962,
+      "train_tokens": 2000000,
+      "global_step": 124,
+      "warmup_ratio": 0.05,
+      "train_loss": 0.431755
+    },
+    "nl_44": {
+      "train_rows": 3962,
+      "train_tokens": 2000000,
+      "global_step": 124,
+      "warmup_ratio": 0.05,
+      "train_loss": 0.430968
+    }
+  }
+}
