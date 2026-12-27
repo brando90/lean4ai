@@ -1,6 +1,6 @@
 # Exp 11 — Cross-Family Replication on `NousResearch/Meta-Llama-3.1-8B`
 
-**Status:** DATA_PREP / WAITING_SHERLOCK_GPU_SLOT (`12-26-2026`)
+**Status:** SUBMITTED / QUEUED on Sherlock L40S (`12-27-2026 01:32Z`, Slurm Job ID `57175952`; CPU data prep Job `57148818` `COMPLETED` in `8m16s`)
 **Code / Prereg:** [`PREREG.md`](PREREG.md), [`prepare_llama_data.py`](prepare_llama_data.py), [`sherlock/prepare_llama_data_cpu.sbatch`](sherlock/prepare_llama_data_cpu.sbatch), [`sherlock/run_exp11_packed_single_job.sbatch`](sherlock/run_exp11_packed_single_job.sbatch)
 
 ## Cluster Note (`12-26-2026 19:12Z`)
