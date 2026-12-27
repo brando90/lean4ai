@@ -1,8 +1,8 @@
-# lean4ai results, consolidated (updated 12-26-2026)
+# lean4ai results, consolidated (updated 12-27-2026)
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/RESULTS.md>
 
-**TLDR:** Public 2026 Lean-checked measurements and controlled `Qwen3-4B-Base` LoRA fine-tuning results (Exp 01–09) only. The 2024 internship scores, including a proprietary 8B model, stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
+**TLDR:** Public 2026 Lean-checked measurements and controlled `Qwen3-4B-Base` LoRA fine-tuning results (Exp 01–10, 12; Exp 11 Llama-3.1-8B running on Sherlock Job `57175952`) only. The 2024 internship scores, including a proprietary 8B model, stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
 
 One place for the lean4ai results that can be public. Every number carries a label:
 **Lean-checked** (Lean 4 decided it), **benchmark score** (answer accuracy against a key), **reading** (a person or model judged text).
@@ -33,6 +33,14 @@ All controlled 2026 runs fine-tuned `Qwen/Qwen3-4B-Base` (LoRA `r=16, alpha=32, 
 | Exp 05b (8M instructed, Sherlock L40S) | `base` (1 run) | 0 | -- | 53.20% | 75.89% | 54.68% |
 | Exp 05b (8M instructed, Sherlock L40S) | `lean_unfiltered` (8M) | 8M | -- | 47.67% | 84.69% | 52.41% |
 | Exp 05b (8M instructed, Sherlock L40S) | `nl_math_control` (8M) | 8M | -- | 63.40% | 83.45% | 53.62% |
+| Exp 10 (step-matched mix, SNAP) | `mix_63steps` | 2M* | 63 | 58.07% | 89.06% | 54.40% |
+| Exp 10 (step-matched NL, SNAP) | `nl_1M_170steps` | 1M | 170 | 64.07% | 87.41% | 55.32% |
+| Exp 10 (`lr=5e-6`, SNAP) | `lean_2M_lr5e6` | 2M* | 124 | 52.07% | 80.87% | 54.26% |
+| Exp 10 (`lr=5e-6`, SNAP) | `nl_2M_lr5e6` | 2M | 124 | 65.67% | 90.35% | 55.11% |
+| Exp 12 (Wave 2 pilot, SNAP) | `wave2_filtered_nlprompt` | 33.3k | 60 | 54.93% | 81.91% | 53.19% |
+| Exp 12 (Wave 2 pilot, SNAP) | `wave2_filtered_idprompt` | 33.3k | 60 | 44.67% | 83.19% | 53.48% |
+| Exp 12 (Wave 2 pilot, SNAP) | `leandojo_unfiltered_54k` | 33.3k | 60 | 51.00% | 86.88% | 53.97% |
+| Exp 12 (Wave 2 pilot, SNAP) | `nl_math_54k` | 33.3k | 60 | 67.20% | 89.16% | 55.74% |
 
 *\*`lean_124steps` capped training at `124` updates (processing 3,968 of 6,750 rows) to match `nl_2M`'s exact update count.*
 
@@ -44,7 +52,9 @@ Key paired contrasts (3 seeds, `df = 2`, two-sided paired `t`-test):
 - **Exp 08a (124-step-matched Lean control, frozen gate):** MATH-500 `lean_124steps - nl_2M = -16.00 pp` (`t = -69.28, p = 0.00021`), `lean_124steps - base = -6.80 pp` (`p = 0.00029`), `lean_124steps - lean_2M = -0.60 pp` (`p = 0.095`). Verdict: **step-confound ruled out**.
 - **Exp 05 (Stage 2 mixture & syntax cleaning, frozen gate):** MATH-500 `mix_2M - nl_1M = -6.67 pp` (`t = -5.45, p = 0.0321`, all 3 seeds negative but misses `0.025` Bonferroni bar; **inconclusive / moderate shift**, arms not step-matched: `170` vs `63` updates); GSM8K `-1.67 pp` (`p = 0.00069`); `lean_clean_2M - nl_2M = -16.13 pp` (`p = 0.0102`); pooled MMLU Math `mix_2M - nl_1M = -0.57 pp` (`p = 0.287`).
 - **Exp 07 & Exp 09 (diagnostics, exploratory):** `lean_2M` trails `nl_2M` on `7/7` MATH-500 subjects, forgets `73.3` base-correct items/seed (`75.5%` with extractable wrong boxed answers), and compresses reasoning length `-13.6%` (`907 -> 784` chars); `mix_2M` retains NL-like `94.8%` boxing while `nl_1M` beats `nl_2M` by `+4.27 pp` (`p = 0.0039`).
-- **Not yet run:** Exp 08b (`Meta-Llama-3.1-8B` second-family replication, scripted, awaiting an idle 80GB GPU) and Wave 2 (training on Lean-checked round-trip-filtered informalizations).
+- **Exp 10 (step-matched mixture & `lr=5e-6` sensitivity, frozen gate):** MATH-500 `mix_63steps - nl_1M = -10.20 pp` (`t = -88.34, p = 0.00013`, **`active_content_harm`**); `nl_1M_170steps - nl_1M = -4.20 pp` (`p = 0.0261`, `mix_2M - nl_1M_170steps = -2.47 pp`, `p = 0.326`); `lean_2M_lr5e6 - nl_2M_lr5e6 = -13.60 pp` (`t = -9.99, p = 0.00987`, **`lr_overfitting_ruled_out`**; GSM8K `-9.48 pp`, `p = 0.00102`).
+- **Exp 12 (Wave 2 mini-scale 4-arm controlled factorial, exact `33,303` tokens, `60` steps, frozen gate):** Prompt-structure effect `wave2_filtered_nlprompt - wave2_filtered_idprompt = +10.27 pp` MATH-500 (`t = +8.32, p = 0.0142 < 0.0167` Bonferroni); `wave2_filtered_nlprompt - base = +0.13 pp` (`p = 0.837`, **harm-below-base eliminated**); `wave2_filtered_nlprompt - leandojo_unfiltered_54k = +3.93 pp` (`p = 0.0628`, 3/3 seeds positive); `wave2_filtered_nlprompt - nl_math_54k = -12.27 pp` (`t = -36.80, p = 0.00074`, **still trails computational NL math**).
+- **In progress:** Exp 11 (`NousResearch/Meta-Llama-3.1-8B` second-family replication, running on Sherlock L40S Slurm Job `57175952`, `EXP11_BASE_DONE`).
 
 ### 2. Qwen3-Base pass@k on ProofNet-v3 test (Lean-checked compile, not translation correctness)
 183 tasks, N=100 samples per task, Lean 4.15 + Mathlib. Details and runner: `experiments/qwen3_repro_2026_11_01/`.

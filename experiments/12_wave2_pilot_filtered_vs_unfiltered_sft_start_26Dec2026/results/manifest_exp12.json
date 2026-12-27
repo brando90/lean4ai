@@ -1,0 +1,30 @@
+{
+  "arms": {
+    "leandojo_unfiltered_54k": {
+      "md5": "4548db5a85e420fdb5d539f86bc36989",
+      "rows": 120,
+      "sha256": "3bfe58e162d24d4bd264101e8158d81e0bc1961629f7c534879a88a4fd8a9d8e",
+      "tokens": 33303
+    },
+    "nl_math_54k": {
+      "md5": "9097bc0e004e6cbced63f5858de4b603",
+      "rows": 70,
+      "sha256": "6f12c4de38cfe4ca1dbfea8ccbd6bbafbaf2227b3e9b90e6d737268c5d31591d",
+      "tokens": 33303
+    },
+    "wave2_filtered_idprompt": {
+      "md5": "d363fa995c9631055c60eda2c953a1be",
+      "rows": 167,
+      "sha256": "d0766da5adcc2950d831523fe448fe6a3b6a373010af875658e62656345f06a8",
+      "tokens": 33303
+    },
+    "wave2_filtered_nlprompt": {
+      "md5": "1c350516b6247238a8c1d461e7d783d5",
+      "rows": 72,
+      "sha256": "35ae605dc99cd41336343c121e576045d0c98350aa1cfa5bac2680b177f51736",
+      "tokens": 33303
+    }
+  },
+  "label": "Exp 12 Wave 2 mini-scale 4-arm factorial manifest (not a benchmark score)",
+  "shared_token_budget": 33303
+}
