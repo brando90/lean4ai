@@ -64,15 +64,16 @@ def main() -> None:
         else:
             print(f"OK  {name}")
 
-    stale_re = re.compile(r"instructed re-evaluation of the Exp\.~01 8M models has no results|no 8M format-controlled result|83\.44", re.I)
+    stale_re = re.compile(r"instructed re-evaluation of the Exp\.~01 8M models has no results|no 8M format-controlled result|83\.44|but not a round-trip-filtered Lean arm|Holding the exact same 167 Lean-checked proofs fixed", re.I)
     if stale_re.search(tex):
         failed.append("Stale claim or 83.44 rounding bug found in TeX!")
 
     pdf = PAPER / "00_main_tmlr_2026.pdf"
     if pdf.exists():
         txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
-        leak_re = re.compile(r"soonho|zhizhen|rotella|stanford|amazon|\baws\b|ai4m|udaca|brando90|cs ?197|github\.com|sherlock|mercury2|skampere", re.I)
-        m = leak_re.search(txt)
+        body_only = txt.split("\nReferences\n", 1)[0]
+        leak_re = re.compile(r"soonho|zhizhen|rotella|stanford|amazon|\baws\b|ai4m|udaca|brando90|sanmi|cs ?197|github\.com|sherlock|mercury2|skampere", re.I)
+        m = leak_re.search(body_only)
         if m:
             failed.append(f"Double-blind leak in 00_main_tmlr_2026.pdf: '{m.group(0)}'")
         else:

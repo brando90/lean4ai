@@ -221,28 +221,28 @@ def make_fig_wave2_and_controls() -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    # Panel (c): Exp 11 Meta-Llama-3.1-8B interim cross-family replication (Lean 2/3 seeds)
-    benches = ["MATH-500\n(85% no-ans)", "GSM8K\n(0.2% no-ans)", "MMLU Math\n(0-shot logp)"]
+    # Panel (c): Exp 11 Meta-Llama-3.1-8B interim cross-family replication (paired seeds 42, 43)
+    benches = ["MATH-500\n(Lean 85% no-ans)", "GSM8K\n(Lean 0.2% no-ans)", "MMLU Math\n(0-shot logp)"]
     base_l = [e11["cells"]["base/math500"]["acc"] * 100.0, e11["cells"]["base/gsm8k"]["acc"] * 100.0, e11["mmlu"]["cells"]["base"]["pooled"] * 100.0]
-    nl_l = [
-        statistics.mean(e11["cells"][f"nl_2M/seed_{s}/math500"]["acc"] for s in seeds3) * 100.0,
-        statistics.mean(e11["cells"][f"nl_2M/seed_{s}/gsm8k"]["acc"] for s in seeds3) * 100.0,
-        statistics.mean(e11["mmlu"]["cells"][f"nl_2M/seed_{s}"]["pooled"] for s in seeds3) * 100.0,
-    ]
-    lean_l = [
-        statistics.mean(e11["cells"][f"lean_2M/seed_{s}/math500"]["acc"] for s in seeds2) * 100.0,
-        statistics.mean(e11["cells"][f"lean_2M/seed_{s}/gsm8k"]["acc"] for s in seeds2) * 100.0,
-        statistics.mean(e11["mmlu"]["cells"][f"lean_2M/seed_{s}"]["pooled"] for s in seeds2) * 100.0,
-    ]
+    nl_m, nl_sd = zip(
+        m_sd([e11["cells"][f"nl_2M/seed_{s}/math500"]["acc"] for s in seeds2]),
+        m_sd([e11["cells"][f"nl_2M/seed_{s}/gsm8k"]["acc"] for s in seeds2]),
+        m_sd([e11["mmlu"]["cells"][f"nl_2M/seed_{s}"]["pooled"] for s in seeds2]),
+    )
+    lean_m, lean_sd = zip(
+        m_sd([e11["cells"][f"lean_2M/seed_{s}/math500"]["acc"] for s in seeds2]),
+        m_sd([e11["cells"][f"lean_2M/seed_{s}/gsm8k"]["acc"] for s in seeds2]),
+        m_sd([e11["mmlu"]["cells"][f"lean_2M/seed_{s}"]["pooled"] for s in seeds2]),
+    )
     x3 = np.arange(len(benches))
     w = 0.26
     r1 = ax3.bar(x3 - w, base_l, width=w, label="Base (1 run)", color="#6B7280", alpha=0.88, edgecolor="#111827", linewidth=0.5)
-    r2 = ax3.bar(x3, nl_l, width=w, label="NL 2M (3 seeds)", color="#2563EB", alpha=0.88, edgecolor="#111827", linewidth=0.5)
-    r3 = ax3.bar(x3 + w, lean_l, width=w, label="Lean 2M (2/3 seeds*)", color="#DC2626", alpha=0.88, edgecolor="#111827", linewidth=0.5)
-    for bars in (r1, r2, r3):
-        for bar in bars:
+    r2 = ax3.bar(x3, nl_m, yerr=nl_sd, capsize=2.0, width=w, label="NL 2M (s42-43*)", color="#2563EB", alpha=0.88, edgecolor="#111827", linewidth=0.5)
+    r3 = ax3.bar(x3 + w, lean_m, yerr=lean_sd, capsize=2.0, width=w, label="Lean 2M (s42-43*)", color="#DC2626", alpha=0.88, edgecolor="#111827", linewidth=0.5)
+    for bars, sds in ((r1, [0.0, 0.0, 0.0]), (r2, nl_sd), (r3, lean_sd)):
+        for bar, sd in zip(bars, sds):
             h = bar.get_height()
-            ax3.text(bar.get_x() + bar.get_width() / 2, h + 0.8, f"{h:.1f}", ha="center", va="bottom", fontsize=6.6, fontweight="bold")
+            ax3.text(bar.get_x() + bar.get_width() / 2, h + sd + 0.8, f"{h:.1f}", ha="center", va="bottom", fontsize=6.6, fontweight="bold")
     ax3.set_xticks(x3)
     ax3.set_xticklabels(benches, fontsize=7.2)
     ax3.set_ylim(0, 60)
