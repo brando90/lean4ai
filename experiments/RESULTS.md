@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/RESULTS.md>
 
-**TLDR:** Public 2026 Lean-checked measurements and controlled `Qwen3-4B-Base` LoRA fine-tuning results (Exp 01–10, 12; Exp 11 Llama-3.1-8B running on Sherlock Job `57175952`) only. The 2024 internship scores, including a proprietary 8B model, stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
+**TLDR:** Public 2026 Lean-checked measurements and controlled `Qwen3-4B-Base` (Exp 01–10, 12) + `Meta-Llama-3.1-8B` (Exp 11 interim 6/7 cells; seed 44 queued in Sherlock Job `57227605`) LoRA fine-tuning results only. The 2024 internship scores, including a proprietary 8B model, stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
 
 One place for the lean4ai results that can be public. Every number carries a label:
 **Lean-checked** (Lean 4 decided it), **benchmark score** (answer accuracy against a key), **reading** (a person or model judged text).
@@ -41,6 +41,9 @@ All controlled 2026 runs fine-tuned `Qwen/Qwen3-4B-Base` (LoRA `r=16, alpha=32, 
 | Exp 12 (Wave 2 pilot, SNAP) | `wave2_filtered_idprompt` | 33.3k | 60 | 44.67% | 83.19% | 53.48% |
 | Exp 12 (Wave 2 pilot, SNAP) | `leandojo_unfiltered_54k` | 33.3k | 60 | 51.00% | 86.88% | 53.97% |
 | Exp 12 (Wave 2 pilot, SNAP) | `nl_math_54k` | 33.3k | 60 | 67.20% | 89.16% | 55.74% |
+| Exp 11 (`Llama-3.1-8B`, Sherlock L40S) | `base` (1 run) | 0 | -- | 7.00% | 20.02% | 39.79% |
+| Exp 11 (`Llama-3.1-8B`, Sherlock L40S) | `nl_2M` (3 seeds) | 2M | 129 | 18.67% | 51.10% | 38.87% |
+| Exp 11 (`Llama-3.1-8B`, Sherlock L40S) | `lean_2M` (2/3 seeds; s44 queued) | 2M* | 129 | 2.40% | 35.78% | 40.64% |
 
 *\*`lean_124steps` capped training at `124` updates (processing 3,968 of 6,750 rows) to match `nl_2M`'s exact update count.*
 
@@ -54,7 +57,7 @@ Key paired contrasts (3 seeds, `df = 2`, two-sided paired `t`-test):
 - **Exp 07 & Exp 09 (diagnostics, exploratory):** `lean_2M` trails `nl_2M` on `7/7` MATH-500 subjects, forgets `73.3` base-correct items/seed (`75.5%` with extractable wrong boxed answers), and compresses reasoning length `-13.6%` (`907 -> 784` chars); `mix_2M` retains NL-like `94.8%` boxing while `nl_1M` beats `nl_2M` by `+4.27 pp` (`p = 0.0039`).
 - **Exp 10 (step-matched mixture & `lr=5e-6` sensitivity, frozen gate):** MATH-500 `mix_63steps - nl_1M = -10.20 pp` (`t = -88.34, p = 0.00013`, **`active_content_harm`**); `nl_1M_170steps - nl_1M = -4.20 pp` (`p = 0.0261`, `mix_2M - nl_1M_170steps = -2.47 pp`, `p = 0.326`); `lean_2M_lr5e6 - nl_2M_lr5e6 = -13.60 pp` (`t = -9.99, p = 0.00987`, **`lr_overfitting_ruled_out`**; GSM8K `-9.48 pp`, `p = 0.00102`).
 - **Exp 12 (Wave 2 mini-scale 4-arm controlled factorial, exact `33,303` tokens, `60` steps, frozen gate):** Prompt-structure effect `wave2_filtered_nlprompt - wave2_filtered_idprompt = +10.27 pp` MATH-500 (`t = +8.32, p = 0.0142 < 0.0167` Bonferroni); `wave2_filtered_nlprompt - base = +0.13 pp` (`p = 0.837`, **harm-below-base eliminated**); `wave2_filtered_nlprompt - leandojo_unfiltered_54k = +3.93 pp` (`p = 0.0628`, 3/3 seeds positive); `wave2_filtered_nlprompt - nl_math_54k = -12.27 pp` (`t = -36.80, p = 0.00074`, **still trails computational NL math**).
-- **In progress:** Exp 11 (`NousResearch/Meta-Llama-3.1-8B` second-family replication, running on Sherlock L40S Slurm Job `57175952`, `EXP11_BASE_DONE`).
+- **Exp 11 (`NousResearch/Meta-Llama-3.1-8B`, Sherlock L40S, step-matched `129` updates, interim 6/7 cells — base + 3/3 NL + 2/3 Lean; seed 44 queued in Job `57227605`):** On paired seeds `42–43`, MATH-500 `lean - nl = -16.10 pp` (`2.40%` vs `18.50%`, `-4.60 pp` vs base `7.00%`; severely confounded by `85.2%` unanswered vs `21.4%` for NL, so format UB does not hold on MATH-500), **GSM8K `lean - nl = -14.67 pp` (`35.78%` vs `50.45%`, `noans = 0.2%` vs `0.0–0.1%`, format UB holds cleanly on 2/2 seeds -> substantive reasoning deficit on a second model family)**, and 0-shot option log-prob MMLU Math `+1.49 pp` vs NL (`40.64%` vs `39.15%`, `+0.85 pp` vs base `39.79%`).
 
 ### 2. Qwen3-Base pass@k on ProofNet-v3 test (Lean-checked compile, not translation correctness)
 183 tasks, N=100 samples per task, Lean 4.15 + Mathlib. Details and runner: `experiments/qwen3_repro_2026_11_01/`.

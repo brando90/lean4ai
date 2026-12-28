@@ -1,0 +1,25 @@
+{
+  "achieved_tokens_per_arm": 2000000,
+  "arms": {
+    "lean_unfiltered": {
+      "capped_steps": 129,
+      "full_epoch_steps": 211,
+      "md5": "81ef2272a77f53f990b4a37110eca253",
+      "rows": 6731,
+      "sha256": "b3f6d486bf3c16b43a7b4155315f892a7b5ea9cff031c844fdc8e3d247424bc8",
+      "tokens": 2000000
+    },
+    "nl_math_control": {
+      "full_epoch_steps": 129,
+      "md5": "a2fd0f7d38dead91b891f748dab7379d",
+      "rows": 4099,
+      "sha256": "36b5b93abb1e9625a5539da1ef4b8c31151298fa81e1d2f8eb46715b33fc9690",
+      "tokens": 2000000
+    }
+  },
+  "label": "Exp 11 Meta-Llama-3.1-8B 2M training-arm manifest (not a benchmark score)",
+  "matched_global_step": 129,
+  "max_seq_len": 1024,
+  "model": "NousResearch/Meta-Llama-3.1-8B",
+  "shuffle_seed": 42
+}
