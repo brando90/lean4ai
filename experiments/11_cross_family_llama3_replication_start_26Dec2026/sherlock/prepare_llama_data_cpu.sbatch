@@ -4,7 +4,7 @@
 #SBATCH --mem=16G
 #SBATCH -t 01:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brando.science@gmail.com,brandojazz@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com
 #SBATCH --job-name=exp11_l3_data
 #SBATCH --output=/scratch/users/%u/lean4ai_exp11_llama3/logs/%x-%j.out
 #SBATCH --error=/scratch/users/%u/lean4ai_exp11_llama3/logs/%x-%j.err
