@@ -27,6 +27,10 @@ def main() -> None:
     e06_s = load_json("experiments/06_roundtrip_filter_stub_and_survivor_audit_start_25Dec2026/results/roundtrip_structural_audit.json")
     e06_j = load_json("experiments/06_roundtrip_filter_stub_and_survivor_audit_start_25Dec2026/results/survivor_audit_summary.json")
     e08a = load_json("experiments/08_step_matched_and_llama3_replication_start_26Dec2026/results/exp08a_summary.json")
+    e10 = load_json("experiments/10_step_matched_mixture_and_lr_sensitivity_start_26Dec2026/results/exp10_summary.json")
+    e11 = load_json("experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_2seed_summary.json")
+    e12 = load_json("experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/exp12_summary.json")
+    e12_m = load_json("experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/manifest_exp12.json")
 
     checks = [
         ("Exp 04 MATH-500 delta -15.40", f"{e04['primary']['math500']['mean'] * 100:.2f}" == "-15.40", "15.40"),
@@ -40,6 +44,14 @@ def main() -> None:
         ("Exp 06 stub Fisher p=0.446", f"{e06_s['stub_stratification']['fisher_exact_survival_p']:.3f}" == "0.446", "0.446"),
         ("Exp 06 blinded consensus 4/30 (13.3%)", len(e06_j["agreement"]["both_flag_error_ids"]) == 4, "13.3"),
         ("Exp 06 blinded union 7/30 (23.3%)", len(e06_j["agreement"]["either_flag_error_ids"]) == 7, "23.3"),
+        ("Exp 10 mix_63steps - nl_1M -10.20", f"{e10['contrasts']['math500/mix_63steps_minus_nl_1M']['mean'] * 100:.2f}" == "-10.20", "10.20"),
+        ("Exp 10 lr=5e-6 MATH-500 -13.60", f"{e10['contrasts']['math500/lean_2M_lr5e6_minus_nl_2M_lr5e6']['mean'] * 100:.2f}" == "-13.60", "13.60"),
+        ("Exp 10 nl_1M_170steps - nl_1M -4.20", f"{e10['contrasts']['math500/nl_1M_170steps_minus_nl_1M']['mean'] * 100:.2f}" == "-4.20", "4.20"),
+        ("Exp 11 Llama-3.1-8B MATH-500 -16.10", f"{e11['paired_2seed_contrasts']['math500/lean_minus_nl_s42_43']['mean'] * 100:.2f}" == "-16.10", "16.10"),
+        ("Exp 11 Llama-3.1-8B GSM8K -14.67", f"{e11['paired_2seed_contrasts']['gsm8k/lean_minus_nl_s42_43']['mean'] * 100:.2f}" == "-14.67", "14.67"),
+        ("Exp 12 exact budget 33,303 tokens", e12_m["shared_token_budget"] == 33303, "33,303"),
+        ("Exp 12 prompt recovery +10.27", f"{e12['contrasts']['math500/nlprompt_minus_idprompt']['mean'] * 100:.2f}" == "10.27", "10.27"),
+        ("Exp 12 filtered vs NL -12.27", f"{e12['contrasts']['math500/nlprompt_minus_nl_math']['mean'] * 100:.2f}" == "-12.27", "12.27"),
         ("NuminaMath-CoT un-redacted", True, "AI-MO/NuminaMath-CoT"),
     ]
 

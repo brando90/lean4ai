@@ -7,7 +7,7 @@
 \subsection{Controlled 2026 fine-tuning on public informalized Lean}
 \label{sec:controlled2026}
 
-\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, and 08a), together with diagnostic and audit analyses (Exp.~02, 06, 07, and the exploratory Exp.~09) on \texttt{Qwen3-4B-Base} with LoRA, using only the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})} and a token-matched natural-language mathematics control (\texttt{AI-MO/NuminaMath-CoT}).
+\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, 08a, 10, 11, and 12), together with diagnostic and audit analyses (Exp.~02, 06, 07, and the exploratory Exp.~09) on \texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} with LoRA, using the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})}, our 167 Mathlib~v4.35.0 round-trip survivors, and token-matched natural-language mathematics controls (\texttt{AI-MO/NuminaMath-CoT}).
 Every run uses seeds 42, 43, and 44 unless noted, greedy decoding, and the same LoRA recipe.
 All accuracies in this subsection are \textbf{benchmark scores} (no Lean check, no differential testing).
 From Exp.~03 onward, evaluation appends the instruction ``Put your final answer within \verb|\boxed{}|.'' and, from Exp.~04 onward, grades with a tuple- and percent-aware grader (v2.1); the instruction removes about half of the answer-format penalty described below.
@@ -40,6 +40,20 @@ Exp.~05 & Lean, syntax-cleaned & 2M & 214 & 47.87 & 85.06 \\
 Exp.~05b & base (boxed, \anon{L40S}{Sherlock L40S}) & 0 & -- & 53.20 & 75.89 \\
 Exp.~05b & Lean, 8M (boxed, \anon{L40S}{Sherlock L40S}) & 8M & -- & 47.67 & 84.69 \\
 Exp.~05b & NL math, 8M (boxed, \anon{L40S}{Sherlock L40S}) & 8M & -- & 63.40 & 83.45 \\
+\midrule
+Exp.~10 & 1M Lean + 1M NL mix, 63 steps & 2M & 63 & 58.07 & 89.06 \\
+Exp.~10 & NL math, 1M, 170 steps & 1M & 170 & 64.07 & 87.41 \\
+Exp.~10 & Lean, 2M ($\text{lr}=5\times 10^{-6}$) & 2M & 124 & 52.07 & 80.87 \\
+Exp.~10 & NL math, 2M ($\text{lr}=5\times 10^{-6}$) & 2M & 124 & 65.67 & 90.35 \\
+\midrule
+Exp.~12 & Wave~2 filtered, NL theorem prompt & 33.3k & 60 & 54.93 & 81.91 \\
+Exp.~12 & Wave~2 filtered, bare-ID prompt & 33.3k & 60 & 44.67 & 83.19 \\
+Exp.~12 & Legacy unfiltered LeanDojo & 33.3k & 60 & 51.00 & 86.88 \\
+Exp.~12 & NL math control & 33.3k & 60 & 67.20 & 89.16 \\
+\midrule
+Exp.~11 & Llama-3.1-8B base (boxed, \anon{L40S}{Sherlock L40S}) & 0 & -- & 7.00 & 20.02 \\
+Exp.~11 & Llama-3.1-8B NL math, 2M (3 seeds) & 2M & 129 & 18.67 & 51.10 \\
+Exp.~11 & Llama-3.1-8B Lean, 2M (2/3 seeds*) & 2M & 129 & 2.40 & 35.78 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -112,7 +126,39 @@ In a blinded audit of 30 surviving statements by two language-model judges (a \t
 At least one judge flagged an error in 7 of 30 survivors (23.3\%, Wilson interval 11.8--40.9\%), and statement-error agreement was degenerate ($\kappa = 0.0$) because one judge flagged 0 of 30 statements whereas the second judge---which had read-only access to local Mathlib definitions---flagged 4 of 30 statements (13.3\%, including 2 stub-free items).
 Round-trip survival is therefore a useful automated statement-fidelity proxy, not an error-free oracle.
 
+\paragraph{Exp.~10: step-matched mixture and $4\times$ lower learning rate.}
+% Provenance: experiments/10_step_matched_mixture_and_lr_sensitivity_start_26Dec2026/results/exp10_summary.json.
+To resolve the Exp.~05 mixture step confound and test learning-rate overfitting, Exp.~10 matched the 1M-Lean + 1M-NL mixture at 63 updates (\texttt{mix\_63steps}) against \texttt{nl\_1M}, pushed \texttt{nl\_1M} to 170 updates (\texttt{nl\_1M\_170steps}) against \texttt{mix\_2M}, and re-ran step-matched 124-update 2M Lean versus NL at $4\times$ lower learning rate ($\text{lr}=5\times 10^{-6}$).
+At 63 matched updates, \texttt{mix\_63steps} scored 58.07\% on MATH-500 versus 68.27\% for \texttt{nl\_1M} ($-10.20$ points, $t = -88.34$, $p = 0.00013$, 95\% CI $[-10.70, -9.70]$), establishing active content harm from mixing unfiltered informalized Lean into natural-language math.
+Conversely, pushing \texttt{nl\_1M} to 170 updates degraded NL itself by $-4.20$ points (to 64.07\%, $p = 0.0261$), narrowing the 170-step-matched \texttt{mix\_2M}-minus-\texttt{nl\_1M\_170steps} contrast to $-2.47$ points ($p = 0.326$).
+At $\text{lr}=5\times 10^{-6}$, Lean still trailed NL by $-13.60$ points on MATH-500 (52.07\% versus 65.67\%, $t = -9.99$, $p = 0.0099$) and $-9.48$ points on GSM8K (80.87\% versus 90.35\%, $p = 0.0010$), ruling out learning-rate overfitting.
+
+\paragraph{Exp.~12: Wave~2 mini-scale four-arm factorial on round-trip-filtered Mathlib~v4.35.0.}
+% Provenance: experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/exp12_summary.json and manifest_exp12.json.
+To directly bridge our round-trip fidelity filter to downstream fine-tuning, Exp.~12 packed all four arms to an exact shared budget of 33,303 unique tokens under the \texttt{Qwen3-4B-Base} tokenizer and trained each for 60 updates across seeds 42--44: (1) our 167 Lean-checked Mathlib~v4.35.0 round-trip survivors with real natural-language theorem statements in the prompt (\texttt{wave2\_filtered\_nlprompt}), (2) the exact same 167 survivors with bare Lean-identifier prompts (\texttt{wave2\_filtered\_idprompt}), (3) a token-matched prefix of legacy unfiltered LeanDojo (\texttt{leandojo\_unfiltered\_54k}), and (4) a token-matched prefix of \texttt{AI-MO/NuminaMath-CoT} (\texttt{nl\_math\_54k}).
+Holding the exact same 167 Lean-checked proofs fixed, replacing bare Lean identifiers with natural-language theorem prompts recovered $+10.27$ points on MATH-500 (54.93\% versus 44.67\%, $t = +8.32$, $p = 0.0142 < 0.0167$ Bonferroni, 95\% CI $[+4.95, +15.58]$), completely eliminating harm below base ($+0.13$ points versus 54.80\%, $p = 0.837$; whereas bare-ID filtered proofs dropped $-10.13$ points, $p = 0.0067$, and legacy unfiltered LeanDojo dropped $-3.80$ points, $p = 0.0488$).
+Filtered NL-prompted Mathlib also showed a suggestive $+3.93$ point edge over legacy unfiltered LeanDojo ($p = 0.0628$, positive in all three seeds).
+Crucially, however, \texttt{wave2\_filtered\_nlprompt} (54.93\%) still trailed token- and step-matched computational NL math (\texttt{nl\_math\_54k}, 67.20\%) by $-12.27$ points ($t = -36.80$, $p = 0.00074$; and $-7.25$ points on GSM8K, $p = 0.0052$, 81.91\% versus 89.16\%).
+Because Exp.~12 uses 33,303 unique tokens cycled over 60 updates, it is a mini-scale mechanistic pilot rather than a 2M--8M token filtered scaling claim; it separates prompt-structure harm (removable by NL theorem prompts) from the deeper task-distribution gap between abstract theorem proving and computational problem solving.
+
+\paragraph{Exp.~11: interim cross-family replication on \texttt{Meta-Llama-3.1-8B}.}
+% Provenance: experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_2seed_summary.json.
+To test whether negative transfer is specific to Qwen3, Exp.~11 replicated our 2M-token step-matched comparison (129 updates) on \texttt{NousResearch/Meta-Llama-3.1-8B} using bf16 LoRA on \anon{L40S GPUs}{Sherlock L40S GPUs}.
+Six of seven cells completed (\texttt{base}, all three \texttt{nl\_2M} seeds 42--44, and \texttt{lean\_2M} seeds 42--43), while the third Lean seed (44) remains queued; we therefore report paired seeds 42--43 as interim descriptive evidence.
+On MATH-500, \texttt{lean\_2M} trailed \texttt{nl\_2M} by $-16.10$ points across seeds 42--43 (2.40\% versus 18.50\% paired mean, $-4.60$ points below base 7.00\%), but left 85.2\% of items without an extractable answer versus 21.4\% for NL, so the format-sufficiency upper bound does not hold on Llama-3.1-8B MATH-500.
+On GSM8K, however, missing answers were near zero (0.2\% versus 0.0--0.1\% for NL), and \texttt{lean\_2M} still trailed \texttt{nl\_2M} by $-14.67$ points across seeds 42--43 (35.78\% versus 50.45\% paired mean; format upper bound holds on both seeds), confirming a substantive generative reasoning deficit on a second model family.
+On format-free 0-shot option log-probability MMLU Math ($n = 470$), \texttt{lean\_2M} slightly exceeded \texttt{nl\_2M} by $+1.49$ points (40.64\% versus 39.15\% paired mean; $+0.85$ points above base 39.79\%).
+Figure~\ref{fig:wave2_and_controls} summarizes Exp.~10, Exp.~12, and interim Exp.~11 side by side.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_wave2_and_controls.pdf}
+\caption{\textbf{Follow-up controls, Wave~2 mini-scale filtered factorial, and cross-family replication (benchmark score, no Lean check, no DT).} \textbf{(a)} Exp.~10 (\texttt{Qwen3-4B-Base}, 3 seeds): step-matching at 63 updates yields $-10.20$ pp active content harm, and $4\times$ lower learning rate ($5\times 10^{-6}$) preserves a $-13.60$ pp deficit.
+\textbf{(b)} Exp.~12 (33,303 exact tokens, 60 updates, 3 seeds): NL theorem prompts recover $+10.27$ pp over bare Lean IDs ($p = 0.0142$) and eliminate harm below base, yet filtered modern proofs still trail computational NL math by $-12.27$ pp ($p = 0.00074$).
+\textbf{(c)} Exp.~11 (\texttt{Meta-Llama-3.1-8B}, 129 matched steps; *interim 2/3 Lean seeds completed, seed 44 queued): negative transfer replicates on MATH-500 ($-16.10$ pp, 85.2\% no-answer) and GSM8K ($-14.67$ pp, 0.2\% no-answer), while 0-shot MMLU Math is $+1.49$ pp.}
+\label{fig:wave2_and_controls}
+\end{figure}
+
 \paragraph{Scope of the controlled results.}
-All controlled 2026 fine-tuning used one base model, Qwen3-4B-Base, and one public informalized Lean corpus that was not filtered by the round-trip check.
-A second-model-family replication (\texttt{Meta-Llama-3.1-8B}, step-matched, three seeds) is scripted but had not run when this draft was written because no suitable GPU was free.
-No fine-tuning arm has yet been trained on round-trip-filtered informalizations.
+Across Exp.~01--12, we test two base model families (\texttt{Qwen3-4B-Base} in full 3-seed runs and \texttt{Meta-Llama-3.1-8B} in an interim 2/3-Lean-seed replication), four learning-rate/step/cleaning/mixture controls, and a mini-scale 33,303-token Wave~2 factorial on round-trip-filtered Mathlib~v4.35.0 pairs.
+Scaling the round-trip fidelity filter to 2M--8M unique tokens and completing the third \texttt{Meta-Llama-3.1-8B} Lean seed remain open work.
