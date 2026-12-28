@@ -1,0 +1,27 @@
+%% title: Exp 08a: 124-Step-Matched Pure Lean Control (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 03:09
+%% experiment: 08_step_matched_and_llama3_replication_start_26Dec2026
+%% headline: Step confound ruled out: lean 124steps trails nl 2M by -16.00 pp on MATH-500 (t=-69.28, p=0.00021).
+
+\subsection*{Bottom line}
+Capping \texttt{lean\_2M} training at 124 optimizer updates to match \texttt{nl\_2M} exactly (consuming 3,968 of 6,750 rows on \texttt{Qwen/Qwen3-4B-Base}, seeds 42--44, benchmark score, no DT) yielded 48.00\% on MATH-500 ($-16.00$ pp vs.\ \texttt{nl\_2M}, $t=-69.28$, $\text{df}=2$, $p=0.00021$; $-6.80$ pp vs.\ base, $p=0.00029$; $-0.60$ pp vs.\ uncapped \texttt{lean\_2M}, $p=0.095$). Optimizer-update mismatch is ruled out as the cause of pure-Lean harm.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Arm (3 seeds) & Steps & MATH-500 (\%) & GSM8K (\%) & MMLU Math (\%) \\ \midrule
+\texttt{lean\_124steps} & 124 & 48.00 & 85.75 & 52.98 \\
+\texttt{nl\_2M} (Exp.~04 ref) & 124 & 64.00 & 87.64 & 54.96 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Step-capping trades exact step parity for consuming a prefix ($\approx$1.18M tokens) of the 2M Lean file.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Source: \texttt{experiments/08\_step\_matched\_and\_llama3\_replication\_start\_26Dec2026/results.md}.
+\end{itemize}

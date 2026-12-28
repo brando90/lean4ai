@@ -1,0 +1,28 @@
+%% title: Exp 04 and Exp 07: Format-Controlled 2M 3-Seed Replication and Mechanism Diagnostics (12-14-2026)
+%% result-date: 12-14-2026
+%% result-time: 04:31
+%% experiment: 04_h1_format_controlled_seed_replication_start_13Dec2026
+%% headline: H1 refuted (harm): Lean 2M trails NL 2M by -15.40 pp on MATH-500 (p=0.00039, format UB holds 3/3 seeds).
+
+\subsection*{Bottom line}
+Under the instructed-boxed prompt and frozen tuple/percent-aware grader v2.1 across seeds 42--44 (\texttt{Qwen/Qwen3-4B-Base}, 2M tokens, benchmark score, no DT), \texttt{lean\_2M} scored 48.60\% versus 64.00\% for \texttt{nl\_2M} on MATH-500 ($-15.40$ pp, 95\% CI $[-16.7, -14.1]$, $t=-50.41$, $\text{df}=2$, $p=0.00039$) and $-6.20$ pp below base (54.80\%, $p=0.00035$). The format-sufficiency upper bound holds on 3/3 seeds ($0.610\text{--}0.620 < 0.636\text{--}0.642$). Exp.~07 diagnostics show \texttt{lean\_2M} loses on 7/7 MATH-500 subjects, forgets 73.3 base-correct items/seed (75.5\% extractable wrong boxed answers), and shortens outputs by $-13.6\%$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Arm (Exp.~04, 2M, boxed, grader v2.1) & Steps & MATH-500 (\%) & GSM8K (\%) & MMLU Math (\%) \\ \midrule
+\texttt{base} (1 run) & -- & 54.80 & 75.28 & 54.26 \\
+\texttt{lean\_2M} (3 seeds) & 211 & 48.60 & 85.70 & 53.97 \\
+\texttt{nl\_2M} (3 seeds) & 124 & 64.00 & 87.64 & 54.96 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Arms differ in optimizer updates (211 vs.\ 124); resolved by Exp.~08a. Seeds 43--44 ran on a different GPU model from seed 42.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Model: \texttt{Qwen/Qwen3-4B-Base}; grader v2.1; \texttt{experiments/04\_h1\_format\_controlled\_seed\_replication\_start\_13Dec2026/results.md} and \texttt{07\_.../results.md}.
+\end{itemize}

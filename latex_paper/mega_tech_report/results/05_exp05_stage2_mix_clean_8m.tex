@@ -1,0 +1,31 @@
+%% title: Exp 05 and Exp 05b: Stage-2 Mixture, Syntax Cleaning, MMLU Math, and 8M Instructed Eval (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 22:46
+%% experiment: 05_stage2_mixture_clean_and_mmlu_start_25Dec2026
+%% headline: 8M instructed reproduces -15.73 pp MATH-500 deficit (p=0.0014); syntax cleaning fails (-16.13 pp); mix 2M vs nl 1M = -6.67 pp (p=0.0321).
+
+\subsection*{Bottom line}
+Re-evaluating the Exp.~01 8M adapters under instructed-boxed grading on Sherlock L40S (Exp.~05b, descriptive) reproduced the MATH-500 deficit at 8M scale ($-15.73$ pp, $p=0.0014$, format UB holds 3/3 seeds; MMLU Math $-1.21$ pp vs.\ NL and $-2.27$ pp vs.\ base, $p=0.0181$). At 2M scale (Exp.~05), syntax-cleaned Lean (\texttt{lean\_clean\_2M}) still lost $-16.13$ pp ($p=0.0102$), and the 1M-Lean + 1M-NL mixture (\texttt{mix\_2M}) trailed \texttt{nl\_1M} by $-6.67$ pp ($p=0.0321$, inconclusive at 0.025, not step-matched: 170 vs.\ 63 steps).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Arm (3-seed mean, benchmark score, no DT) & Steps & MATH-500 (\%) & GSM8K (\%) & MMLU Math (\%) \\ \midrule
+Exp.~05 \texttt{nl\_1M} & 63 & 68.27 & 89.79 & 55.32 \\
+Exp.~05 \texttt{mix\_2M} (1M Lean + 1M NL) & 170 & 61.60 & 88.12 & 54.75 \\
+Exp.~05 \texttt{lean\_clean\_2M} & 214 & 47.87 & 85.06 & 53.19 \\
+Exp.~05b \texttt{base} (L40S, 1 run) & -- & 53.20 & 75.89 & 54.68 \\
+Exp.~05b \texttt{lean\_unfiltered} (8M, L40S) & -- & 47.67 & 84.69 & 52.41 \\
+Exp.~05b \texttt{nl\_math\_control} (8M, L40S) & -- & 63.40 & 83.45 & 53.62 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Exp.~05 mixture vs.\ \texttt{nl\_1M} differed in steps (170 vs.\ 63); decomposed in Exp.~10 and Exp.~13.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Source: \texttt{experiments/05\_stage2\_mixture\_clean\_and\_mmlu\_start\_25Dec2026/results.md} and \texttt{09\_.../results.md}.
+\end{itemize}

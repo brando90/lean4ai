@@ -1,0 +1,29 @@
+%% title: Exp 01--03: 8M Controlled Qwen3-4B-Base SFT and Format/Data Diagnosis (12-01-2026)
+%% result-date: 12-01-2026
+%% result-time: 20:18
+%% experiment: 01_controlled_informalized_lean_sft_qwen3_start_29Nov2026
+%% headline: Unfiltered Lean 8M trails NL control by -36.20 pp on MATH-500 (p=0.00027); boxed prompt recovers 55.2 pct (Exp 03).
+
+\subsection*{Bottom line}
+At 8M tokens under the original evaluation prompt on \texttt{Qwen/Qwen3-4B-Base} (LoRA $r=16$, $\alpha=32$, $\text{lr}=2\times 10^{-5}$, seeds 42--44, benchmark score, no Lean check, no DT), unfiltered informalized Lean (\texttt{AI4M/leandojo-informalized}) scored 27.47\% versus 63.67\% for token-matched \texttt{AI-MO/NuminaMath-CoT} on MATH-500 ($n=500$, $-36.20$ pp, $p=0.00027$) and 78.06\% versus 88.75\% on GSM8K ($n=1{,}319$, $-10.69$ pp, $p=0.0071$). Diagnostics (Exp.~02--03) found 46.6\% vs.\ 5.3\% unextracted MATH-500 answers and 100\% bare-identifier Lean prompts; adding the boxed-answer instruction recovered 55.2\% of the gap on 2M seed 42 ($-33.0 \to -14.8$ pp).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Arm (Exp.~01, 8M, orig.\ prompt) & MATH-500 (\%) & GSM8K (\%) & MATH-500 Unextracted & Verdict \\ \midrule
+\texttt{base} (1 run) & 33.60 & 80.52 & -- & Baseline \\
+\texttt{lean\_unfiltered} (3 seeds) & 27.47 & 78.06 & 46.6\% & H1 not supported \\
+\texttt{nl\_math\_control} (3 seeds) & 63.67 & 88.75 & 5.3\% & Control \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Original evaluation prompt suffered severe answer-extraction mismatch; resolved in Exp.~04.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Model: \texttt{Qwen/Qwen3-4B-Base}; LoRA $r=16, \alpha=32$; greedy decoding.
+  \item Source: \texttt{experiments/01\_controlled\_informalized\_lean\_sft\_qwen3\_start\_29Nov2026/results.md}, \texttt{02\_...}, \texttt{03\_...}.
+\end{itemize}

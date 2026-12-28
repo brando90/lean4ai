@@ -28,7 +28,7 @@ def main() -> None:
     e06_j = load_json("experiments/06_roundtrip_filter_stub_and_survivor_audit_start_25Dec2026/results/survivor_audit_summary.json")
     e08a = load_json("experiments/08_step_matched_and_llama3_replication_start_26Dec2026/results/exp08a_summary.json")
     e10 = load_json("experiments/10_step_matched_mixture_and_lr_sensitivity_start_26Dec2026/results/exp10_summary.json")
-    e11 = load_json("experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_2seed_summary.json")
+    e11 = load_json("experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_summary.json")
     e12 = load_json("experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/exp12_summary.json")
     e12_m = load_json("experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/manifest_exp12.json")
 
@@ -47,8 +47,10 @@ def main() -> None:
         ("Exp 10 mix_63steps - nl_1M -10.20", f"{e10['contrasts']['math500/mix_63steps_minus_nl_1M']['mean'] * 100:.2f}" == "-10.20", "10.20"),
         ("Exp 10 lr=5e-6 MATH-500 -13.60", f"{e10['contrasts']['math500/lean_2M_lr5e6_minus_nl_2M_lr5e6']['mean'] * 100:.2f}" == "-13.60", "13.60"),
         ("Exp 10 nl_1M_170steps - nl_1M -4.20", f"{e10['contrasts']['math500/nl_1M_170steps_minus_nl_1M']['mean'] * 100:.2f}" == "-4.20", "4.20"),
-        ("Exp 11 Llama-3.1-8B MATH-500 -16.10", f"{e11['paired_2seed_contrasts']['math500/lean_minus_nl_s42_43']['mean'] * 100:.2f}" == "-16.10", "16.10"),
-        ("Exp 11 Llama-3.1-8B GSM8K -14.67", f"{e11['paired_2seed_contrasts']['gsm8k/lean_minus_nl_s42_43']['mean'] * 100:.2f}" == "-14.67", "14.67"),
+        ("Exp 11 Llama-3.1-8B 3-seed MATH-500 -16.40", f"{e11['primary']['math500']['mean'] * 100:.2f}" == "-16.40", "16.40"),
+        ("Exp 11 Llama-3.1-8B 3-seed MATH-500 p=0.00064", f"{e11['primary']['math500']['p_two_sided']:.5f}" == "0.00064", "0.00064"),
+        ("Exp 11 Llama-3.1-8B 3-seed GSM8K -15.34", f"{e11['primary']['gsm8k']['mean'] * 100:.2f}" == "-15.34", "15.34"),
+        ("Exp 11 Llama-3.1-8B 3-seed GSM8K p=0.00236", f"{e11['primary']['gsm8k']['p_two_sided']:.5f}" == "0.00236", "0.00236"),
         ("Exp 12 exact budget 33,303 tokens", e12_m["shared_token_budget"] == 33303, "33,303"),
         ("Exp 12 prompt recovery +10.27", f"{e12['contrasts']['math500/nlprompt_minus_idprompt']['mean'] * 100:.2f}" == "10.27", "10.27"),
         ("Exp 12 filtered vs NL -12.27", f"{e12['contrasts']['math500/nlprompt_minus_nl_math']['mean'] * 100:.2f}" == "-12.27", "12.27"),
@@ -64,20 +66,23 @@ def main() -> None:
         else:
             print(f"OK  {name}")
 
-    stale_re = re.compile(r"instructed re-evaluation of the Exp\.~01 8M models has no results|no 8M format-controlled result|83\.44|but not a round-trip-filtered Lean arm|Holding the exact same 167 Lean-checked proofs fixed", re.I)
+    stale_re = re.compile(r"instructed re-evaluation of the Exp\.~01 8M models has no results|no 8M format-controlled result|83\.44|but not a round-trip-filtered Lean arm|Holding the exact same 167 Lean-checked proofs fixed|third seed queued|2/3 seeds\*|seed 44 remains queued", re.I)
     if stale_re.search(tex):
         failed.append("Stale claim or 83.44 rounding bug found in TeX!")
 
     pdf = PAPER / "00_main_tmlr_2026.pdf"
     if pdf.exists():
         txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
-        body_only = txt.split("\nReferences\n", 1)[0]
-        leak_re = re.compile(r"soonho|zhizhen|rotella|stanford|amazon|\baws\b|ai4m|udaca|brando90|sanmi|cs ?197|github\.com|sherlock|mercury2|skampere", re.I)
-        m = leak_re.search(body_only)
+        # Scan both main body (before References) AND Appendix (after References), excluding only bib entries
+        before_refs, _, after_refs = txt.partition("\nReferences\n")
+        appendix_part = after_refs.split("\nA\n", 1)[1] if "\nA\n" in after_refs else (after_refs.split("\nAppendix", 1)[1] if "\nAppendix" in after_refs else "")
+        scan_text = before_refs + "\n" + appendix_part
+        leak_re = re.compile(r"soonho|zhizhen|rotella|stanford|amazon|\baws\b|ai4m|udaca|brando|miranda|sanmi|leonardo de moura|cs ?197|github\.com|sherlock|mercury2|skampere|11-01-2026", re.I)
+        m = leak_re.search(scan_text)
         if m:
             failed.append(f"Double-blind leak in 00_main_tmlr_2026.pdf: '{m.group(0)}'")
         else:
-            print("OK  00_main_tmlr_2026.pdf double-blind scan (0 leaks)")
+            print("OK  00_main_tmlr_2026.pdf double-blind scan (body + appendix, 0 leaks)")
 
     if failed:
         for f in failed:

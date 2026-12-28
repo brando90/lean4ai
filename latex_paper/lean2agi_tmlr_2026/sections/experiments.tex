@@ -65,7 +65,7 @@ An unrelated collaborator QLoRA pair in private internship logs used a different
 % Provenance: experiments/RESULTS.md and experiments/qwen3_repro_2026_11_01/README.md.
 Table~\ref{tab:qwen3} reports unbiased pass@$k$ compile rates for three Qwen3-Base models evaluated on all 183 test tasks of ProofNet-v3 (\anon{public Lean~4 split}{\path{UDACA/proofnet-v3-lean4}}, $N=100$ samples per task, temperature $0.7$, top-$p$ $0.95$, top-$k$ $50$, max 512 new tokens, Lean~4.15 plus Mathlib, no DT).
 \anon{All 183 gold statements compile under the same checker.}{All 183 gold statements compile under the same checker (runner at \path{experiments/qwen3_repro_2026_11_01/}).} These numbers measure compile pass@$k$ only and must not be cited as natural-language mathematics gains or semantic translation accuracy.
-An earlier morning batch from 11-01-2026 was retracted after discovering a batched line-attribution bug (Appendix~\ref{sec:appendix_repro}).
+\anon{An earlier compile batch}{An earlier morning batch from 11-01-2026} was retracted after discovering a batched line-attribution bug (Appendix~\ref{sec:appendix_repro}).
 
 \begin{table}[t]
 \centering

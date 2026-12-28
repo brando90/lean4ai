@@ -1,0 +1,26 @@
+{
+  "arms": {
+    "nl_373k_1epoch": {
+      "md5": "d6a97f1b1adf7de2d069bd999e18f0a8",
+      "response_tokens": 303877,
+      "rows": 770,
+      "sha256": "28d23396ac54ff535728d399cfa3acd920c74ca09e849aaab336b7c5672b9ef6",
+      "total_tokens": 372643
+    },
+    "wave2_all167_idprompt": {
+      "md5": "f89a23f2188cf8a8cd7930480a25cdc7",
+      "response_tokens": 30215,
+      "rows": 167,
+      "sha256": "460bef37d792a835a5ecde443ca6885974193af4cf6f355efe46e90f500fa74c",
+      "total_tokens": 33189
+    },
+    "wave2_all167_nlprompt": {
+      "md5": "ff03af699d9823468ce6898281142ae3",
+      "response_tokens": 30215,
+      "rows": 167,
+      "sha256": "977d3dce385385abe736dc7d425aab028ee4edad6c652d207729657b6ac69403",
+      "total_tokens": 71941
+    }
+  },
+  "label": "Exp 13 unconfounded Wave 2 (all 167 exact response match) + Exp 10 nl_373k manifest (not a benchmark score)"
+}

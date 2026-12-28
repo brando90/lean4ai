@@ -24,9 +24,9 @@ Course Llama~3~8B QLoRA pilot & Benchmark score (prelim.) & MATH / MMLU subset &
 \end{tabular}
 \end{table}
 
-\subsection{Retracted Qwen3-Base batched compile batch (11-01-2026)}
+\subsection{\anon{Retracted Qwen3-Base batched compile batch}{Retracted Qwen3-Base batched compile batch (11-01-2026)}}
 
-An initial morning batch of the Qwen3-Base ProofNet-v3 compile run on 11-01-2026 was retracted after discovering three bugs in the batched Lean checker: (1) shared file headers were counted as one line, misattributing syntax errors to subsequent candidates; (2) duplicate theorem names collided across candidates; and (3) unclosed block comments swallowed downstream candidates.
+\anon{An initial compile batch of the Qwen3-Base ProofNet-v3 run}{An initial morning batch of the Qwen3-Base ProofNet-v3 compile run on 11-01-2026} was retracted after discovering three bugs in the batched Lean checker: (1) shared file headers were counted as one line, misattributing syntax errors to subsequent candidates; (2) duplicate theorem names collided across candidates; and (3) unclosed block comments swallowed downstream candidates.
 After fixing the line-offset accounting, isolating candidates into per-candidate namespaces, and adding \texttt{\#print} sentinel checks, individual one-by-one Lean re-checks matched the batched checker on every audited sample (Qwen3-1.7B-Base: 48/48; Qwen3-4B-Base: 48/48; Qwen3-8B-Base: 78/78).
 Table~\ref{tab:qwen3} reports only the corrected measurements.
 

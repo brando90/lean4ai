@@ -1,0 +1,29 @@
+%% title: Exp 10: Step-Matched Mixture and 4x Lower Learning-Rate Sensitivity (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 13:15
+%% experiment: 10_step_matched_mixture_and_lr_sensitivity_start_26Dec2026
+%% headline: LR=5e-6 preserves -13.60 pp MATH-500 deficit (p=0.0099); mix 63steps vs nl 1M = -10.20 pp (p=0.00013, NL-dosage dilution).
+
+\subsection*{Bottom line}
+On \texttt{Qwen/Qwen3-4B-Base} (3 seeds, benchmark score, no DT), lowering the learning rate $4\times$ to $5\times 10^{-6}$ at 124 matched steps preserved a $-13.60$ pp MATH-500 deficit (52.07\% vs.\ 65.67\%, $t=-9.99$, $p=0.00987$) and $-9.48$ pp GSM8K deficit ($p=0.00102$), ruling out LR overfitting. Step-matching the 50/50 mixture at 63 updates (\texttt{mix\_63steps}) yielded $-10.20$ pp vs.\ \texttt{nl\_1M} ($p=0.00013$), establishing NL-dosage substitution/dilution harm (since 63 steps consumes $\approx$373k NL + $\approx$373k Lean tokens vs.\ 1M NL); pushing \texttt{nl\_1M} to 170 steps degraded NL by $-4.20$ pp ($p=0.0261$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Arm (Exp.~10, 3 seeds) & Steps & LR & MATH-500 (\%) & GSM8K (\%) & MMLU Math (\%) \\ \midrule
+\texttt{mix\_63steps} & 63 & $2\times 10^{-5}$ & 58.07 & 89.06 & 54.40 \\
+\texttt{nl\_1M\_170steps} & 170 & $2\times 10^{-5}$ & 64.07 & 87.41 & 55.32 \\
+\texttt{lean\_2M\_lr5e6} & 124 & $5\times 10^{-6}$ & 52.07 & 80.87 & 54.26 \\
+\texttt{nl\_2M\_lr5e6} & 124 & $5\times 10^{-6}$ & 65.67 & 90.35 & 55.11 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item \texttt{mix\_63steps} vs.\ \texttt{nl\_1M} reduces NL dosage ($\approx$373k vs.\ 1M); Exp.~13 (\texttt{nl\_373k\_1epoch}) tests pure additive harm at fixed NL dosage.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Source: \texttt{experiments/10\_step\_matched\_mixture\_and\_lr\_sensitivity\_start\_26Dec2026/results.md}.
+\end{itemize}

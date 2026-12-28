@@ -1,0 +1,29 @@
+%% title: Exp 12: Wave 2 Mini-Scale 4-Arm Controlled Factorial on Mathlib v4.35.0 Survivors (12-27-2026)
+%% result-date: 12-27-2026
+%% result-time: 01:10
+%% experiment: 12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026
+%% headline: Filtered NL prompt (72 rows) scores +10.27 pp over bare-ID (167 rows, confounded) and neutral vs base (+0.13 pp), but trails NL math -12.27 pp (p=0.00074).
+
+\subsection*{Bottom line}
+At an exact shared total budget of 33,303 tokens and 60 updates on \texttt{Qwen/Qwen3-4B-Base} (3 seeds, benchmark score, no DT), \texttt{wave2\_filtered\_nlprompt} (72 rows) scored 54.93\% on MATH-500 versus 44.67\% for \texttt{wave2\_filtered\_idprompt} (167 rows; $+10.27$ pp, $p=0.0142$, confounded by row truncation, response-only loss masking, and extraction rate) with no significant harm below base ($+0.13$ pp, CI $[-2.32, +2.58]$), yet still trailed matched computational NL math (\texttt{nl\_math\_54k}, 67.20\%) by $-12.27$ pp ($t=-36.80$, $p=0.00074$, format UB holds 3/3 seeds).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Arm (Exp.~12, 33,303 total tok, 60 steps) & Rows & MATH-500 (\%) & GSM8K (\%) & MMLU Math (\%) \\ \midrule
+\texttt{wave2\_filtered\_nlprompt} & 72 & 54.93 & 81.91 & 53.19 \\
+\texttt{wave2\_filtered\_idprompt} & 167 & 44.67 & 83.19 & 53.48 \\
+\texttt{leandojo\_unfiltered\_54k} & 120 & 51.00 & 86.88 & 53.97 \\
+\texttt{nl\_math\_54k} & 70 & 67.20 & 89.16 & 55.74 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Mini-scale pilot (33.3k unique total tokens); total-token matching truncated \texttt{nlprompt} to 72 rows vs.\ 167 in \texttt{idprompt}. Being resolved cleanly by Exp.~13 (exact 167/167 survivors, exact 30,215 response tokens).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Source: \texttt{experiments/12\_wave2\_pilot\_filtered\_vs\_unfiltered\_sft\_start\_26Dec2026/results.md}.
+\end{itemize}

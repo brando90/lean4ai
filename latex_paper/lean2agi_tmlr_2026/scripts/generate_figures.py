@@ -1,6 +1,6 @@
 """Generate publication-quality PDF figures for latex_paper/lean2agi_tmlr_2026/.
 
-Reads ALL plotted values directly from committed Exp 01-09 JSON artifacts (zero hardcoded drift).
+Reads ALL plotted values directly from committed Exp 01-12 JSON artifacts (zero hardcoded drift).
 """
 
 from __future__ import annotations
@@ -160,11 +160,10 @@ def make_fig_wave2_and_controls() -> None:
     e04 = load_json("experiments/04_h1_format_controlled_seed_replication_start_13Dec2026/results/exp04_summary.json")["v2"]
     e05 = load_json("experiments/05_stage2_mixture_clean_and_mmlu_start_25Dec2026/results/exp05_summary.json")
     e10 = load_json("experiments/10_step_matched_mixture_and_lr_sensitivity_start_26Dec2026/results/exp10_summary.json")
-    e11 = load_json("experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_2seed_summary.json")
+    e11 = load_json("experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_summary.json")
     e12 = load_json("experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/exp12_summary.json")
 
     seeds3 = (42, 43, 44)
-    seeds2 = (42, 43)
 
     def m_sd(vals: list[float]) -> tuple[float, float]:
         return statistics.mean(vals) * 100.0, (statistics.stdev(vals) * 100.0 if len(vals) > 1 else 0.0)
@@ -221,24 +220,24 @@ def make_fig_wave2_and_controls() -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    # Panel (c): Exp 11 Meta-Llama-3.1-8B interim cross-family replication (paired seeds 42, 43)
-    benches = ["MATH-500\n(Lean 85% no-ans)", "GSM8K\n(Lean 0.2% no-ans)", "MMLU Math\n(0-shot logp)"]
+    # Panel (c): Exp 11 Meta-Llama-3.1-8B complete 3-seed cross-family replication (seeds 42, 43, 44)
+    benches = ["MATH-500\n(Lean 86% no-ans)", "GSM8K\n(Lean 0.15% no-ans)", "MMLU Math\n(0-shot logp)"]
     base_l = [e11["cells"]["base/math500"]["acc"] * 100.0, e11["cells"]["base/gsm8k"]["acc"] * 100.0, e11["mmlu"]["cells"]["base"]["pooled"] * 100.0]
     nl_m, nl_sd = zip(
-        m_sd([e11["cells"][f"nl_2M/seed_{s}/math500"]["acc"] for s in seeds2]),
-        m_sd([e11["cells"][f"nl_2M/seed_{s}/gsm8k"]["acc"] for s in seeds2]),
-        m_sd([e11["mmlu"]["cells"][f"nl_2M/seed_{s}"]["pooled"] for s in seeds2]),
+        m_sd([e11["cells"][f"nl_2M/seed_{s}/math500"]["acc"] for s in seeds3]),
+        m_sd([e11["cells"][f"nl_2M/seed_{s}/gsm8k"]["acc"] for s in seeds3]),
+        m_sd([e11["mmlu"]["cells"][f"nl_2M/seed_{s}"]["pooled"] for s in seeds3]),
     )
     lean_m, lean_sd = zip(
-        m_sd([e11["cells"][f"lean_2M/seed_{s}/math500"]["acc"] for s in seeds2]),
-        m_sd([e11["cells"][f"lean_2M/seed_{s}/gsm8k"]["acc"] for s in seeds2]),
-        m_sd([e11["mmlu"]["cells"][f"lean_2M/seed_{s}"]["pooled"] for s in seeds2]),
+        m_sd([e11["cells"][f"lean_2M/seed_{s}/math500"]["acc"] for s in seeds3]),
+        m_sd([e11["cells"][f"lean_2M/seed_{s}/gsm8k"]["acc"] for s in seeds3]),
+        m_sd([e11["mmlu"]["cells"][f"lean_2M/seed_{s}"]["pooled"] for s in seeds3]),
     )
     x3 = np.arange(len(benches))
     w = 0.26
     r1 = ax3.bar(x3 - w, base_l, width=w, label="Base (1 run)", color="#6B7280", alpha=0.88, edgecolor="#111827", linewidth=0.5)
-    r2 = ax3.bar(x3, nl_m, yerr=nl_sd, capsize=2.0, width=w, label="NL 2M (s42-43*)", color="#2563EB", alpha=0.88, edgecolor="#111827", linewidth=0.5)
-    r3 = ax3.bar(x3 + w, lean_m, yerr=lean_sd, capsize=2.0, width=w, label="Lean 2M (s42-43*)", color="#DC2626", alpha=0.88, edgecolor="#111827", linewidth=0.5)
+    r2 = ax3.bar(x3, nl_m, yerr=nl_sd, capsize=2.0, width=w, label="NL 2M (3 seeds)", color="#2563EB", alpha=0.88, edgecolor="#111827", linewidth=0.5)
+    r3 = ax3.bar(x3 + w, lean_m, yerr=lean_sd, capsize=2.0, width=w, label="Lean 2M (3 seeds)", color="#DC2626", alpha=0.88, edgecolor="#111827", linewidth=0.5)
     for bars, sds in ((r1, [0.0, 0.0, 0.0]), (r2, nl_sd), (r3, lean_sd)):
         for bar, sd in zip(bars, sds):
             h = bar.get_height()
@@ -247,7 +246,7 @@ def make_fig_wave2_and_controls() -> None:
     ax3.set_xticklabels(benches, fontsize=7.2)
     ax3.set_ylim(0, 60)
     ax3.set_ylabel("Benchmark score (%)", fontsize=8.5)
-    ax3.set_title("(c) Exp 11: Llama-3.1-8B (129st, interim*)", fontsize=9.0, fontweight="bold")
+    ax3.set_title("(c) Exp 11: Llama-3.1-8B (129st, 3 seeds)", fontsize=9.0, fontweight="bold")
     ax3.legend(fontsize=6.8, loc="upper left")
     ax3.grid(axis="y", linestyle="--", alpha=0.35)
     ax3.spines["top"].set_visible(False)

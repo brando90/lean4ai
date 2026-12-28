@@ -1,0 +1,28 @@
+%% title: Exp 11: Complete 3-Seed Cross-Family Replication on Meta-Llama-3.1-8B (12-28-2026)
+%% result-date: 12-28-2026
+%% result-time: 13:12
+%% experiment: 11_cross_family_llama3_replication_start_26Dec2026
+%% headline: H1 refuted on Llama-3.1-8B (7/7 cells): MATH-500 -16.40 pp (p=0.00064, 86 pct no-ans); substantive GSM8K -15.34 pp (p=0.00236, 0.15 pct no-ans).
+
+\subsection*{Bottom line}
+Across all 7 completed cells on Sherlock L40S (\texttt{NousResearch/Meta-Llama-3.1-8B}, bf16 LoRA, 129 matched steps, seeds 42--44, grader v2.1, benchmark score, no DT; Jobs 57175952 + 57227605, 0 recompute mismatches), unfiltered informalized Lean met the preregistered refutation criterion (\texttt{refuted (harm)}): MATH-500 \texttt{lean\_2M} trailed \texttt{nl\_2M} by $-16.40$ pp ($t=-39.39$, $\text{df}=2$, $p=0.00064$, 95\% CI $[-18.19, -14.61]$, confounded by 86.0\% no-answer), and \textbf{GSM8K trailed by $-15.34$ pp ($t=-20.57$, $p=0.00236$, 95\% CI $[-18.55, -12.13]$, 0.15\% no-answer, format UB holds 3/3 seeds)} despite gaining $+15.74$ pp above base. Format-free 0-shot MMLU Math showed no significant difference ($+1.42$ pp, $p=0.104$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Arm (Exp.~11, Llama-3.1-8B, 129 steps) & MATH-500 (\%) & MATH No-Ans & GSM8K (\%) & GSM No-Ans & MMLU Math (\%) \\ \midrule
+\texttt{base} (1 run) & 7.00 & 61.4\% & 20.02 & 0.2\% & 39.79 \\
+\texttt{nl\_2M} (3 seeds) & 18.67 & 21.0\% & 51.10 & 0.03\% & 38.87 \\
+\texttt{lean\_2M} (3 seeds) & 2.27 & 86.0\% & 35.76 & 0.15\% & 40.28 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Llama-3.1-8B MATH-500 suffers severe extraction failure (86.0\% unanswered); substantive cross-family proof rests on GSM8K (0.15\% unanswered, format UB holds 3/3 seeds). Step cap consumes $\approx$1.23M of 2.00M Lean tokens.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Model: \texttt{NousResearch/Meta-Llama-3.1-8B}; Sherlock L40S Jobs 57175952 \& 57227605; \texttt{experiments/11\_cross\_family\_llama3\_replication\_start\_26Dec2026/results.md}.
+\end{itemize}

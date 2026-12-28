@@ -1,0 +1,29 @@
+%% title: Exp 06 and Modern Pilot: Mathlib v4.35.0 Round-Trip Filter and Dual-Model Survivor Audit (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 23:09
+%% experiment: 06_roundtrip_filter_stub_and_survivor_audit_start_25Dec2026
+%% headline: 167/200 (83.5 pct, Wilson 77.7--88.0 pct) survive Lean round trip; blinded dual-LLM audit flags 4/30 (13.3 pct) consensus errors (kappa=0.67).
+
+\subsection*{Bottom line}
+On 200 modern Mathlib~v4.35.0 declarations unseen in the 2023 LeanDojo dump (Lean-checked, no DT), 167/200 (83.5\%, 95\% Wilson CI 77.7--88.0\%) survived blind re-formalization and Lean equivalence verification (116 Tier~1 definitional equality, 51 Tier~2 tactic equivalence). Exp.~06 showed truncated definition stubs (93/200) did not significantly explain survival (86.0\% vs.\ 81.3\%, Fisher $p=0.446$). In a blinded dual-LLM audit of 30 stratified survivors (reading, \texttt{gpt-6.3-astra} + \texttt{gemini-4-carbon-high}, 90.0\% agreement, $\kappa=0.67$), both judges flagged 4/30 (13.3\%, all stub-exposed; union 7/30 = 23.3\%).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r@{}}
+\toprule
+Metric (Mathlib v4.35.0 pilot \& Exp.~06) & Value & Evidence label \\ \midrule
+Round-trip survival ($n=200$) & 167/200 (83.5\% [77.7, 88.0]) & Lean-checked (no DT) \\
+Stub-exposed vs.\ stub-free survival & 80/93 (86.0\%) vs.\ 87/107 (81.3\%), $p=0.446$ & Lean-checked (no DT) \\
+Blinded dual-LLM consensus error ($n=30$) & 4/30 (13.3\% [5.3, 29.7]), $\kappa=0.67$ & Reading (LLM judges) \\
+Blinded dual-LLM union error ($n=30$) & 7/30 (23.3\% [11.8, 40.9]) & Reading (LLM judges) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item No human mathematician audit yet; statement-error $\kappa=0.0$ (one judge flagged 0/30 statements vs.\ 4/30 for the judge with local Mathlib read access).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Source: \texttt{experiments/lean\_to\_nl\_modern\_pilot\_2026/file\_context\_roundtrip/README.md} and \texttt{experiments/06\_roundtrip\_filter\_stub\_and\_survivor\_audit\_start\_25Dec2026/results.md}.
+\end{itemize}
