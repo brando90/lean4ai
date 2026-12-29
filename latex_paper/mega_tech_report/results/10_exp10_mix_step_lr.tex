@@ -20,7 +20,7 @@ Arm (Exp.~10, 3 seeds) & Steps & LR & MATH-500 (\%) & GSM8K (\%) & MMLU Math (\%
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item \texttt{mix\_63steps} vs.\ \texttt{nl\_1M} reduces NL dosage ($\approx$373k vs.\ 1M); Exp.~13 (\texttt{nl\_373k\_1epoch}) tests pure additive harm at fixed NL dosage.
+  \item \texttt{mix\_63steps} vs.\ \texttt{nl\_1M} reduces NL dosage ($\approx$373k vs.\ 1M); Exp.~13 (\texttt{nl\_373k\_1epoch}) tests adding $\approx$373k Lean tokens and 38 updates at approximately fixed NL dosage (without a neutral-filler step control).
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}

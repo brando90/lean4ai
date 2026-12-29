@@ -19,10 +19,10 @@ Arm (Exp.~11, Llama-3.1-8B, 129 steps) & MATH-500 (\%) & MATH No-Ans & GSM8K (\%
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item Llama-3.1-8B MATH-500 suffers severe extraction failure (86.0\% unanswered); substantive cross-family proof rests on GSM8K (0.15\% unanswered, format UB holds 3/3 seeds). Step cap consumes $\approx$1.23M of 2.00M Lean tokens.
+  \item Llama-3.1-8B MATH-500 starts from a 7.00\% base floor and suffers severe extraction failure (86.0\% unanswered); substantive cross-family evidence rests primarily on GSM8K (0.15\% unanswered, format UB holds 3/3 seeds, boxed-only accuracy 18.5--21.3\% vs.\ 52.9--56.0\%, fallback 38.7\% vs.\ 36.4--39.0\%). The 129-step cap consumes $\approx$1.23M Lean tokens vs.\ 2.00M NL tokens.
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Model: \texttt{NousResearch/Meta-Llama-3.1-8B}; Sherlock L40S Jobs 57175952 \& 57227605; \texttt{experiments/11\_cross\_family\_llama3\_replication\_start\_26Dec2026/results.md}.
+  \item Model: \texttt{NousResearch/Meta-Llama-3.1-8B}; Sherlock L40S Jobs 57175952 \& 57227605; \path{experiments/11_cross_family_llama3_replication_start_26Dec2026/results.md}.
 \end{itemize}

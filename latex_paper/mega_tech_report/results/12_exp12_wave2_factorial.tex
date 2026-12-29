@@ -20,7 +20,7 @@ Arm (Exp.~12, 33,303 total tok, 60 steps) & Rows & MATH-500 (\%) & GSM8K (\%) & 
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item Mini-scale pilot (33.3k unique total tokens); total-token matching truncated \texttt{nlprompt} to 72 rows vs.\ 167 in \texttt{idprompt}. Being resolved cleanly by Exp.~13 (exact 167/167 survivors, exact 30,215 response tokens).
+  \item Mini-scale pilot (33.3k unique total tokens); total-token matching truncated \texttt{nlprompt} to 72 rows vs.\ 167 in \texttt{idprompt}. Addressed by Exp.~13 (exact 167/167 survivors, exact 30,215 response tokens), where the NL-prompt jump did not survive ($-2.13$ pp, $p=0.396$).
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
