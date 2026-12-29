@@ -1,0 +1,37 @@
+{
+  "arms": {
+    "mix_63steps_neutral_filler": {
+      "md5": "772fb3062bd0da1044e86b1e94e7334c",
+      "response_tokens": 648879,
+      "rows": 2016,
+      "sha256": "9d439524f67a4fc348b290cc03600840c25f53da0d7442b8c70b9a7b710e19a1",
+      "total_tokens": 732095
+    },
+    "nl_373k_63steps": {
+      "md5": "d6a97f1b1adf7de2d069bd999e18f0a8",
+      "response_tokens": 303877,
+      "rows": 770,
+      "sha256": "28d23396ac54ff535728d399cfa3acd920c74ca09e849aaab336b7c5672b9ef6",
+      "total_tokens": 371873
+    },
+    "wave2_all167_nlprompt_2ep": {
+      "md5": "ff03af699d9823468ce6898281142ae3",
+      "response_tokens": 30215,
+      "rows": 167,
+      "sha256": "977d3dce385385abe736dc7d425aab028ee4edad6c652d207729657b6ac69403",
+      "total_tokens": 71941
+    }
+  },
+  "label": "Exp 14 neutral-filler step-matched control + 63-step NL control + 2-epoch Wave 2 manifest (not a benchmark score)",
+  "neutral_filler_match_audit": {
+    "filler_1246_response_tokens": 345002,
+    "filler_1246_total_tokens": 360222,
+    "filler_rows": 1246,
+    "lean_1246_response_tokens": 343924,
+    "lean_1246_total_tokens": 363611,
+    "nl_rows": 770,
+    "response_token_ratio_filler_to_lean": 1.0031,
+    "total_token_ratio_filler_to_lean": 0.9907
+  },
+  "shuffle_seed": 20261229
+}

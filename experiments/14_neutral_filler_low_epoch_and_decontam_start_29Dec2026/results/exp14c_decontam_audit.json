@@ -1,0 +1,311 @@
+{
+  "label": "deterministic benchmark-overlap / decontamination audit (not a benchmark score)",
+  "benchmarks": {
+    "math500": 500,
+    "gsm8k": 1319
+  },
+  "corpora": {
+    "nl_2M": {
+      "rows": 3962,
+      "overlaps": {
+        "math500": {
+          "n_bench": 500,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 7,
+          "ngram13_rate": 0.014,
+          "ngram8_count": 65,
+          "ngram8_rate": 0.13,
+          "exact_ids": [],
+          "ngram13_ids": [
+            "test/precalculus/807.json",
+            "test/algebra/1332.json",
+            "test/intermediate_algebra/1126.json",
+            "test/precalculus/659.json",
+            "test/precalculus/452.json",
+            "test/precalculus/1281.json",
+            "test/counting_and_probability/1003.json"
+          ],
+          "ngram8_ids": [
+            "test/precalculus/807.json",
+            "test/intermediate_algebra/1197.json",
+            "test/geometry/434.json",
+            "test/intermediate_algebra/1388.json",
+            "test/counting_and_probability/119.json",
+            "test/intermediate_algebra/1454.json",
+            "test/prealgebra/1558.json",
+            "test/precalculus/1105.json",
+            "test/algebra/2253.json",
+            "test/counting_and_probability/1114.json",
+            "test/algebra/2700.json",
+            "test/geometry/353.json",
+            "test/algebra/892.json",
+            "test/prealgebra/1646.json",
+            "test/intermediate_algebra/894.json",
+            "test/algebra/2058.json",
+            "test/counting_and_probability/1060.json",
+            "test/intermediate_algebra/128.json",
+            "test/algebra/1332.json",
+            "test/geometry/283.json",
+            "test/algebra/972.json",
+            "test/geometry/1140.json",
+            "test/intermediate_algebra/1126.json",
+            "test/intermediate_algebra/2022.json",
+            "test/precalculus/986.json",
+            "test/geometry/172.json",
+            "test/precalculus/117.json",
+            "test/intermediate_algebra/1410.json",
+            "test/algebra/2570.json",
+            "test/geometry/802.json",
+            "test/algebra/686.json",
+            "test/geometry/65.json",
+            "test/precalculus/659.json",
+            "test/intermediate_algebra/183.json",
+            "test/geometry/702.json",
+            "test/counting_and_probability/51.json",
+            "test/prealgebra/378.json",
+            "test/intermediate_algebra/986.json",
+            "test/algebra/1578.json",
+            "test/geometry/229.json",
+            "test/prealgebra/874.json",
+            "test/algebra/2626.json",
+            "test/geometry/254.json",
+            "test/precalculus/452.json",
+            "test/geometry/826.json",
+            "test/number_theory/634.json",
+            "test/intermediate_algebra/90.json",
+            "test/algebra/425.json",
+            "test/precalculus/801.json",
+            "test/precalculus/1281.json",
+            "test/intermediate_algebra/1166.json",
+            "test/prealgebra/1187.json",
+            "test/intermediate_algebra/955.json",
+            "test/algebra/853.json",
+            "test/precalculus/1202.json",
+            "test/intermediate_algebra/121.json",
+            "test/intermediate_algebra/1779.json",
+            "test/precalculus/703.json",
+            "test/prealgebra/1930.json",
+            "test/counting_and_probability/1003.json",
+            "test/precalculus/1082.json",
+            "test/number_theory/239.json",
+            "test/algebra/2779.json",
+            "test/intermediate_algebra/1981.json",
+            "test/intermediate_algebra/1508.json"
+          ]
+        },
+        "gsm8k": {
+          "n_bench": 1319,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 0,
+          "ngram13_rate": 0.0,
+          "ngram8_count": 5,
+          "ngram8_rate": 0.0038,
+          "exact_ids": [],
+          "ngram13_ids": [],
+          "ngram8_ids": [
+            "81",
+            "167",
+            "238",
+            "597",
+            "804"
+          ]
+        }
+      }
+    },
+    "nl_1M": {
+      "rows": 2013,
+      "overlaps": {
+        "math500": {
+          "n_bench": 500,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 3,
+          "ngram13_rate": 0.006,
+          "ngram8_count": 41,
+          "ngram8_rate": 0.082,
+          "exact_ids": [],
+          "ngram13_ids": [
+            "test/intermediate_algebra/1126.json",
+            "test/precalculus/1281.json",
+            "test/counting_and_probability/1003.json"
+          ],
+          "ngram8_ids": [
+            "test/intermediate_algebra/1197.json",
+            "test/geometry/434.json",
+            "test/intermediate_algebra/1388.json",
+            "test/counting_and_probability/119.json",
+            "test/prealgebra/1558.json",
+            "test/precalculus/1105.json",
+            "test/counting_and_probability/1114.json",
+            "test/geometry/353.json",
+            "test/prealgebra/1646.json",
+            "test/intermediate_algebra/894.json",
+            "test/counting_and_probability/1060.json",
+            "test/intermediate_algebra/128.json",
+            "test/geometry/283.json",
+            "test/intermediate_algebra/1126.json",
+            "test/geometry/172.json",
+            "test/precalculus/117.json",
+            "test/algebra/2570.json",
+            "test/geometry/802.json",
+            "test/geometry/65.json",
+            "test/intermediate_algebra/183.json",
+            "test/geometry/702.json",
+            "test/counting_and_probability/51.json",
+            "test/intermediate_algebra/986.json",
+            "test/geometry/229.json",
+            "test/prealgebra/874.json",
+            "test/algebra/2626.json",
+            "test/geometry/254.json",
+            "test/geometry/826.json",
+            "test/number_theory/634.json",
+            "test/intermediate_algebra/90.json",
+            "test/algebra/425.json",
+            "test/precalculus/801.json",
+            "test/precalculus/1281.json",
+            "test/intermediate_algebra/1166.json",
+            "test/intermediate_algebra/955.json",
+            "test/algebra/853.json",
+            "test/precalculus/1202.json",
+            "test/intermediate_algebra/121.json",
+            "test/counting_and_probability/1003.json",
+            "test/precalculus/1082.json",
+            "test/number_theory/239.json"
+          ]
+        },
+        "gsm8k": {
+          "n_bench": 1319,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 0,
+          "ngram13_rate": 0.0,
+          "ngram8_count": 1,
+          "ngram8_rate": 0.0008,
+          "exact_ids": [],
+          "ngram13_ids": [],
+          "ngram8_ids": [
+            "238"
+          ]
+        }
+      }
+    },
+    "nl_373k_1epoch": {
+      "rows": 770,
+      "overlaps": {
+        "math500": {
+          "n_bench": 500,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 2,
+          "ngram13_rate": 0.004,
+          "ngram8_count": 23,
+          "ngram8_rate": 0.046,
+          "exact_ids": [],
+          "ngram13_ids": [
+            "test/precalculus/1281.json",
+            "test/counting_and_probability/1003.json"
+          ],
+          "ngram8_ids": [
+            "test/counting_and_probability/119.json",
+            "test/prealgebra/1558.json",
+            "test/precalculus/1105.json",
+            "test/intermediate_algebra/128.json",
+            "test/geometry/283.json",
+            "test/algebra/2570.json",
+            "test/geometry/802.json",
+            "test/geometry/65.json",
+            "test/geometry/702.json",
+            "test/counting_and_probability/51.json",
+            "test/intermediate_algebra/986.json",
+            "test/geometry/229.json",
+            "test/algebra/2626.json",
+            "test/number_theory/634.json",
+            "test/intermediate_algebra/90.json",
+            "test/algebra/425.json",
+            "test/precalculus/801.json",
+            "test/precalculus/1281.json",
+            "test/algebra/853.json",
+            "test/precalculus/1202.json",
+            "test/intermediate_algebra/121.json",
+            "test/counting_and_probability/1003.json",
+            "test/number_theory/239.json"
+          ]
+        },
+        "gsm8k": {
+          "n_bench": 1319,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 0,
+          "ngram13_rate": 0.0,
+          "ngram8_count": 1,
+          "ngram8_rate": 0.0008,
+          "exact_ids": [],
+          "ngram13_ids": [],
+          "ngram8_ids": [
+            "238"
+          ]
+        }
+      }
+    },
+    "lean_2M": {
+      "rows": 6750,
+      "overlaps": {
+        "math500": {
+          "n_bench": 500,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 0,
+          "ngram13_rate": 0.0,
+          "ngram8_count": 0,
+          "ngram8_rate": 0.0,
+          "exact_ids": [],
+          "ngram13_ids": [],
+          "ngram8_ids": []
+        },
+        "gsm8k": {
+          "n_bench": 1319,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 0,
+          "ngram13_rate": 0.0,
+          "ngram8_count": 0,
+          "ngram8_rate": 0.0,
+          "exact_ids": [],
+          "ngram13_ids": [],
+          "ngram8_ids": []
+        }
+      }
+    },
+    "wave2_all167_nlprompt": {
+      "rows": 167,
+      "overlaps": {
+        "math500": {
+          "n_bench": 500,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 0,
+          "ngram13_rate": 0.0,
+          "ngram8_count": 0,
+          "ngram8_rate": 0.0,
+          "exact_ids": [],
+          "ngram13_ids": [],
+          "ngram8_ids": []
+        },
+        "gsm8k": {
+          "n_bench": 1319,
+          "exact_count": 0,
+          "exact_rate": 0.0,
+          "ngram13_count": 0,
+          "ngram13_rate": 0.0,
+          "ngram8_count": 0,
+          "ngram8_rate": 0.0,
+          "exact_ids": [],
+          "ngram13_ids": [],
+          "ngram8_ids": []
+        }
+      }
+    }
+  }
+}

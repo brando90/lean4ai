@@ -204,15 +204,21 @@ def main() -> None:
                 "n_clean_13g": n_clean_13g,
                 "base_clean_8g": round(acc(base, union_8g), 4),
             }
-            if all((EXP04_RUNS / a / f"seed_{s}" / "eval_boxed_instruction" / fname).exists() for a in ("lean_2M", "nl_2M") for s in SEEDS):
-                l04 = {s: load_preds(EXP04_RUNS / "lean_2M" / f"seed_{s}" / "eval_boxed_instruction" / fname, bench) for s in SEEDS}
-                n04 = {s: load_preds(EXP04_RUNS / "nl_2M" / f"seed_{s}" / "eval_boxed_instruction" / fname, bench) for s in SEEDS}
+            def exp04_pred_path(arm: str, s: int) -> Path:
+                root = EXP03_FOLLOWUP if s == 42 else EXP04_RUNS
+                return root / arm / f"seed_{s}" / "eval_boxed_instruction" / fname
+
+            if all(exp04_pred_path(a, s).exists() for a in ("lean_2M", "nl_2M") for s in SEEDS):
+                l04 = {s: load_preds(exp04_pred_path("lean_2M", s), bench) for s in SEEDS}
+                n04 = {s: load_preds(exp04_pred_path("nl_2M", s), bench) for s in SEEDS}
                 entry["exp04_lean_2M_clean_8g_mean"] = round(statistics.mean(acc(l04[s], union_8g) for s in SEEDS), 4)
                 entry["exp04_nl_2M_clean_8g_mean"] = round(statistics.mean(acc(n04[s], union_8g) for s in SEEDS), 4)
                 entry["exp04_lean_minus_nl_clean_8g"] = contrast_both(l04, n04, union_8g)
                 ds_lb = [acc(l04[s], union_8g) - acc(base, union_8g) for s in SEEDS]
                 entry["exp04_lean_minus_base_clean_8g"] = {"deltas": [round(x, 4) for x in ds_lb], **t_df2(ds_lb)}
                 entry["exp04_lean_minus_nl_clean_13g"] = contrast_both(l04, n04, union_13g)
+                ds_lb13 = [acc(l04[s], union_13g) - acc(base, union_13g) for s in SEEDS]
+                entry["exp04_lean_minus_base_clean_13g"] = {"deltas": [round(x, 4) for x in ds_lb13], **t_df2(ds_lb13)}
             if all((EXP10_RUNS / "mix_63steps" / f"seed_{s}" / "eval_boxed_instruction" / fname).exists() for s in SEEDS) and all(
                 (EXP13_RUNS / "nl_373k_1epoch" / f"seed_{s}" / "eval_boxed_instruction" / fname).exists() for s in SEEDS
             ):
