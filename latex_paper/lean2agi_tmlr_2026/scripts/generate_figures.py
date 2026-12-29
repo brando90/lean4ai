@@ -1,6 +1,6 @@
 """Generate publication-quality PDF figures for latex_paper/lean2agi_tmlr_2026/.
 
-Reads ALL plotted values directly from committed Exp 01-12 JSON artifacts (zero hardcoded drift).
+Reads ALL plotted values directly from committed Exp 01-13 JSON artifacts (zero hardcoded drift).
 """
 
 from __future__ import annotations
@@ -162,6 +162,7 @@ def make_fig_wave2_and_controls() -> None:
     e10 = load_json("experiments/10_step_matched_mixture_and_lr_sensitivity_start_26Dec2026/results/exp10_summary.json")
     e11 = load_json("experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_summary.json")
     e12 = load_json("experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/exp12_summary.json")
+    e13 = load_json("experiments/13_unconfounded_wave2_and_mix_controls_start_28Dec2026/results/exp13_summary.json")
 
     seeds3 = (42, 43, 44)
 
@@ -169,14 +170,14 @@ def make_fig_wave2_and_controls() -> None:
         return statistics.mean(vals) * 100.0, (statistics.stdev(vals) * 100.0 if len(vals) > 1 else 0.0)
 
     base_qwen = e04["cells"]["base/math500"]["acc"] * 100.0
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.0, 3.85), constrained_layout=True)
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.4, 3.95), constrained_layout=True)
 
-    # Panel (a): Exp 10 step-matched mixture & LR=5e-6 controls (MATH-500)
+    # Panel (a): Exp 10 & Exp 13B step-matched mixture, additive-harm control & LR=5e-6 (MATH-500)
     a_items = [
         ("NL 1M\n(63st)", [e05["cells"][f"nl_1M/seed_{s}/math500"]["acc"] for s in seeds3], "#2563EB"),
+        ("NL 373k\n(25st, 1ep)", [e13["cells"][f"nl_373k_1epoch/seed_{s}/math500"]["acc"] for s in seeds3], "#3B82F6"),
         ("Mix\n(63st)", [e10["cells"][f"mix_63steps/seed_{s}/math500"]["acc"] for s in seeds3], "#7C3AED"),
         ("NL 1M\n(170st)", [e10["cells"][f"nl_1M_170steps/seed_{s}/math500"]["acc"] for s in seeds3], "#1D4ED8"),
-        ("Mix\n(170st)", [e05["cells"][f"mix_2M/seed_{s}/math500"]["acc"] for s in seeds3], "#6D28D9"),
         ("NL 2M\n(lr 5e-6)", [e10["cells"][f"nl_2M_lr5e6/seed_{s}/math500"]["acc"] for s in seeds3], "#0F766E"),
         ("Lean 2M\n(lr 5e-6)", [e10["cells"][f"lean_2M_lr5e6/seed_{s}/math500"]["acc"] for s in seeds3], "#DC2626"),
     ]
@@ -185,37 +186,37 @@ def make_fig_wave2_and_controls() -> None:
     b1 = ax1.bar(x1, m1, yerr=s1, capsize=2.5, color=[c for _, _, c in a_items], alpha=0.88, edgecolor="#111827", linewidth=0.5)
     ax1.axhline(base_qwen, color="#6B7280", linestyle="--", linewidth=0.9, label=f"Base ({base_qwen:.1f}%)")
     for bar, m, sd in zip(b1, m1, s1):
-        ax1.text(bar.get_x() + bar.get_width() / 2, m + sd + 0.6, f"{m:.1f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
+        ax1.text(bar.get_x() + bar.get_width() / 2, m + sd + 0.6, f"{m:.1f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold")
     ax1.set_xticks(x1)
-    ax1.set_xticklabels([k for k, _, _ in a_items], fontsize=7.0)
+    ax1.set_xticklabels([k for k, _, _ in a_items], fontsize=6.6)
     ax1.set_ylim(44, 75)
     ax1.set_ylabel("MATH-500 benchmark score (%)", fontsize=8.5)
-    ax1.set_title("(a) Exp 10: Step-matched mix & LR=5e-6", fontsize=9.0, fontweight="bold")
-    ax1.legend(fontsize=7.0, loc="lower right")
+    ax1.set_title("(a) Exp 10 & 13B: Mix harm & LR=5e-6", fontsize=9.0, fontweight="bold")
+    ax1.legend(fontsize=6.8, loc="lower right")
     ax1.grid(axis="y", linestyle="--", alpha=0.35)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    # Panel (b): Exp 12 Wave 2 mini-scale 4-arm factorial (33,303 tokens, 60 steps)
+    # Panel (b): Exp 12 (confounded 72 vs 167) vs Exp 13A (exact 167/167 resp-matched) Wave 2 pilot
     b_items = [
-        ("Filtered\nNL prompt", [e12["cells"][f"wave2_filtered_nlprompt/seed_{s}/math500"]["acc"] for s in seeds3], "#059669"),
-        ("Filtered\nID prompt", [e12["cells"][f"wave2_filtered_idprompt/seed_{s}/math500"]["acc"] for s in seeds3], "#DC2626"),
-        ("Unfiltered\nLeanDojo", [e12["cells"][f"leandojo_unfiltered_54k/seed_{s}/math500"]["acc"] for s in seeds3], "#D97706"),
-        ("NL Math\nControl", [e12["cells"][f"nl_math_54k/seed_{s}/math500"]["acc"] for s in seeds3], "#2563EB"),
+        ("Exp12 NL\n(72 rows)", [e12["cells"][f"wave2_filtered_nlprompt/seed_{s}/math500"]["acc"] for s in seeds3], "#10B981"),
+        ("Exp13 NL\n(all 167)", [e13["cells"][f"wave2_all167_nlprompt/seed_{s}/math500"]["acc"] for s in seeds3], "#B91C1C"),
+        ("Exp13 ID\n(all 167)", [e13["cells"][f"wave2_all167_idprompt/seed_{s}/math500"]["acc"] for s in seeds3], "#DC2626"),
+        ("Exp12 LD\n(unfilt.)", [e12["cells"][f"leandojo_unfiltered_54k/seed_{s}/math500"]["acc"] for s in seeds3], "#D97706"),
+        ("Exp12 NL\nMath Ctrl", [e12["cells"][f"nl_math_54k/seed_{s}/math500"]["acc"] for s in seeds3], "#2563EB"),
     ]
     x2 = np.arange(len(b_items))
     m2, s2 = zip(*(m_sd(v) for _, v, _ in b_items))
     b2 = ax2.bar(x2, m2, yerr=s2, capsize=2.5, color=[c for _, _, c in b_items], alpha=0.88, edgecolor="#111827", linewidth=0.5)
     ax2.axhline(base_qwen, color="#6B7280", linestyle="--", linewidth=0.9, label=f"Base ({base_qwen:.1f}%)")
     for bar, m, sd in zip(b2, m2, s2):
-        ax2.text(bar.get_x() + bar.get_width() / 2, m + sd + 0.6, f"{m:.1f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
-    ax2.annotate("+10.3 pp\n(p=0.014)", xy=(0.5, 57.5), ha="center", fontsize=7.0, fontweight="bold", color="#065F46")
-    ax2.annotate("-12.3 pp\n(p=0.0007)", xy=(2.5, 69.5), ha="center", fontsize=7.0, fontweight="bold", color="#1E3A8A")
+        ax2.text(bar.get_x() + bar.get_width() / 2, m + sd + 0.6, f"{m:.1f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
+    ax2.annotate("-2.1 pp ns\n(p=0.396)", xy=(1.5, 51.8), ha="center", fontsize=6.6, fontweight="bold", color="#991B1B")
     ax2.set_xticks(x2)
-    ax2.set_xticklabels([k for k, _, _ in b_items], fontsize=7.2)
+    ax2.set_xticklabels([k for k, _, _ in b_items], fontsize=6.6)
     ax2.set_ylim(38, 75)
-    ax2.set_title("(b) Exp 12: Wave 2 factorial (33.3k tok, 60st)", fontsize=9.0, fontweight="bold")
-    ax2.legend(fontsize=7.0, loc="lower right")
+    ax2.set_title("(b) Exp 12 & 13A: Wave 2 (all 167, 60st)", fontsize=9.0, fontweight="bold")
+    ax2.legend(fontsize=6.8, loc="upper left")
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)

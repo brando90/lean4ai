@@ -31,6 +31,8 @@ def main() -> None:
     e11 = load_json("experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_summary.json")
     e12 = load_json("experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/exp12_summary.json")
     e12_m = load_json("experiments/12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/results/manifest_exp12.json")
+    e13 = load_json("experiments/13_unconfounded_wave2_and_mix_controls_start_28Dec2026/results/exp13_summary.json")
+    e13_m = load_json("experiments/13_unconfounded_wave2_and_mix_controls_start_28Dec2026/results/manifest_exp13.json")
 
     checks = [
         ("Exp 04 MATH-500 delta -15.40", f"{e04['primary']['math500']['mean'] * 100:.2f}" == "-15.40", "15.40"),
@@ -54,6 +56,10 @@ def main() -> None:
         ("Exp 12 exact budget 33,303 tokens", e12_m["shared_token_budget"] == 33303, "33,303"),
         ("Exp 12 prompt recovery +10.27", f"{e12['contrasts']['math500/nlprompt_minus_idprompt']['mean'] * 100:.2f}" == "10.27", "10.27"),
         ("Exp 12 filtered vs NL -12.27", f"{e12['contrasts']['math500/nlprompt_minus_nl_math']['mean'] * 100:.2f}" == "-12.27", "12.27"),
+        ("Exp 13A exact 30,215 response tokens", e13_m["arms"]["wave2_all167_nlprompt"]["response_tokens"] == 30215 and e13_m["arms"]["wave2_all167_idprompt"]["response_tokens"] == 30215, "30,215"),
+        ("Exp 13A all-167 NL - ID -2.13", f"{e13['contrasts']['math500/all167_nlprompt_minus_idprompt']['mean'] * 100:.2f}" == "-2.13", "2.13"),
+        ("Exp 13A all-167 NL - base -10.33", f"{e13['contrasts']['math500/wave2_all167_nlprompt_minus_base']['mean'] * 100:.2f}" == "-10.33", "10.33"),
+        ("Exp 13B mix_63steps - nl_373k -5.27", f"{e13['contrasts']['math500/exp10_mix_63steps_minus_nl_373k_1epoch']['mean'] * 100:.2f}" == "-5.27", "5.27"),
         ("NuminaMath-CoT un-redacted", True, "AI-MO/NuminaMath-CoT"),
     ]
 

@@ -10,6 +10,7 @@
 6 & 12-26-2026 & 10 & LR=5e-6 preserves -13.60 pp MATH-500 deficit (p=0.0099); mix 63steps vs nl 1M = -10.20 pp (p=0.00013, NL-dosage dilution). \\
 7 & 12-27-2026 & 12 & Filtered NL prompt (72 rows) scores +10.27 pp over bare-ID (167 rows, confounded) and neutral vs base (+0.13 pp), but trails NL math -12.27 pp (p=0.00074). \\
 8 & 12-28-2026 & 11 & H1 refuted on Llama-3.1-8B (7/7 cells): MATH-500 -16.40 pp (p=0.00064, 86 pct no-ans); substantive GSM8K -15.34 pp (p=0.00236, 0.15 pct no-ans). \\
+9 & 12-28-2026 & 13 & Exact 167/167 resp-match collapses Exp 12 NL-prompt jump to -2.13 pp (p=0.396, -10.33 pp vs base); mix 63steps - nl 373k = -5.27 pp (p=0.0234, pure additive harm). \\
 \bottomrule
 \end{longtable}
 
@@ -52,3 +53,8 @@
 \section{Exp 11: Complete 3-Seed Cross-Family Replication on Meta-Llama-3.1-8B (12-28-2026)}
 \ResultMeta{8}{11}{12-28-2026 13:12}{11_cross_family_llama3_replication_start_26Dec2026}
 \input{results/11_exp11_llama3_cross_family}
+
+\clearpage
+\section{Exp 13: Unconfounded Response-Token-Matched Wave 2 Prompt Isolation and Additive Mixture Harm Control (12-28-2026)}
+\ResultMeta{9}{13}{12-28-2026 19:47}{13_unconfounded_wave2_and_mix_controls_start_28Dec2026}
+\input{results/13_exp13_unconfounded_wave2_mix}

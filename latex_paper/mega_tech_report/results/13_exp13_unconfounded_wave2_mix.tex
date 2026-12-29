@@ -1,0 +1,28 @@
+%% title: Exp 13: Unconfounded Response-Token-Matched Wave 2 Prompt Isolation and Additive Mixture Harm Control (12-28-2026)
+%% result-date: 12-28-2026
+%% result-time: 19:47
+%% experiment: 13_unconfounded_wave2_and_mix_controls_start_28Dec2026
+%% headline: Exact 167/167 resp-match collapses Exp 12 NL-prompt jump to -2.13 pp (p=0.396, -10.33 pp vs base); mix 63steps - nl 373k = -5.27 pp (p=0.0234, pure additive harm).
+
+\subsection*{Bottom line}
+On \texttt{Qwen/Qwen3-4B-Base} (3 seeds, benchmark score, grader v2.1, no DT, 9/9 cells on SNAP \texttt{mercury2}, 0 recompute mismatches): (1) Holding all 167/167 Mathlib~v4.35.0 round-trip survivors and exact 30,215 supervised response tokens fixed at 60 updates (\textbf{Part 13A}), \texttt{wave2\_all167\_nlprompt} scored 44.47\% on MATH-500 versus 46.60\% for \texttt{wave2\_all167\_idprompt} ($-2.13$ pp, $p=0.396$, 95\% CI $[-10.70, +6.43]$), dropping $-10.33$ pp below base (54.80\%, $p=0.00216$) and $-22.73$ pp below Exp.~12 \texttt{nl\_math\_54k} ($p=0.00145$, format UB holds 3/3 seeds). This proves Exp.~12's apparent $+10.27$ pp recovery was a row-count and response-token-dosage confound and that even modern Lean-checked proofs with NL theorem prompts still severely harm MATH-500. (2) Training 1 epoch (25 steps) on the exact 372,643 NL tokens consumed by Exp.~10 \texttt{mix\_63steps} (\texttt{nl\_373k\_1epoch}, \textbf{Part 13B}) reached 63.33\% MATH-500 ($+8.53$ pp above base, $p=0.00802$), so \texttt{mix\_63steps} minus \texttt{nl\_373k\_1epoch} $= -5.27$ pp ($t=-6.429$, $p=0.02335$, 95\% CI $[-8.79, -1.74]$), causally confirming pure additive Lean content harm at fixed NL dosage.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Arm (Exp.~13, 3 seeds) & Rows & Resp.\ Tok & Steps & MATH-500 (\%) & GSM8K (\%) & MMLU Math (\%) \\ \midrule
+\texttt{wave2\_all167\_nlprompt} & 167 & 30,215 & 60 & 44.47 & 84.81 & 53.62 \\
+\texttt{wave2\_all167\_idprompt} & 167 & 30,215 & 60 & 46.60 & 82.56 & 54.47 \\
+\texttt{nl\_373k\_1epoch} & 770 & 303,877 & 25 & 63.33 & 88.35 & 54.75 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Part 13A remains mini-scale (167 proofs, 30,215 unique response tokens cycled over 60 steps); Part 13B contrasts 63 updates (\texttt{mix\_63steps}) against 25 updates (\texttt{nl\_373k\_1epoch}) because adding 1,266 Lean rows adds 38 Lean-bearing updates to a 1-epoch pass.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Source: \texttt{experiments/13\_unconfounded\_wave2\_and\_mix\_controls\_start\_28Dec2026/results.md} and \texttt{results/exp13\_summary.json}.
+\end{itemize}

@@ -2,20 +2,20 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/docs/HONEST_VENUE_AND_AWARD_READINESS_12-28-2026.md>
 
-**Manuscript:** *"Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs? Mostly Negative Results, and a Lean-Checked Fidelity Filter"* ([`00_main_tmlr_2026.pdf`](../latex_paper/lean2agi_tmlr_2026/00_main_tmlr_2026.pdf), 15 pages, double-blind, `22/22` `verify_paper_numbers.py` checks, `0` warnings/overfull/leaks; Stanford Library / arXiv versions [`main.pdf`](../latex_paper/lean2agi_tmlr_2026/main.pdf) and [`00_main_arxiv.pdf`](../latex_paper/lean2agi_tmlr_2026/00_main_arxiv.pdf)).
+**Manuscript:** *"Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs? Mostly Negative Results, and a Lean-Checked Fidelity Filter"* ([`00_main_tmlr_2026.pdf`](../latex_paper/lean2agi_tmlr_2026/00_main_tmlr_2026.pdf), double-blind, `26/26` `verify_paper_numbers.py` checks, `0` warnings/overfull/leaks; Stanford Library / arXiv versions [`main.pdf`](../latex_paper/lean2agi_tmlr_2026/main.pdf) and [`00_main_arxiv.pdf`](../latex_paper/lean2agi_tmlr_2026/00_main_arxiv.pdf)).
 
 **Direct Answer to Brando's Honesty Prompt:**
 > *"Honestly, what is the state of this project? Do you think it's ready to be submitted (given the results, knowing the manuscript might need more work) to ICML 2027 (or its true target venue)? Or to be an award paper? Be as honest as possible."*
 
 ---
 
-## 1. Executive Verdict Table (As of 12-28-2026)
+## 1. Executive Verdict Table (As of 12-28-2026, All Exp 01–13 Complete)
 
-| Venue / Bar | Current State (Exp 01–12 incl. complete 3-seed Exp 11 `7/7`) | Post-Exp 13 (after live `mercury2` unconfounded Wave 2 + `nl_373k` completes) | Recommendation |
-|:--|:--|:--|:--|
-| **TMLR (True Target Venue)** | **Submit-ready: ~80–85% Accept** | **Strong Accept: ~85–90% Accept** | **SUBMIT TO TMLR** (and Stanford Digital Repository technical report) |
-| **ICML 2027 Main Track** | **4.7–5.0 / 10 (Borderline Reject, ~20–30% Accept)** | **5.0–5.3 / 10 (Borderline, ~25–35% Accept)** | **HOLD / DO NOT FORCE FOR ICML 2027** unless scaled 2M–8M filtered SFT + human audit + proof benchmark land |
-| **ICML Best Paper / Award** | **0% (No)** | **0% (No)** | **Not in contention** |
+| Venue / Bar | Current State (Exp 01–13 Complete: 3-seed Exp 11 `7/7` + Exp 13 `9/9`) | Recommendation |
+|:--|:--|:--|
+| **TMLR (True Target Venue)** | **Strong Accept / Submit-ready: ~85–90% Accept** | **SUBMIT TO TMLR** (and Stanford Digital Repository technical report) |
+| **ICML 2027 Main Track** | **5.0–5.3 / 10 (Borderline, ~25–35% Accept)** | **HOLD / DO NOT FORCE FOR ICML 2027** unless scaled 2M–8M filtered SFT + human audit + proof benchmark land |
+| **ICML Best Paper / Award** | **0% (No)** | **Not in contention** |
 
 ---
 
@@ -27,8 +27,8 @@
 2. **Lean-checked methodological contribution:**
    - Mismatched ProofNet gold statements compile `94.5%` of the time (`99.1%` MiniF2F), proving compile `pass@k` (`0.967–0.995` for Qwen3-Base) is not semantic fidelity.
    - Our Mathlib `v4.35.0` round-trip fidelity filter retains `167/200` (`83.5%`, 95% Wilson CI `[77.7%, 88.0%]`) with a rigorous dual-model blinded audit (Exp 06: `4/30 = 13.3%` consensus errors, all stub-exposed, honestly revealing limits like `p167`).
-3. **Unusually high scientific honesty & zero-leak hygiene:**
-   - Every claim carries explicit evidence labels (`Lean-checked`, `benchmark score`, `reading`, `no DT`), independent recompute scripts pass with `0` mismatches, double-blind `00_main_tmlr_2026.pdf` passes `22/22` automated checks (`0` leaks across body + appendix, `0` LaTeX warnings/overfull boxes), and self-confounds discovered during QA (Exp 12 `72` vs `167` rows + response masking; Exp 10 `mix_63steps` `~373k` NL dilution) are disclosed transparently and actively closed by live **Exp 13**.
+3. **Unusually high scientific honesty, causal closure (Exp 13), & zero-leak hygiene:**
+   - Every claim carries explicit evidence labels (`Lean-checked`, `benchmark score`, `reading`, `no DT`), independent recompute scripts pass with `0` mismatches, double-blind `00_main_tmlr_2026.pdf` passes `26/26` automated checks (`0` leaks across body + appendix, `0` LaTeX warnings/overfull boxes), and **Exp 13 (`9/9` cells)** cleanly closed BOTH causal confounds flagged by QA: (a) holding all `167/167` survivors and exact `30,215` response tokens fixed collapsed Exp 12's apparent `+10.27 pp` NL-prompt gain to `-2.13 pp` (`p = 0.396`, `-10.33 pp` below base, `p = 0.00216`), proving harm persists even on modern Lean-checked NL-prompted Mathlib proofs; (b) `nl_373k_1epoch` (`63.33%`) proved `mix_63steps` (`58.07%`) suffers **`-5.27 pp` (`p = 0.0234`) pure additive Lean content harm** on top of `-4.93 pp` NL-dosage reduction.
 
 ---
 
@@ -54,6 +54,6 @@ We evaluated scaling the Mathlib `v4.35.0` round-trip fidelity filter (`experime
   - `200` pairs (`167` kept, `83.5%` survival) used `~0.9M` writer tokens (file-context informalization) + `~0.67M` initial draft tokens (skipped in a single-pass file-context pipeline) + `9` batched Codex re-formalization calls + `~200` Lean `v4.35.0` equivalence checks (`Rt.lean`).
   - **Tokens per kept pair:** `~431` total tokens (`~181` response tokens) under `Qwen3-4B-Base`.
   - **Target scale for a 1M–2M total-token filtered corpus:** `2,320` kept pairs (`~2,780` attempted, `1M` total tokens) to `4,640` kept pairs (`~5,560` attempted, `2M` total tokens), requiring `~12.5M–25M` LLM writer tokens + `~125–250` batched re-formalization calls + `~2,800–5,600` Lean `v4.35.0` checks.
-- **Decision & recommendation (`$0.00` spend):**
-  - **Do NOT launch a multi-day 5,000-theorem scaling pipeline blind before Exp 13 finishes.** If Exp 13 confirms that even all `167/167` response-matched NL-prompted Mathlib proofs still show a large deficit versus computational NL math (or merely match base), scaling to `2M` tokens only becomes worthwhile if targeting ICML 2027 (in which case a local open-weight vLLM writer such as `Qwen3-32B` on SNAP `skampere1`/`skampere2` + Lean `v4.35.0` workers on CPU can generate `~3,000–5,000` filtered pairs at `$0.00` API cost over ~1–2 days, or a `500`-theorem `~215k`-token intermediate pilot can run in ~4–6 hours).
-  - For **TMLR submission**, the current `167`-survivor pilot + complete `3`-seed Exp 11 + unconfounded Exp 13 is already sufficient without multi-day scaling.
+- **Decision & recommendation (`$0.00` spend, updated post-Exp 13):**
+  - **Exp 13 strongly validates NOT spending multi-day compute scaling the round-trip filter blindly right now:** Holding all `167/167` filtered modern Mathlib `v4.35.0` survivors and exact `30,215` supervised response tokens fixed with full NL theorem prompts still dropped MATH-500 by **`-10.33 pp` below base (`44.47%` vs `54.80%`, `p = 0.00216`)** and **`-22.73 pp` below computational NL math (`p = 0.00145`)**. Scaling to `2M` tokens (`~4,640` kept pairs, ~1–2 days via local open-weight vLLM on SNAP) is only warranted if targeting ICML 2027 (where reviewers demand a `2M`-token filtered arm alongside a human mathematician audit and Olympiad/proof-writing evaluation).
+  - For **TMLR submission**, the current `167`-survivor pilot + complete `3`-seed Exp 11 (`7/7`) + decisive unconfounded Exp 13 (`9/9`) is already complete and strong (`~85–90%` accept odds).
