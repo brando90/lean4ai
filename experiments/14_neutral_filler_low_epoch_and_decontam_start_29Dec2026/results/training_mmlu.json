@@ -1,0 +1,335 @@
+{
+  "mix_63steps_neutral_filler/seed_42": {
+    "mmlu_correct": {
+      "abstract_algebra": 45,
+      "college_mathematics": 53,
+      "high_school_mathematics": 153
+    },
+    "training": {
+      "arm": "mix_63steps_neutral_filler",
+      "global_step": 63,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 3
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 42,
+      "train_loss": 1.2562467597779774,
+      "train_rows": 2016,
+      "train_tokens": 732865
+    }
+  },
+  "mix_63steps_neutral_filler/seed_43": {
+    "mmlu_correct": {
+      "abstract_algebra": 44,
+      "college_mathematics": 53,
+      "high_school_mathematics": 154
+    },
+    "training": {
+      "arm": "mix_63steps_neutral_filler",
+      "global_step": 63,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 3
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 43,
+      "train_loss": 1.252947765683371,
+      "train_rows": 2016,
+      "train_tokens": 732865
+    }
+  },
+  "mix_63steps_neutral_filler/seed_44": {
+    "mmlu_correct": {
+      "abstract_algebra": 46,
+      "college_mathematics": 53,
+      "high_school_mathematics": 154
+    },
+    "training": {
+      "arm": "mix_63steps_neutral_filler",
+      "global_step": 63,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 3
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 44,
+      "train_loss": 1.257792283618261,
+      "train_rows": 2016,
+      "train_tokens": 732865
+    }
+  },
+  "nl_373k_63steps/seed_42": {
+    "mmlu_correct": {
+      "abstract_algebra": 50,
+      "college_mathematics": 54,
+      "high_school_mathematics": 157
+    },
+    "training": {
+      "arm": "nl_373k_63steps",
+      "global_step": 63,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 3
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 42,
+      "train_loss": 0.4443565436771938,
+      "train_rows": 770,
+      "train_tokens": 372643
+    }
+  },
+  "nl_373k_63steps/seed_43": {
+    "mmlu_correct": {
+      "abstract_algebra": 49,
+      "college_mathematics": 55,
+      "high_school_mathematics": 154
+    },
+    "training": {
+      "arm": "nl_373k_63steps",
+      "global_step": 63,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 3
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 43,
+      "train_loss": 0.448540382915073,
+      "train_rows": 770,
+      "train_tokens": 372643
+    }
+  },
+  "nl_373k_63steps/seed_44": {
+    "mmlu_correct": {
+      "abstract_algebra": 46,
+      "college_mathematics": 55,
+      "high_school_mathematics": 159
+    },
+    "training": {
+      "arm": "nl_373k_63steps",
+      "global_step": 63,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 3
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 44,
+      "train_loss": 0.44605912102593315,
+      "train_rows": 770,
+      "train_tokens": 372643
+    }
+  },
+  "wave2_all167_nlprompt_2ep/seed_42": {
+    "mmlu_correct": {
+      "abstract_algebra": 46,
+      "college_mathematics": 53,
+      "high_school_mathematics": 152
+    },
+    "training": {
+      "arm": "wave2_all167_nlprompt_2ep",
+      "global_step": 11,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 1
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 42,
+      "train_loss": 1.1169026548212224,
+      "train_rows": 167,
+      "train_tokens": 71941
+    }
+  },
+  "wave2_all167_nlprompt_2ep/seed_43": {
+    "mmlu_correct": {
+      "abstract_algebra": 51,
+      "college_mathematics": 54,
+      "high_school_mathematics": 151
+    },
+    "training": {
+      "arm": "wave2_all167_nlprompt_2ep",
+      "global_step": 11,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 1
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 43,
+      "train_loss": 1.1005391424352473,
+      "train_rows": 167,
+      "train_tokens": 71941
+    }
+  },
+  "wave2_all167_nlprompt_2ep/seed_44": {
+    "mmlu_correct": {
+      "abstract_algebra": 48,
+      "college_mathematics": 54,
+      "high_school_mathematics": 154
+    },
+    "training": {
+      "arm": "wave2_all167_nlprompt_2ep",
+      "global_step": 11,
+      "hyperparameters": {
+        "grad_accum": 16,
+        "learning_rate": 2e-05,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_r": 16,
+        "max_seq_len": 1024,
+        "micro_batch": 2,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "warmup_ratio": 0.05,
+        "warmup_steps": 1
+      },
+      "label": "training log, not a benchmark score",
+      "model": "Qwen/Qwen3-4B-Base",
+      "seed": 44,
+      "train_loss": 1.1004594456065784,
+      "train_rows": 167,
+      "train_tokens": 71941
+    }
+  }
+}

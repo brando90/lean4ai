@@ -785,6 +785,7 @@
       }
     }
   },
+  "interpretation": "Decision labels reproduce the frozen rules. They do not establish equivalence or identify causal mechanisms.",
   "prereg_verdicts": {
     "H14A_1": "GENERIC_FILLER_DILUTION",
     "H14B_1": "OVER_CYCLING_EXPLAINS_DROP_NEUTRAL_AT_2EP",

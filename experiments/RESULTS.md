@@ -1,8 +1,10 @@
-# lean4ai results, consolidated (updated 12-28-2026)
+# lean4ai results, consolidated (updated 12-30-2026)
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/RESULTS.md>
 
-**TLDR:** Public 2026 Lean-checked measurements and controlled `Qwen3-4B-Base` (Exp 01–10, 12, 13) + complete 3-seed `Meta-Llama-3.1-8B` (Exp 11 `7/7` cells) LoRA fine-tuning results only. The 2024 internship scores, including a proprietary 8B model, stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
+**TLDR:** Public 2026 Lean-checked measurements and controlled `Qwen3-4B-Base` (Exp 01–10, 12–15) + complete 3-seed `Meta-Llama-3.1-8B` (Exp 11 `7/7` cells) LoRA fine-tuning results only. The 2024 internship scores, including a proprietary 8B model, stay in the private consolidated Doc until Soonho Kong and Zhizhen Qin approve them.
+
+**As of 12-30-2026.** [Exp 14](14_neutral_filler_low_epoch_and_decontam_start_29Dec2026/results.md) and [Exp 15](15_paired_item_sensitivity_start_30Dec2026/results.md) qualify the earlier mixture claim. Lean minus Wikipedia is +0.20 points on MATH-500 (adjusted question interval −3.80 to +4.20). Training the 167 pairs for 11 vs 60 updates gained 9.80 points on MATH-500 and lost 7.15 on GSM8K. All nine runs finished.
 
 One place for the lean4ai results that can be public. Every number carries a label:
 **Lean-checked** (Lean 4 decided it), **benchmark score** (answer accuracy against a key), **reading** (a person or model judged text).

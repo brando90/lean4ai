@@ -11,6 +11,8 @@
 7 & 12-27-2026 & 12 & Filtered NL prompt (72 rows) scores +10.27 pp over bare-ID (167 rows, confounded) and neutral vs base (+0.13 pp), but trails NL math -12.27 pp (p=0.00074). \\
 8 & 12-28-2026 & 11 & H1 refuted on Llama-3.1-8B (7/7 cells): MATH-500 -16.40 pp (p=0.00064, 86 pct no-ans); substantive GSM8K -15.34 pp (p=0.00236, 0.15 pct no-ans). \\
 9 & 12-28-2026 & 13 & Exact 167/167 resp-match removes Exp 12 NL-prompt jump (-2.13 pp, p=0.396, -10.33 pp vs base); mix 63steps - nl 373k = -5.27 pp (p=0.0234, Welch p=0.0200). \\
+10 & 12-30-2026 & 14 & On MATH-500 the Lean mixture scores 0.20 points above Wikipedia. Shorter training gains 9.80 points but loses 7.15 on GSM8K. \\
+11 & 12-30-2026 & 15 & The screened 2M deficit and opposite effects of training duration persist under paired question resampling. \\
 \bottomrule
 \end{longtable}
 
@@ -58,3 +60,13 @@
 \section{Exp 13: Response-Token-Matched Wave 2 Prompt Isolation and Additive Mixture-Harm Control (12-28-2026)}
 \ResultMeta{9}{13}{12-28-2026 19:47}{13_unconfounded_wave2_and_mix_controls_start_28Dec2026}
 \input{results/13_exp13_unconfounded_wave2_mix}
+
+\clearpage
+\section{Exp 14. Mixture, duration and overlap controls (12-30-2026)}
+\ResultMeta{10}{14}{12-30-2026 12:18}{14_neutral_filler_low_epoch_and_decontam_start_29Dec2026}
+\input{results/14_exp14_controls}
+
+\clearpage
+\section{Exp 15. Sensitivity to benchmark questions (12-30-2026)}
+\ResultMeta{11}{15}{12-30-2026 12:24}{15_paired_item_sensitivity_start_30Dec2026}
+\input{results/15_exp15_paired_items}

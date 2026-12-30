@@ -4,7 +4,7 @@
 \subsection{Controlled 2026 fine-tuning on public informalized Lean}
 \label{sec:controlled2026}
 
-\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, 08a, 10, 11, 12, and 13), together with diagnostic and audit analyses (Exp.~02, 06, 07, and the exploratory Exp.~09) on \texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} with LoRA, using the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})}, our 167 Mathlib~v4.35.0 round-trip survivors, and token-matched natural-language mathematics controls (\texttt{AI-MO/NuminaMath-CoT}).
+\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, 08a, 10, 11, 12, 13, 14A and 14B), together with diagnostic and audit analyses (Exp.~02, 06, 07, 09, and 15) on \texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} with LoRA, using the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})}, our 167 Mathlib~v4.35.0 round-trip survivors, and token-matched natural-language mathematics controls (\texttt{AI-MO/NuminaMath-CoT}).
 Every run uses seeds 42, 43, and 44 unless noted, greedy decoding, and the same LoRA recipe.
 All accuracies in this subsection are \textbf{benchmark scores} (no Lean check, no differential testing).
 From Exp.~03 onward, evaluation appends the instruction ``Put your final answer within \verb|\boxed{}|.'' and, from Exp.~04 onward, grades with a tuple- and percent-aware grader (v2.1); the instruction removes about half of the answer-format penalty described below.
@@ -18,6 +18,7 @@ Rows marked ``(boxed)'' and all later rows use the instructed-boxed evaluation w
 Dataset tokens is the size of the packed training file (step-capped arms consume a prefix of that file), and steps are optimizer updates recorded during training.
 Base rows are single evaluations.}
 \label{tab:controlled2026}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrrrr}
 \toprule
 Experiment & Arm & Dataset tokens & Steps & MATH-500 & GSM8K \\
@@ -131,7 +132,7 @@ Round-trip survival is therefore a useful automated statement-fidelity proxy, no
 % Provenance: experiments/10_step_matched_mixture_and_lr_sensitivity_start_26Dec2026/results/exp10_summary.json.
 To probe the Exp.~05 mixture step confound and test learning-rate overfitting, Exp.~10 matched the 1M-Lean + 1M-NL mixture at 63 updates (\texttt{mix\_63steps}) against \texttt{nl\_1M}, pushed \texttt{nl\_1M} to 170 updates (\texttt{nl\_1M\_170steps}) against \texttt{mix\_2M}, and re-ran step-matched 124-update 2M Lean versus NL at $4\times$ lower learning rate ($\text{lr}=5\times 10^{-6}$).
 At 63 matched updates, \texttt{mix\_63steps} scored 58.07\% on MATH-500 versus 68.27\% for \texttt{nl\_1M} ($-10.20$ points, $t = -88.34$, $p = 0.00013$, 95\% CI $[-10.70, -9.70]$; GSM8K $-0.73$ points, $p = 0.0317$).
-Because capping the shuffled 5,410-row \texttt{mix\_2M} file at 63 updates consumes only 37.3\% of the file ($\approx$373k NL plus $\approx$373k Lean tokens versus 1,000k NL tokens in \texttt{nl\_1M}), this contrast establishes NL-dosage substitution/dilution harm under a fixed 63-update budget rather than additive active harm at fixed NL dosage.
+Because capping the shuffled 5,410-row \texttt{mix\_2M} file at 63 updates consumes only 37.3\% of the file ($\approx$373k NL plus $\approx$373k Lean tokens versus 1,000k NL tokens in \texttt{nl\_1M}), this comparison changes the expected NL dosage as well as the content of the mixture.
 Conversely, pushing \texttt{nl\_1M} to 170 updates degraded NL itself by $-4.20$ points on MATH-500 (to 64.07\%, $p = 0.0261$), narrowing the 170-step-matched \texttt{mix\_2M}-minus-\texttt{nl\_1M\_170steps} contrast to $-2.47$ points on MATH-500 ($p = 0.326$, inconclusive) and $+0.71$ points on GSM8K ($p = 0.0339$, positive in all three seeds).
 At $\text{lr}=5\times 10^{-6}$ (with Lean capped at 124/211 steps, consuming $\approx$1.18M tokens), lowering the learning rate recovered $+4.07$ points on Lean relative to Exp.~08a (48.00\% to 52.07\%, leaving Lean $-2.73$ points below base, $p = 0.0501$, not significant at 0.05), yet Lean still trailed NL by $-13.60$ points on MATH-500 (52.07\% versus 65.67\%, $t = -9.99$, $p = 0.0099$) and $-9.48$ points on GSM8K (80.87\% versus 90.35\%, $p = 0.0010$), ruling out learning-rate overfitting as the sole cause.
 Pooled 0-shot MMLU Math remained near base across all four Exp.~10 arms (54.40\%, 55.32\%, 54.26\%, and 55.11\%).
@@ -144,14 +145,62 @@ Crucially, however, because matching total tokens truncated \texttt{wave2\_filte
 By contrast, \texttt{wave2\_filtered\_nlprompt} (54.93\%) still trailed matched computational NL math (\texttt{nl\_math\_54k}, 67.20\%) by $-12.27$ points on MATH-500 ($t = -36.80$, $p = 0.00074$; format upper bound holds on all three seeds), trailed both \texttt{nl\_math\_54k} ($-7.25$ points, $p = 0.0052$, 81.91\% versus 89.16\%) and legacy unfiltered LeanDojo ($-4.98$ points, $p = 0.0140$, versus 86.88\%) on GSM8K, and scored lowest of all four arms on 0-shot MMLU Math (53.19\% versus 53.48\%, 53.97\%, and 55.74\%, $-1.07$ points below base 54.26\%).
 Because Exp.~12 uses 33,303 unique total tokens cycled over 60 updates, it is a mini-scale pilot rather than a 2M--8M token filtered scaling claim.
 
-\paragraph{Exp.~13: response-token-matched Wave~2 prompt isolation (all 167 survivors) and additive mixture-harm control.}
+\paragraph{Exp.~13: response-token-matched Wave~2 prompt isolation (all 167 survivors) and mixture comparison.}
 % Provenance: experiments/13_unconfounded_wave2_and_mix_controls_start_28Dec2026/results/exp13_summary.json and manifest_exp13.json.
 Exp.~13 directly addressed the row-truncation confound in Exp.~12 and the NL-dosage confound in Exp.~10 on \texttt{Qwen3-4B-Base} (same host, LoRA recipe, and seeds 42--44).
 First (Part~13A), holding all 167 round-trip-filtered Mathlib~v4.35.0 statements (paired with unchecked informal proofs), zero row truncation, and exact 30,215 supervised response tokens identically fixed across both arms at 60 updates ($\approx$11.5 epochs; 71,941 total tokens for \texttt{wave2\_all167\_nlprompt} versus 33,189 for \texttt{wave2\_all167\_idprompt}), the Exp.~12 NL-prompt advantage ($+10.27$ points) did not survive response-token matching ($-2.13$ points on MATH-500, 44.47\% versus 46.60\%, $t = -1.07$, $\text{df}=2$, $p = 0.396$, 95\% CI $[-10.70, +6.43]$, which cannot exclude moderate effects in either direction; GSM8K $+2.25$ points, 84.81\% versus 82.56\%, $p = 0.064$; MMLU Math $-0.85$ points, 53.62\% versus 54.47\%, $p = 0.270$).
 Notably, \texttt{wave2\_all167\_nlprompt} dropped $-10.33$ points below base on MATH-500 ($t = -21.50$, $p = 0.00216$, 95\% CI $[-12.40, -8.26]$) and trailed the exploratory, cross-run, unmatched Exp.~12 \texttt{nl\_math\_54k} reference (70 rows, 33,303 total / 26,942 response tokens, $\approx$27 epochs) by $-22.73$ points (paired $t = -26.23$, $p = 0.00145$; Welch $t = -22.24$, $p = 0.00018$; format upper bound holds on all three seeds, 63.6--65.0\% versus 65.4--68.2\%).
 Because Exp.~13A simultaneously changed row count (72 to 167), the 95 added survivors, response-token dosage, and epoch count ($\approx$26.7 to 11.5) relative to Exp.~12, it shows that Exp.~12's $+10.27$ point jump does not survive response-token matching across all 167 survivors, and that 11.5 epochs on 167 round-trip-filtered statements with unchecked informal proofs still substantially degrade MATH-500 below base.
 Second (Part~13B), to test whether adding Lean rows hurts at approximately fixed NL dosage, we trained \texttt{nl\_373k\_1epoch} for one epoch (770 rows, 25 updates, vs.\ $\approx$750 rows / 24 updates estimated in preregistration) on a 372,643-token prefix of \texttt{nl\_1M} matching the expected NL token share ($2016/5410 \times 1\text{M}$) of Exp.~10 \texttt{mix\_63steps}.
-\texttt{nl\_373k\_1epoch} achieved 63.33\% on MATH-500 ($+8.53$ points above base, $p = 0.0080$; GSM8K 88.35\%, MMLU Math 54.75\%), so adding $\approx$373k informalized-Lean tokens (and the 1,246 Lean rows / 38 additional updates they require in a 63-step run, $\approx 2\times$ total tokens, with a 63-step vs.\ 25-step cosine LR schedule and no neutral-filler step control) lowered MATH-500 by $-5.27$ points relative to \texttt{nl\_373k\_1epoch} (58.07\% versus 63.33\%, paired $t = -6.43$, $p = 0.0234$, 95\% CI $[-8.79, -1.74]$; Welch $t = -6.83$, $p = 0.0200$; GSM8K $+0.71$ points, $p = 0.217$), alongside $-4.94$ points from reducing NL dosage from 1M to 372.6k tokens (68.27\% to 63.33\%).
+The one-epoch control achieved 63.33\% on MATH-500, 88.35\% on GSM8K and 54.75\% on MMLU Math.
+The Lean mixture scored 5.27 points lower on MATH-500 (58.07\%, paired $p=0.0234$, Welch $p=0.0200$).
+Both the update count and the learning-rate schedule changed.
+
+\paragraph{Exp.~14. Filler, duration and overlap controls.}
+We trained three more arms with seeds 42--44.
+The two primary MATH-500 hypotheses used a Bonferroni threshold of 0.025, with two-sided Welch tests across runs and paired seed differences against the fixed base.
+Intervals here are marginal 95\% confidence intervals over seeds.
+We report the secondary comparisons as exploratory.
+
+At 63 updates, we paired the same 770 math examples from Exp.~13B with 1,246 Wikipedia passages drawn from HotpotQA and selected to approximate the length of Lean responses.
+The Lean mixture scored 58.07\% versus 57.87\% for the Wikipedia mixture ($+0.20$ points, $[-1.75,2.15]$, $p=0.711$).
+Wikipedia also trailed the 25-update control ($-5.47$ points, $p=0.0068$).
+This pattern meets the prespecified dilution rule but establishes neither equivalence nor a Lean-specific penalty.
+Repeating the 770 math examples alone for 63 updates reached 67.53\%.
+
+For the 167 filtered pairs, 11 updates gave 54.27\% on MATH-500, up from 44.47\% after 60 updates ($+9.80$ points, $[7.71,11.89]$, $p=0.00023$).
+The difference from the fixed base was $-0.53$ points ($[-2.98,1.92]$, $p=0.448$).
+On GSM8K the shorter schedule reduced accuracy from 84.81\% to 77.66\%.
+Both exceeded the fixed base (993/1,319, 75.28\%).
+The following scores are means over the three seeds.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Training data & Updates & MATH-500 & GSM8K & MMLU Math \\
+ & & $n=500$ & $n=1{,}319$ & $n=470$ \\
+\midrule
+Math and Wikipedia & 63 & 57.87 & 87.24 & 53.55 \\
+Repeated math & 63 & 67.53 & 90.30 & 55.25 \\
+Filtered pairs & 11 & 54.27 & 77.66 & 54.11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Exp.~14C applied a prespecified screen to existing predictions.
+No normalized training prompt matched a full test question in the five corpora screened.
+We excluded 65 of 500 MATH-500 questions sharing an eight-word sequence with either 2M corpus.
+On the remaining 435, unfiltered Lean scored 51.19\%, compared with 66.59\% for math and 57.24\% for base.
+Both paired contrasts were negative for all three seeds ($p=0.00096$ and $p=0.00016$, respectively).
+The full and screened Lean-minus-math differences coincide only after rounding ($-15.4000$ and $-15.4023$ points).
+
+\paragraph{Exp.~15. Sensitivity to benchmark questions.}
+After inspecting aggregate results, we fixed six exploratory comparisons and resampled questions in pairs 100,000 times per comparison, averaging correctness over seeds within each question and holding the fitted models fixed.
+The intervals below use percentile endpoints at $0.05/12$ and $1-0.05/12$ for a Bonferroni family coverage target of 95\%.
+On the 435 screened questions, Lean trailed math by 15.40 points (Lean minus math $[-20.31,-10.57]$) and base by 6.05 points ($[-11.65,-0.46]$).
+For the Lean minus Wikipedia mixtures, MATH-500 remained inconclusive ($+0.20$, $[-3.80,4.20]$), while GSM8K narrowly favored Lean ($+1.82$, $[0.05,3.61]$).
+For 11 minus 60 updates on the filtered pairs, the intervals had opposite signs on MATH-500 ($+9.80$, $[4.60,15.07]$) and GSM8K ($-7.15$, $[-10.06,-4.32]$).
+These intervals assume exchangeable questions within each sample and omit training uncertainty.
 
 \paragraph{Exp.~11: cross-family replication on \texttt{Meta-Llama-3.1-8B}.}
 % Provenance: experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_summary.json.
@@ -165,12 +214,12 @@ Figure~\ref{fig:wave2_and_controls} summarizes Exp.~10, Exp.~12, Exp.~13, and Ex
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_wave2_and_controls.pdf}
-\caption{\textbf{Follow-up controls, response-token-matched Wave~2 pilot, and three-seed cross-family replication (benchmark score, no Lean check, no DT).} \textbf{(a)} Exp.~10 \& 13B (\texttt{Qwen3-4B-Base}, 3 seeds): \texttt{nl\_373k\_1epoch} (63.3\%, 25 steps) shows that adding $\approx$373k Lean tokens and 38 updates in \texttt{mix\_63steps} (58.1\%) lowers MATH-500 by $-5.27$ pp (paired $p = 0.0234$, Welch $p = 0.0200$), and $4\times$ lower learning rate ($5\times 10^{-6}$) preserves a $-13.60$ pp deficit.
+\caption{\textbf{Follow-up controls, response-token-matched Wave~2 pilot, and three-seed cross-family replication (benchmark score, no Lean check, no DT).} \textbf{(a)} Exp.~10 \& 13B (\texttt{Qwen3-4B-Base}, 3 seeds): \texttt{nl\_373k\_1epoch} (63.3\%, 25 steps) exceeds \texttt{mix\_63steps} (58.1\%) by 5.27 pp (paired $p = 0.0234$, Welch $p = 0.0200$), and $4\times$ lower learning rate ($5\times 10^{-6}$) preserves a $-13.60$ pp deficit.
 \textbf{(b)} Exp.~12 \& 13A (60 updates, 3 seeds): once all 167 Mathlib~v4.35.0 round-trip-filtered statements and exact 30,215 response tokens are held fixed, the Exp.~12 72-row NL-prompt jump ($+10.27$ pp) does not survive (44.5\% vs.\ 46.6\%, $p = 0.396$) and drops $-10.33$ pp below base ($p = 0.00216$).
 \textbf{(c)} Exp.~11 (\texttt{Meta-Llama-3.1-8B}, 129 matched steps, $\approx$1.23M Lean vs.\ 2.00M NL tokens, 3 seeds): Lean trails NL on MATH-500 ($-16.40$ pp, $p = 0.00064$, Lean 86.0\% no-answer) and GSM8K ($-15.34$ pp, $p = 0.00236$, Lean 0.15\% no-answer, $+15.74$ pp above base), while 0-shot MMLU Math is $+1.42$ pp ($p = 0.104$).}
 \label{fig:wave2_and_controls}
 \end{figure}
 
 \paragraph{Scope of the controlled results.}
-Across Exp.~01--13, we test two base model families (\texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} in full 3-seed runs), five learning-rate/step/cleaning/mixture/dosage controls, and both total-token-matched (Exp.~12) and exact response-token-matched (Exp.~13A, all 167 survivors) mini-scale Wave~2 pilots on round-trip-filtered Mathlib~v4.35.0 pairs.
+We test two models (\texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} in full 3-seed runs), five learning-rate/step/cleaning/mixture/dosage controls, and both total-token-matched (Exp.~12) and exact response-token-matched (Exp.~13A, all 167 survivors) mini-scale Wave~2 pilots on round-trip-filtered Mathlib~v4.35.0 pairs.
 Scaling the round-trip fidelity filter to 2M--8M unique tokens, adding human semantic validation, and testing proof-writing benchmarks or full-parameter/RL training remain open work.

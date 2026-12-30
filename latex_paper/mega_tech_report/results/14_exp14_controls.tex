@@ -1,0 +1,46 @@
+%% title: Exp 14. Mixture, duration and overlap controls (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 12:18
+%% experiment: 14_neutral_filler_low_epoch_and_decontam_start_29Dec2026
+%% headline: On MATH-500 the Lean mixture scores 0.20 points above Wikipedia. Shorter training gains 9.80 points but loses 7.15 on GSM8K.
+
+\subsection*{What changed}
+On Qwen3-4B-Base, the two 63-update mixtures scored similarly on MATH-500.
+The earlier comparison with one epoch of natural-language math does not isolate a penalty specific to Lean.
+Training on the same 167 filtered statements with unchecked proofs for fewer updates improved one benchmark and hurt the other.
+
+\subsection*{Benchmark accuracy in percent}
+Each row averages seeds 42--44. All nine runs finished.
+The first two tests use the boxed-answer prompt and grader v2.1.
+MMLU Math uses zero-shot option likelihood.
+No Lean check or differential testing enters these scores.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Training & Updates & MATH-500 & GSM8K & MMLU Math \\
+ & & 500 & 1,319 & 470 \\
+\midrule
+770 math rows and 1,246 Wikipedia passages & 63 & 57.87 & 87.24 & 53.55 \\
+770 math rows repeated & 63 & 67.53 & 90.30 & 55.25 \\
+167 filtered pairs & 11 & 54.27 & 77.66 & 54.11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Interpretation}
+The plan set a Bonferroni threshold of 0.025 for two primary hypotheses.
+Marginal 95\% intervals below measure seed variation in percentage points.
+Exp.~10's Lean mixture minus Wikipedia gave $+0.20$ ($[-1.75,2.15]$, Welch $p=0.711$).
+Wikipedia trailed Exp.~13's 25-update math control by 5.47 points ($p=0.0068$).
+The mixtures match update count but only approximate math exposure.
+We cannot conclude equivalence.
+
+On the 167 pairs, 11 versus 60 updates gave $+9.80$ ($[7.71,11.89]$, Welch $p=0.00023$) on MATH-500 and $-7.15$ on GSM8K.
+The short schedule differed by $-0.53$ from the fixed MATH-500 base ($[-2.98,1.92]$, paired $p=0.448$).
+Changing updates changes the learning-rate schedule as well as exposure.
+
+\subsection*{Overlap sensitivity}
+Removing 65 of 500 items sharing eight consecutive words with the 2M corpora left 435 questions.
+Lean scored 51.19\%, math 66.59\% and base 57.24\%.
+Paired seed differences were $-15.40$ ($p=0.00096$) and $-6.05$ ($p=0.00016$).
+A screen for literal overlap cannot rule out paraphrases.

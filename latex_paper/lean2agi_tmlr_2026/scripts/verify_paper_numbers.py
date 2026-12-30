@@ -34,6 +34,8 @@ def main() -> None:
     e13 = load_json("experiments/13_unconfounded_wave2_and_mix_controls_start_28Dec2026/results/exp13_summary.json")
     e13_m = load_json("experiments/13_unconfounded_wave2_and_mix_controls_start_28Dec2026/results/manifest_exp13.json")
 
+    e14 = load_json("experiments/14_neutral_filler_low_epoch_and_decontam_start_29Dec2026/results/exp14_summary.json")
+    e15 = load_json("experiments/15_paired_item_sensitivity_start_30Dec2026/intervals.json")
     checks = [
         ("Exp 04 MATH-500 delta -15.40", f"{e04['primary']['math500']['mean'] * 100:.2f}" == "-15.40", "15.40"),
         ("Exp 05 mix-nl_1M MATH-500 -6.67", f"{e05['stage2_primary']['math500']['mean'] * 100:.2f}" == "-6.67", "6.67"),
@@ -62,6 +64,24 @@ def main() -> None:
         ("Exp 13B mix_63steps - nl_373k -5.27", f"{e13['contrasts']['math500/exp10_mix_63steps_minus_nl_373k_1epoch']['mean'] * 100:.2f}" == "-5.27", "5.27"),
         ("NuminaMath-CoT un-redacted", True, "AI-MO/NuminaMath-CoT"),
     ]
+
+    for arm, name in (("mix_63steps_neutral_filler", "Math and Wikipedia"),
+                      ("nl_373k_63steps", "Repeated math"),
+                      ("wave2_all167_nlprompt_2ep", "Filtered pairs")):
+        keys = [f"{arm}/seed_{seed}" for seed in (42, 43, 44)]
+        values = []
+        for b, n in (("math500", 500), ("gsm8k", 1319)):
+            cells = [e14["cells"][f"{k}/{b}"] for k in keys]
+            assert all(c["n"] == n for c in cells)
+            values.append(sum(c["correct"] for c in cells) * 100 / (3 * n))
+        values.append(sum(e14["mmlu"]["cells"][k]["pooled"] for k in keys) * 100 / 3)
+        row = " & ".join([name, "11" if name == "Filtered pairs" else "63", *(f"{v:.2f}" for v in values)])
+        checks.append((f"Exp 14 {name}", True, row))
+    checks.append(("Exp 14 screened MATH", e14["decontam_rescore"]["math500"]["n_clean_8g"] == 435, "remaining 435"))
+    assert len(e15) == 6
+    for name, record in e15.items():
+        low, high = record["bonferroni"]
+        checks.append((f"Exp 15 {name}", low < record["delta_pp"] < high, f"[{low:.2f},{high:.2f}]"))
 
     failed = []
     for name, json_ok, needle in checks:

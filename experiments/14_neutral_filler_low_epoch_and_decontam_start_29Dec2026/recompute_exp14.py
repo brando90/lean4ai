@@ -9,6 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EXP04 = HERE.parent / "04_h1_format_controlled_seed_replication_start_13Dec2026"
 sys.path.insert(0, str(EXP04))
+import sympy  # noqa: F401,E402  Load before the frozen one-second per-answer timeout.
 import grader_v2 as g2  # noqa: E402
 
 SEEDS = (42, 43, 44)

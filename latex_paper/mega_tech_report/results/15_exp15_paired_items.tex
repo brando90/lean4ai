@@ -1,0 +1,37 @@
+%% title: Exp 15. Sensitivity to benchmark questions (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 12:24
+%% experiment: 15_paired_item_sensitivity_start_30Dec2026
+%% headline: The screened 2M deficit and opposite effects of training duration persist under paired question resampling.
+
+\subsection*{Question}
+Do the comparisons depend on the particular questions in each benchmark?
+We fixed the six comparisons after inspecting aggregate results and before resampling.
+This is exploratory reuse of predictions, with no additional training or inference.
+
+\subsection*{Benchmark accuracy differences in percentage points}
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+First minus second & Sample & Difference & 95\% interval & Adjusted interval \\
+\midrule
+Lean vs.\ math, 2M & Screened 435 & $-15.40$ & $[-19.00,-11.88]$ & $[-20.31,-10.57]$ \\
+Lean vs.\ base, 2M & Screened 435 & $-6.05$ & $[-10.19,-1.92]$ & $[-11.65,-0.46]$ \\
+Lean vs.\ Wikipedia & MATH-500 & $+0.20$ & $[-2.73,3.20]$ & $[-3.80,4.20]$ \\
+11 vs.\ 60 updates & MATH-500 & $+9.80$ & $[5.93,13.67]$ & $[4.60,15.07]$ \\
+Lean vs.\ Wikipedia & GSM8K 1,319 & $+1.82$ & $[0.51,3.13]$ & $[0.05,3.61]$ \\
+11 vs.\ 60 updates & GSM8K 1,319 & $-7.15$ & $[-9.30,-5.03]$ & $[-10.06,-4.32]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+We averaged binary correctness within each question over seeds 42--44, keeping one base evaluation fixed.
+We drew 100,000 paired bootstrap samples per row and used percentile intervals with a Bonferroni family coverage target of 95\% across six rows.
+The screened questions are the 435 MATH-500 items retained in Exp.~14.
+The filler contrast compares 63-update mixtures and the schedule contrast uses the same 167 pairs.
+
+\subsection*{Limits}
+The two schedule intervals have opposite signs.
+The MATH-500 mixture contrast allows effects in either direction.
+The lower bound for the GSM8K mixture comparison is only 0.05 points.
+All intervals condition on the trained models and assume exchangeable questions.
+They omit uncertainty from retraining and cannot establish generalization to other tasks.

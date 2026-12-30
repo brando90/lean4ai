@@ -24,6 +24,7 @@ EXP05_RUNS = HERE.parent / "05_stage2_mixture_clean_and_mmlu_start_25Dec2026" / 
 EXP10_RUNS = HERE.parent / "10_step_matched_mixture_and_lr_sensitivity_start_26Dec2026" / "results" / "runs"
 EXP13_RUNS = HERE.parent / "13_unconfounded_wave2_and_mix_controls_start_28Dec2026" / "results" / "runs"
 sys.path.insert(0, str(EXP04))
+import sympy  # noqa: F401,E402  Load before the frozen one-second per-answer timeout.
 import grader_v2 as g2  # noqa: E402
 
 em = g2.em
@@ -76,7 +77,10 @@ def welch_t(xs: list[float], ys: list[float]) -> dict[str, Any]:
 
 
 def load_preds(path: Path, bench: str) -> dict[str, dict[str, Any]]:
-    rows = em.load_saved_rows(path)
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    n = {"MATH-500": 500, "GSM8K": 1319}[bench]
+    if len(rows) != n or len({str(r["id"]) for r in rows}) != n or any(type(r["correct"]) is not bool for r in rows):
+        raise ValueError(f"Missing, duplicate or ungraded predictions in {path}")
     out = {}
     for r in rows:
         raw = r.get("pred_raw") or ""
@@ -106,12 +110,21 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=HERE / "results" / "exp14_summary.json")
     args = ap.parse_args()
 
+    # Missing historical runs once produced a plausible but incomplete summary.
+    required = [*(args.runs / a / f"seed_{s}" for a in ARMS for s in SEEDS),
+                *(EXP10_RUNS / "mix_63steps" / f"seed_{s}" for s in SEEDS),
+                *(EXP13_RUNS / a / f"seed_{s}" for a in ("nl_373k_1epoch", "wave2_all167_nlprompt") for s in SEEDS)]
+    for root in required:
+        for _, fname in BENCH.values():
+            if not (root / "eval_boxed_instruction" / fname).is_file():
+                raise FileNotFoundError(f"Missing raw predictions in {root}. For public replay use verify_numbers.py.")
     res: dict[str, Any] = {
         "label": "benchmark score; Exp 14 neutral-filler step-matched control (63st), 63-step NL control, 2-epoch Wave 2 control (11st), and decontaminated Exp 04/10/13 audit; grader v2.1; no Lean check; no DT",
         "cells": {},
         "contrasts": {},
         "mmlu": {"cells": {}, "contrasts": {}},
         "decontam_rescore": {},
+        "interpretation": "Decision labels reproduce the frozen rules. They do not establish equivalence or identify causal mechanisms.",
         "prereg_verdicts": {},
     }
 
@@ -262,6 +275,8 @@ def main() -> None:
         )
         res["prereg_verdicts"]["H14C_1"] = "DECONTAM_ROBUSTNESS_CONFIRMED" if ok else "DECONTAM_SENSITIVE"
 
+    if len(res["mmlu"]["cells"]) != 9 or len(res["prereg_verdicts"]) != 3:
+        raise ValueError("Incomplete MMLU or screening results. Refusing to overwrite the summary.")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"prereg_verdicts": res["prereg_verdicts"], "math500_contrasts": {k: v for k, v in res["contrasts"].items() if k.startswith("math500/")}}, indent=2))

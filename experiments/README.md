@@ -17,7 +17,7 @@
 
 | Path | Purpose | Status |
 |---|---|---|
-| [`RESULTS.md`](RESULTS.md) | Public consolidated metrics (`Lean-checked`, `benchmark score`, `reading`, `no DT`) | Active (`12-29-2026`) |
+| [`RESULTS.md`](RESULTS.md) | Public consolidated metrics (`Lean-checked`, `benchmark score`, `reading`, `no DT`) | Active (`12-30-2026`) |
 | [`ISSUES.md`](ISSUES.md) | Inventory of folded PRs (`#2`–`#6`), branches, and closed GitHub Issue `#1` | Active (`0` open PRs/issues) |
 | [`lean2agi_tmlr_2026/`](lean2agi_tmlr_2026/) | Joint paper governance (`qa.md`, `mega_prompt.md`, `HYPOTHESIS_CRITICAL_AUDIT_11-29-2026.md`) | Active |
 | [`lean_to_nl_modern_pilot_2026/`](lean_to_nl_modern_pilot_2026/) | Mathlib `v4.35.0` round-trip pilot (`167/200`) & staleness audit | Folded (`11-29-2026`) |
@@ -37,5 +37,5 @@
 | [`12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/`](12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/) | Wave 2 mini-scale 4-arm controlled factorial (`33,303` tokens, `60` steps) bridging Mathlib `v4.35.0` filter to SFT | Done (`12-27-2026`): NL prompt (`72` rows) scores `+10.27 pp` over bare-ID (`167` rows, `p = 0.0142`, confounded by row count & response masking), neutral vs base (`+0.13 pp`), still trails NL math `-12.27 pp` (`p = 0.00074`) |
 | [`13_unconfounded_wave2_and_mix_controls_start_28Dec2026/`](13_unconfounded_wave2_and_mix_controls_start_28Dec2026/) | Response-token-matched Wave 2 prompt isolation (`167/167` filtered statements + unchecked proofs, exact `30,215` resp tokens, `60` steps) + Exp 10 additive-data control (`nl_373k_1epoch`, `770` rows, `25` steps) | Done (`12-28-2026`, `9/9` cells, `0` mismatches): **13A** `nlprompt - idprompt = -2.13 pp` (`p = 0.396`, ns; `-10.33 pp` vs base `p = 0.00216` — Exp 12 `+10.27 pp` advantage did not survive response-token matching); **13B** `mix_63steps - nl_373k_1epoch = -5.27 pp` (paired `p = 0.02335`, Welch `p = 0.0200`, 63 vs 25 steps without neutral-filler control) |
 | [14_neutral_filler_low_epoch_and_decontam_start_29Dec2026/](14_neutral_filler_low_epoch_and_decontam_start_29Dec2026/results.md) | Filler, schedule and prompt overlap controls | 9/9 complete |
-| [15_paired_item_sensitivity_start_30Dec2026/](15_paired_item_sensitivity_start_30Dec2026/results.md) | Paired question sensitivity on saved predictions | [Frozen plan](15_paired_item_sensitivity_start_30Dec2026/PREREG.md) |
+| [15_paired_item_sensitivity_start_30Dec2026/](15_paired_item_sensitivity_start_30Dec2026/results.md) | Paired question sensitivity on saved predictions | 6/6 complete. [Frozen plan](15_paired_item_sensitivity_start_30Dec2026/PREREG.md) |
 | `march/` & `pass_at_k/` | Early historical scripts/logs | Historical |
