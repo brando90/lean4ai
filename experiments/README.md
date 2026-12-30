@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/README.md>
 
-**Date:** 12-28-2026
+**As of 12-30-2026.**
 
 **TLDR:** All new work in `brando90/lean4ai` lives in experiment folders directly on `main` rather than feature branches, pull requests, or GitHub issues ([`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md), [`.cursor/rules/`](../.cursor/rules/experiment-folders-on-main.mdc)). Consolidated public results live in [`RESULTS.md`](RESULTS.md); archived PRs/branches/issues live in [`ISSUES.md`](ISSUES.md).
 
@@ -36,4 +36,6 @@
 | [`11_cross_family_llama3_replication_start_26Dec2026/`](11_cross_family_llama3_replication_start_26Dec2026/) | Cross-family step-matched (`129` updates, `~1.23M` Lean vs `2.00M` NL tokens) replication on `NousResearch/Meta-Llama-3.1-8B` (Sherlock L40S) | Done (`12-28-2026`, `7/7` cells): **H1 refuted (harm)** — GSM8K `-15.34 pp` (`p = 0.00236`, `0.15%` no-answer, boxed-only `18.5–21.3%` vs `52.9–56.0%`, `+15.74 pp` vs base); MATH-500 `-16.40 pp` (`p = 0.00064`, format-confounded `86.0%` no-answer from `7.0%` base); MMLU Math `+1.42 pp` (`p = 0.104`, ns) |
 | [`12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/`](12_wave2_pilot_filtered_vs_unfiltered_sft_start_26Dec2026/) | Wave 2 mini-scale 4-arm controlled factorial (`33,303` tokens, `60` steps) bridging Mathlib `v4.35.0` filter to SFT | Done (`12-27-2026`): NL prompt (`72` rows) scores `+10.27 pp` over bare-ID (`167` rows, `p = 0.0142`, confounded by row count & response masking), neutral vs base (`+0.13 pp`), still trails NL math `-12.27 pp` (`p = 0.00074`) |
 | [`13_unconfounded_wave2_and_mix_controls_start_28Dec2026/`](13_unconfounded_wave2_and_mix_controls_start_28Dec2026/) | Response-token-matched Wave 2 prompt isolation (`167/167` filtered statements + unchecked proofs, exact `30,215` resp tokens, `60` steps) + Exp 10 additive-data control (`nl_373k_1epoch`, `770` rows, `25` steps) | Done (`12-28-2026`, `9/9` cells, `0` mismatches): **13A** `nlprompt - idprompt = -2.13 pp` (`p = 0.396`, ns; `-10.33 pp` vs base `p = 0.00216` — Exp 12 `+10.27 pp` advantage did not survive response-token matching); **13B** `mix_63steps - nl_373k_1epoch = -5.27 pp` (paired `p = 0.02335`, Welch `p = 0.0200`, 63 vs 25 steps without neutral-filler control) |
+| [14_neutral_filler_low_epoch_and_decontam_start_29Dec2026/](14_neutral_filler_low_epoch_and_decontam_start_29Dec2026/results.md) | Filler, schedule and prompt overlap controls | 9/9 complete |
+| [15_paired_item_sensitivity_start_30Dec2026/](15_paired_item_sensitivity_start_30Dec2026/results.md) | Paired question sensitivity on saved predictions | [Frozen plan](15_paired_item_sensitivity_start_30Dec2026/PREREG.md) |
 | `march/` & `pass_at_k/` | Early historical scripts/logs | Historical |

@@ -9,6 +9,8 @@
 
 ---
 
+[Experiment 15](experiments/15_paired_item_sensitivity_start_30Dec2026/PREREG.md) tests whether the observed transfer differences persist when benchmark questions vary.
+
 ## Ranked Experiment-Impact Guide (Sorted Highest-to-Lowest Paper Impact, 12-28-2026)
 
 *Use this table to triage which experiments belong in the Main Body, Core Appendix, Supplementary Material, or Archive. Every quantitative claim preserves its evidence label (`Lean-checked`, `benchmark score`, `reading`; none use differential testing, `no DT`).*
