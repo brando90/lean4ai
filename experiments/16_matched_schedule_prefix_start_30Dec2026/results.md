@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/16_matched_schedule_prefix_start_30Dec2026/results.md> · [Companion Doc](https://docs.google.com/document/d/1zxMVJtTL9Sro3XYv_K6G65Sdu_QJ1SavRogLdGtKQ0Q/edit)
 
-**Status:** RUNNING (started 12-30-2026 19:50 CST). **Last updated:** 12-30-2026 19:55 CST.
+**Status:** RUNNING (started 12-30-2026 19:50 CST). **Last updated:** 12-30-2026 20:11 CST.
 
 The [plan](PREREG.md) at [1106a7e](https://github.com/brando90/lean4ai/commit/1106a7ead50a195f2a8b93e61ec0d823ba019405) separates the effect of changing the schedule at 11 updates from continuing the same run to 60 updates.
 

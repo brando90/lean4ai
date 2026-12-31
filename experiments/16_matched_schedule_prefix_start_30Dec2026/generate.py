@@ -40,9 +40,9 @@ def main() -> None:
     from vllm import LLM, SamplingParams
     from vllm.lora.request import LoRARequest
 
-    settings = dict(model=MODEL, revision=REV, dtype="bfloat16", max_model_len=4096,
-                    enable_lora=True, max_lora_rank=16, max_loras=1, max_num_seqs=256,
-                    gpu_memory_utilization=0.72, generation_config="vllm", seed=0)
+    settings = dict(model=MODEL, revision=REV, tokenizer_revision=REV, dtype="bfloat16", max_model_len=4096,
+                    enable_lora=True, max_lora_rank=16, max_loras=1, max_num_seqs=512,
+                    gpu_memory_utilization=0.80, generation_config="vllm", seed=0)
     (args.root / "engine.json").write_text(json.dumps(dict(vllm=vllm.__version__, **settings), indent=2) + "\n")
     llm = LLM(**settings)
     for i, (seed, arm) in enumerate([(s, a) for s in SEEDS for a in "PLS"], 1):

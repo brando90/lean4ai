@@ -64,3 +64,17 @@ def test_replay() -> None:
     assert analyze(True) == json.loads((RESULTS / "historical_summary.json").read_text())
     if (RESULTS / "new.json").exists():
         assert analyze(False) == json.loads((RESULTS / "summary.json").read_text())
+
+
+def test_incomplete_archive(tmp_path) -> None:
+    from pack import MODEL, REV, ROOT, pack, receipts, sha
+
+    pairs = next(ROOT.glob("lean_to*/file_context_roundtrip/pairs_v2_survivors.jsonl"))
+    env = dict(model=MODEL, revision=REV, pairs_sha256=sha(pairs))
+    (tmp_path / "environment.json").write_text(json.dumps(env))
+    assert receipts(tmp_path, partial=True)["engine"] is None
+    assert not any(task["cells"] for task in pack(tmp_path, False, partial=True).values())
+    with pytest.raises(FileNotFoundError):
+        pack(tmp_path, False)
+    with pytest.raises(FileNotFoundError):
+        receipts(tmp_path)
