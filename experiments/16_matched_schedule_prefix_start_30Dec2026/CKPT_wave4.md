@@ -1,6 +1,6 @@
 # Experiment 16 checkpoint (12-30-2026)
 
-**As of 12-30-2026 20:17 CST.** Sole owner and notifier Codex (personal-codex). Budget $0.00. Started 19:44:10 CST. Stop polling by 20:29:10 CST. End wrapper by 21:14:10 CST.
+**As of 12-30-2026 20:27 CST.** Sole owner and notifier Codex (personal-codex). Budget $0.00. Started 19:44:10 CST. Stop polling by 20:29:10 CST. End wrapper by 21:14:10 CST.
 
 ## Goal and allocation
 
@@ -8,7 +8,7 @@ Run the [frozen design](PREREG.md) with one empty H200 on skampere2 (candidate 6
 
 ## Status
 
-Training started on H200 device 6. No new benchmark scores yet. See [live results](results.md). Do not repeat Experiments 14 or 15.
+All nine training checkpoints verified. Evaluation running. See [live results](results.md). Do not repeat Experiments 14 or 15.
 
 ## Brando to-do
 
@@ -21,3 +21,4 @@ None.
 12-30-2026 20:11 CST -- Verified offline CPU load of all 398 weight groups, float32 trainable adapter parameters, token counts and benchmark keys. GPU guard still waiting. Stop acquiring at 20:25 CST, deadline 20:28:15 CST for any foreground work, no further polling past 20:29:10 CST. Hold covers automated Stanford Claude. Use the authorized Grok 4.7 High fallback once, with a 480-second cap and local log at ~/.agent-tasks/12-30-2026-lean4ai-wave4/light-qa.jsonl. No additional reviews.
 12-30-2026 20:17 CST -- Guard verified empty H200 device 6 before launch at 20:17:26. Direct process 2049491 on skampere2, no Slurm ID. Observed 98% utilization and 104,457 MiB reserved. Local and remote SHA-256 checks agree for train.py, generate.py and run.sh.
 12-30-2026 20:19 CST -- S42 and P42 saved. Observed about 2.4 seconds per update, implying training through about 20:26. Before any generation, set the queued evaluation phase to finish by 20:42:15 CST (minute 58) so it can complete normally without polling. The training cap stays at 20:28:15. The remote next-phase launcher requires nine receipts and runs the identical committed run.sh (local copy named wave4_batch.sh) with the evaluation deadline. No schedule, data, analysis or device changes. Snapshot at minute 45, then no polling. Use the single foreground command's exit receipt and GPU cleanup output for final accounting.
+12-30-2026 20:27 CST -- Training completed and device 6 returned to 0 MiB at 20:26:32 CST. Verified 9/9 distinct adapter hashes, full streams and schedules. Target tokens including end tokens matched at 63,692, 64,071 and 64,332 for the three S/P pairs. Direct generation batch 2214730 started on the same empty device at 20:26:32, log generate.log.
