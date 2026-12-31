@@ -4,7 +4,7 @@
 \subsection{Controlled 2026 fine-tuning on public informalized Lean}
 \label{sec:controlled2026}
 
-\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, 08a, 10, 11, 12, 13, 14A and 14B), together with diagnostic and audit analyses (Exp.~02, 06, 07, 09, and 15) on \texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} with LoRA, using the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})}, our 167 Mathlib~v4.35.0 round-trip survivors, and token-matched natural-language mathematics controls (\texttt{AI-MO/NuminaMath-CoT}).
+\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, 08a, 10, 11, 12, 13, 14A and 14B), together with diagnostic and audit analyses (Exp.~02, 06, 07, 09, 15 and 17) on \texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} with LoRA, using the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})}, our 167 Mathlib~v4.35.0 round-trip survivors, and token-matched natural-language mathematics controls (\texttt{AI-MO/NuminaMath-CoT}).
 Every run uses seeds 42, 43, and 44 unless noted, greedy decoding, and the same LoRA recipe.
 All accuracies in this subsection are \textbf{benchmark scores} (no Lean check, no differential testing).
 From Exp.~03 onward, evaluation appends the instruction ``Put your final answer within \verb|\boxed{}|.'' and, from Exp.~04 onward, grades with a tuple- and percent-aware grader (v2.1); the instruction removes about half of the answer-format penalty described below.
@@ -201,6 +201,43 @@ On the 435 screened questions, Lean trailed math by 15.40 points (Lean minus mat
 For the Lean minus Wikipedia mixtures, MATH-500 remained inconclusive ($+0.20$, $[-3.80,4.20]$), while GSM8K narrowly favored Lean ($+1.82$, $[0.05,3.61]$).
 For 11 minus 60 updates on the filtered pairs, the intervals had opposite signs on MATH-500 ($+9.80$, $[4.60,15.07]$) and GSM8K ($-7.15$, $[-10.06,-4.32]$).
 These intervals assume exchangeable questions within each sample and omit training uncertainty.
+
+\paragraph{Exp.~16. Sensitivity to unextracted answers.}
+% Provenance: experiments/16_matched_schedule_prefix_start_30Dec2026/results/historical_summary.json.
+Across the earlier 11- and 60-update pilots, the grader found no answer in 163 and 298 of 1,500 MATH-500 responses, respectively.
+If we allow only missing answers to change grade, the 11-minus-60 difference ranges from $-10.07$ to $+20.67$ points.
+We obtain the lower endpoint by crediting every missing answer at 60 updates alone and the upper by crediting those at 11 updates alone.
+On GSM8K, only 7 of 3,957 responses at 11 updates and none at 60 lacked an answer.
+Even the most favorable reassignment leaves the shorter schedule behind ($[-7.15,-6.97]$ points).
+These are bounds on possible regradings, not confidence intervals.
+
+\paragraph{Exp.~17. Which answer pairs account for the gaps?}
+% Provenance: experiments/17_paired_answer_transitions_start_30Dec2026/transitions.json.
+For each seed and question, we split the observed score difference according to whether the grader extracted both answers or only one.
+Two missing answers contribute zero.
+Both contributions use the full task denominator, so they add to the original gap before rounding.
+We fixed this exploratory analysis after seeing aggregate scores and the missing-answer bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Comparison & Task & Total & One missing & Both extracted & Adjusted interval \\
+\midrule
+Lean vs.\ math, 2M & MATH-500 & $-15.40$ & $-5.13$ & $-10.27$ & $[-14.00,-6.53]$ \\
+Lean vs.\ math, 2M & GSM8K & $-1.95$ & $0.00$ & $-1.95$ & $[-3.82,-0.10]$ \\
+11 vs.\ 60 updates & MATH-500 & $+9.80$ & $+7.33$ & $+2.47$ & $[-1.13,6.13]$ \\
+11 vs.\ 60 updates & GSM8K & $-7.15$ & $-0.08$ & $-7.08$ & $[-9.78,-4.37]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are percentage points.
+Intervals cover the both-extracted contribution only, with a 95\% family coverage target over four comparisons.
+For the 2M MATH-500 comparison, both answers were extractable in 1,258 of 1,500 pairs.
+Math alone was correct 216 times and Lean alone 62 times among those pairs.
+For the filtered pilot, the corresponding 1,084 pairs yielded 137 wins at 11 updates and 100 at 60.
+The adjusted interval for that contribution includes zero.
+Pairs with just one extracted answer account for the other 110 net gains (148 wins and 38 losses).
+Answer availability itself depends on training, so these counts cannot identify performance under a prompt that forces a valid answer.
 
 \paragraph{Exp.~11: cross-family replication on \texttt{Meta-Llama-3.1-8B}.}
 % Provenance: experiments/11_cross_family_llama3_replication_start_26Dec2026/results/exp11_llama3_summary.json.

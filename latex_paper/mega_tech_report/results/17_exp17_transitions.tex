@@ -1,0 +1,43 @@
+%% title: Exp 17. Which answer pairs account for the math gaps? (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 20:00
+%% experiment: 17_paired_answer_transitions_start_30Dec2026
+%% headline: Two thirds of the unfiltered MATH-500 deficit involved two extracted answers.
+
+\subsection*{What changed}
+On MATH-500, pairs with two extractable answers accounted for 154 of 231 net losses under unfiltered Lean.
+In the filtered pilot, pairs with one missing answer accounted for 110 of 147 net gains at 11 versus 60 updates.
+In contrast, 280 of the 283 net GSM8K losses at 11 updates involved two extracted answers.
+
+\subsection*{Contributions to benchmark accuracy in percentage points}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Comparison & Task & Total & One missing & Both & Adjusted interval \\
+\midrule
+Lean vs.\ math, 2M & MATH-500 & $-15.40$ & $-5.13$ & $-10.27$ & $[-14.00,-6.53]$ \\
+Lean vs.\ math, 2M & GSM8K & $-1.95$ & $0.00$ & $-1.95$ & $[-3.82,-0.10]$ \\
+11 vs.\ 60 updates & MATH-500 & $+9.80$ & $+7.33$ & $+2.47$ & $[-1.13,6.13]$ \\
+11 vs.\ 60 updates & GSM8K & $-7.15$ & $-0.08$ & $-7.08$ & $[-9.78,-4.37]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair compares the same question and seed on Qwen3-4B-Base.
+We used all 500 MATH-500 and 1,319 GSM8K questions in each of three seeds.
+Both contributions use the full denominator and add to the total before rounding.
+The adjusted interval applies to the contribution where both answers were extractable.
+The 2M comparison had 1,258/1,500 such pairs on MATH-500 and 3,957/3,957 on GSM8K.
+The filtered pilot had 1,084/1,500 and 3,950/3,957, respectively.
+
+\subsection*{Interpretation}
+We froze this exploratory analysis after seeing the earlier aggregate scores and missing-answer counts.
+We resampled questions 100,000 times per comparison with all seeds together.
+Bonferroni intervals target 95\% family coverage across four comparisons and omit training uncertainty.
+All three negative contributions in the table met the adjusted interval and seed agreement criterion.
+The positive MATH-500 contribution in the pilot was inconclusive.
+Because extraction depends on the model, these counts do not estimate the effect of forcing a valid answer.
+
+\href{https://github.com/brando90/lean4ai/blob/main/experiments/17_paired_answer_transitions_start_30Dec2026/results.md}{Results and replay}
+\quad\href{https://github.com/brando90/lean4ai/commit/182c70a}{Transition tables}
+\quad\href{https://docs.google.com/document/d/1zxMVJtTL9Sro3XYv_K6G65Sdu_QJ1SavRogLdGtKQ0Q/edit}{Companion document}

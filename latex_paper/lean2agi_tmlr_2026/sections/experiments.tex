@@ -16,33 +16,9 @@ Optimization hyperparameters for the main Qwen2-1.5B and Llama~3.1~8B corpus run
 \subsection{Withheld 2024 industry evaluation}
 \label{sec:heldback}
 
-\ifanonymous%
-Four 2024 industry fine-tuning evaluations (covering Qwen2-1.5B, Llama~3.1~8B, additional smaller open-weight recipe comparisons, and two setups of a proprietary 8B model) are omitted from this public manuscript pending written collaborator release approval.
-In the private draft record, these fine-tuned models did not establish a consistent gain on natural-language mathematics, and methodological confounds (missing no-Lean controls, unrecorded optimization recipes, and single-seed runs) block any causal attribution.
-The proprietary 8B evaluation also lacked a matched control without informalized Lean data, preventing isolation of any Lean-specific effect.
-If written release approval is declined for any withheld evaluation, those entries will be dropped permanently rather than paraphrased.
-\else%
-Table~\ref{tab:heldback} records the 2024 fine-tuning evaluations whose numerical scores are omitted from this public manuscript pending written collaborator approval.
-In the private draft record, these fine-tuned models did not establish a consistent gain on natural-language mathematics, and methodological confounds block any causal attribution.
-The proprietary 8B evaluation also lacked a matched control without informalized Lean data, preventing isolation of any Lean-specific effect.
-If written release approval is declined for any withheld table, those entries will be dropped permanently rather than paraphrased.
-
-\begin{table}[t]
-\centering
-\caption{\textbf{2024 industry fine-tuning evaluations remain withheld pending written collaborator approval.} Benchmark accuracies, standard errors, and curves for the proprietary 8B model are omitted from this public repository until Soonho Kong and Zhizhen Qin approve public release in writing.}
-\label{tab:heldback}
-\begin{tabular}{ll}
-\toprule
-Condition / Model family & Public release status \\
-\midrule
-Qwen2-1.5B on the informalized corpora & Omitted pending approval \\
-Llama~3.1~8B on the informalized corpora & Omitted pending approval \\
-Additional smaller open-weight runs and recipe comparisons & Omitted pending approval \\
-Proprietary 8B model (two training setups) & Omitted pending approval \\
-\bottomrule
-\end{tabular}
-\end{table}
-\fi%
+We exclude the 2024 industry evaluations from all quantitative comparisons.
+Missing controls, incomplete optimization records and single runs would prevent attributing changes to the training corpus.
+The underlying tables remain withheld pending written release approval.
 
 \subsection{Public historical course experiments}
 \label{sec:cs197}
@@ -52,7 +28,7 @@ Proprietary 8B model (two training setups) & Omitted pending approval \\
 \anon{A second preliminary course report (June 2024) fine-tuned Llama~3~8B with QLoRA~\citep{dettmers2023qlora} on a public DeepSeekMath-7B-Instruct informalization~\citep{shao2024deepseekmath} of LeanDojo.}{A second CS~197 PDF dated 06-14-2024 (Iddah Mlauzi, Nicolas Reinoza, Irfan Nafi, and Vedant Singh) fine-tuned Llama~3~8B with QLoRA~\citep{dettmers2023qlora} on the public DeepSeekMath-7B-Instruct informalization (\path{AI4M/leandojo-informalized}).}
 % Provenance: experiments/lean2agi_tmlr_2026/mega_prompt.md and qa.md (benchmark score, preliminary).
 On Hendrycks MATH (benchmark score, labeled preliminary by its authors), that report lists 15.2\% baseline, 18.3\% after informalized training, and 10.4\% on raw formal traces; on MMLU college mathematics (benchmark score), it lists 38\% baseline, 41\% informalized, and 34\% formal.
-An unrelated collaborator QLoRA pair in private internship logs used a different evaluation split and stays withheld; the two pairs must not be merged.
+These course results use a different evaluation split from the omitted industry runs.
 
 \subsection{Public 2026 Lean-checked measurements}
 \label{sec:public}
@@ -104,5 +80,5 @@ This measures statement round-trip survival as an automated fidelity proxy pendi
 \subsection{Remaining controlled evaluation: round-trip-filtered training data}
 \label{sec:planned}
 
-\anon{A planned scaling study remains unstarted (0 runs completed) and is kept separate from this report.}{The separate Pantograph SFT scaling plan (\path{experiments/pantograph_sft_scaling_2026/}) remains unstarted (zero runs completed) and is not part of this manuscript.} The controlled 2026 runs in Section~\ref{sec:controlled2026} include mini-scale round-trip-filtered pilots (Exp.~12--13, up to all 167 survivors / 30,215 response tokens), but not yet a 2M--8M token round-trip-filtered scaling arm.
+\anon{A planned scaling study remains unstarted (0 runs completed) and is kept separate from this report.}{The separate Pantograph SFT scaling plan (\path{experiments/pantograph_sft_scaling_2026/}) remains unstarted (zero runs completed) and is not part of this manuscript.} The controlled 2026 runs in Section~\ref{sec:controlled2026} include mini-scale round-trip-filtered pilots (Exp.~12--14, up to all 167 survivors / 30,215 response tokens), but not yet a 2M--8M token round-trip-filtered scaling arm.
 Any future modernization experiment for this line of work requires three controls on a license-clean public corpus (such as \anon{the public DeepSeekMath-informalized LeanDojo corpus}{\path{AI4M/leandojo-informalized}} or newly filtered Mathlib~v4.35.0 pairs): an unmodified base model, an informalized-Lean fine-tune filtered directly by the Lean-checked round-trip check, and a matched-size natural-language mathematics control trained under identical hyperparameters across multiple seeds.

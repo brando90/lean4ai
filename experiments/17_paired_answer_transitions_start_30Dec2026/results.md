@@ -1,6 +1,6 @@
 # Experiment 17. Where the observed accuracy differences arise (12-30-2026)
 
-**Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/17_paired_answer_transitions_start_30Dec2026/results.md>
+**Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/17_paired_answer_transitions_start_30Dec2026/results.md> · [Companion Doc](https://docs.google.com/document/d/1zxMVJtTL9Sro3XYv_K6G65Sdu_QJ1SavRogLdGtKQ0Q/edit)
 
 **Status:** DONE. **Last updated:** 12-30-2026 20:00 CST.
 

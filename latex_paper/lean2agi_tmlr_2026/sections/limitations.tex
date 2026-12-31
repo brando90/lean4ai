@@ -8,7 +8,9 @@ Several structural limitations govern both the withheld 2024 evaluations and the
 \item \textbf{Missing no-Lean and seed controls.} No 2024 fine-tuning run included a matched-recipe control without Lean-derived text, and no run repeated a random seed to quantify training variance.
 \item \textbf{Unrecorded optimization recipes.} Hyperparameters (learning rates, batch sizes, and epoch counts) for the main 2024 Qwen2-1.5B and Llama~3.1~8B runs were not preserved, preventing separation of data effects from optimization effects.
 \item \textbf{Filtered data and training duration.} We tested only 167 filtered statements with unchecked informal proofs and 30,215 response tokens.
-Changing the number of updates also changes repetition and the cosine learning-rate schedule.
+Experiments 13 and 14 changed repetition and the cosine learning-rate schedule together.
+An unextracted answer can reflect truncation, an unfinished solution or a format mismatch.
+The missing-answer bounds leave incorrect extractions unchanged.
 The 11-update comparison with base allows both gains and losses.
 A large-scale test of filtered data remains open.
 \item \textbf{In-domain proximity of the NL control corpus.} \texttt{AI-MO/NuminaMath-CoT} contains competition-style computational problems and boxed chain-of-thought solutions much closer to the MATH-500 and GSM8K evaluation distribution than Mathlib theorems, so Lean trailing NL is partly expected on computational benchmarks.

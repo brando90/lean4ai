@@ -2,24 +2,15 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Informalized Lean~4 proofs provide a well-defined candidate source for mathematical language-model training, and Lean~4 can check statement round-trip equivalence as an automated fidelity proxy pending human semantic audit.
-On 200 modern Mathlib~v4.35.0 declarations, 167 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) survive our Lean-checked round-trip filter as an automated statement-fidelity proxy pending human semantic audit.
-Separately, Lean-checked controls show that compile checking accepts 94.5\% of mismatched ProofNet statements, confirming that high Qwen3-Base compile pass@100 rates (0.967--0.995) do not establish translation fidelity or natural-language mathematical gains.
-On Qwen3-4B-Base, unfiltered informalized Lean trailed both the base model and natural-language math on MATH-500 at 2M and 8M tokens.
-The gap against natural-language math persisted under matched update counts and a lower learning rate.
-At 63 updates the Lean mixture scored above base but below math alone, as did a mixture with Wikipedia prose.
-On Meta-Llama-3.1-8B, Lean improved GSM8K accuracy over base but trailed natural-language math, and missing answers complicated interpretation of MATH-500.
-With all 167 filtered statements and their unchecked informal proofs, the shorter schedule recovered 9.80 MATH-500 points relative to the longer schedule while losing 7.15 on GSM8K.
-Both schedules scored above the base model on GSM8K, while the shorter schedule showed no clear MATH-500 gain over base.
-These data support task-specific conclusions about the tested training recipes.
-They leave open whether verifying proof content or scaling the filtered corpus improves transfer.
-We exclude the exploratory 2024 internship scores pending release approval.
+% Provenance: Experiments 04, 05b, 08a, 10, 11, 13--17 and the Mathlib pilot.
+On Qwen3-4B-Base, unfiltered informalized Lean trailed both the unchanged model and natural-language math training on MATH-500 at two token budgets.
+The gap against math persisted under matched update counts and a lower learning rate.
+Two thirds of the 2M gap came from pairs with an extracted answer on both sides.
+The result is specific to the tested recipes and tasks.
+For instance, Lean improved GSM8K accuracy over base on Meta-Llama-3.1-8B.
 
-\ifanonymous%
-This double-blind draft omits all author identities, institutional links, and withheld industry evaluation scores.
-Once collaborator approval and controlled license-clean ablations are settled, the final archival technical report and camera-ready version will reconcile author contributions and public tables.
-\else%
-This public manuscript is prepared for deposit at the Stanford Library (Stanford Digital Repository technical report) prior to submission to Transactions on Machine Learning Research (TMLR), pending written collaborator approval for any 2024 AWS internship tables.
-Joseph Rotella (Northeastern University) and Leonardo de Moura remain pending invitations and are excluded from the author block unless they confirm.
-Whether either Stanford CS~197 student team appears as co-authors or in acknowledgments on this joint manuscript remains an open decision; the standalone CS~197 paper (\path{latex_paper/lean4agi_cs197/}) lists Brando Miranda as senior (last) author and targets its own Stanford Library deposit.
-\fi%
+The Mathlib pilot illustrates why statement fidelity, answer format and transfer require separate measurements.
+Lean verified an equivalent reconstructed statement for 167 of 200 declarations, but the English proof steps remain unchecked.
+Most of the earlier MATH-500 gain from shortening training involved a missing answer.
+On GSM8K the shorter schedule lost accuracy even when both answers were extractable.
+A test of filtering itself needs a comparison drawn from the same source corpus with matched training exposure.

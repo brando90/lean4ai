@@ -1,0 +1,40 @@
+%% title: Exp 16. How much could unextracted answers change the schedule comparison? (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 19:55
+%% experiment: 16_matched_schedule_prefix_start_30Dec2026
+%% headline: Missing answers could erase the earlier MATH-500 gain, but cannot explain the GSM8K loss.
+
+\subsection*{Historical sensitivity check}
+The grader extracted fewer answers after 60 updates than after 11 on MATH-500.
+We asked how far the original difference could move if only missing answers changed grade.
+All 10,914 grades on the earlier Qwen3-4B-Base outputs matched the archived values.
+The runs used the same 167 statement-filtered Mathlib examples with unchecked informal proofs.
+Each arm includes seeds 42, 43 and 44.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Task & Missing at 11 & Missing at 60 & Gap & Possible range \\
+\midrule
+MATH-500 & 163/1,500 & 298/1,500 & $+9.80$ & $[-10.07,20.67]$ \\
+GSM8K & 7/3,957 & 0/3,957 & $-7.15$ & $[-7.15,-6.97]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The gap is 11 minus 60 updates in accuracy points.
+For the lower endpoint we credit every unextracted answer at 60 updates alone.
+For the upper endpoint we instead credit those at 11 updates alone.
+The bounds span zero on MATH-500 and stay negative on GSM8K for every seed.
+These bounds do not quantify sampling uncertainty or address errors in extracted answers.
+
+\subsection*{Design}
+The earlier runs changed the learning-rate schedule and exposure together.
+Experiment 16 specifies a checkpoint at update 11 of a 60-update run.
+Comparing it with the 11-update run controls exposure.
+Comparing it with the same run at update 60 measures what changes during continued training.
+The analysis plan predates new runs and the historical missing-answer calculation.
+The original aggregate scores were known.
+
+\href{https://github.com/brando90/lean4ai/blob/main/experiments/16_matched_schedule_prefix_start_30Dec2026/results.md}{Results and replay}
+\quad\href{https://github.com/brando90/lean4ai/commit/5ee085c}{Historical calculation}
+\quad\href{https://docs.google.com/document/d/1zxMVJtTL9Sro3XYv_K6G65Sdu_QJ1SavRogLdGtKQ0Q/edit}{Companion document}

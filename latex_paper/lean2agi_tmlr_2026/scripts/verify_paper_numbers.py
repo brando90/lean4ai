@@ -83,6 +83,42 @@ def main() -> None:
         low, high = record["bonferroni"]
         checks.append((f"Exp 15 {name}", low < record["delta_pp"] < high, f"[{low:.2f},{high:.2f}]"))
 
+    # Rebuild the signed terms from the paired tables instead of matching isolated numerals.
+    e16 = load_json("experiments/16_matched_schedule_prefix_start_30Dec2026/results/historical_summary.json")
+    e17 = load_json("experiments/17_paired_answer_transitions_start_30Dec2026/transitions.json")
+    for task, n in (("math500", 500), ("gsm8k", 1319)):
+        old = e16[task]
+        a, b = (old[k] for k in ("S", "L"))
+        gap = sum(a["correct"]) - sum(b["correct"])
+        low = (gap - sum(b["missing"])) * 100 / (3 * n)
+        high = (gap + sum(a["missing"])) * 100 / (3 * n)
+        assert abs(low - old["SL"]["mean_bounds_pp"][0]) < 1e-6
+        assert abs(high - old["SL"]["mean_bounds_pp"][1]) < 1e-6
+        if task == "math500":
+            checks.append(("Exp 16 MATH bounds", old["n"] == n, f"-{abs(low):.2f}$ to $+{high:.2f}"))
+        else:
+            checks.append(("Exp 16 GSM bounds", old["n"] == n, f"[{low:.2f},{high:.2f}]"))
+    for key, r in e17.items():
+        assert len(r["tables"]) == 3
+        both = missing = 0
+        for table in r["tables"]:
+            assert sum(map(sum, table)) == r["n"]
+            both += table[0][1] - table[1][0]
+            missing += table[0][2] - table[2][0]
+        terms = [(both + missing) * 100 / (3 * r["n"]), missing * 100 / (3 * r["n"]),
+                 both * 100 / (3 * r["n"])]
+        assert all(abs(r[k] - v) < 1e-6 for k, v in zip(("total_pp", "missing_pp", "both_pp"), terms))
+        prefix = r"Lean vs.\ math, 2M" if key.startswith("unfiltered") else r"11 vs.\ 60 updates"
+        task = "MATH-500" if key.endswith("math500") else "GSM8K"
+        numbers = [f"${v:+.2f}$" if v else "$0.00$" for v in terms]
+        lo, hi = r["adjusted"]
+        row = " & ".join([prefix, task, *numbers, f"$[{lo:.2f},{hi:.2f}]$"])
+        checks.append((f"Exp 17 {key}", lo < terms[-1] < hi, row))
+        if task == "MATH-500":
+            checks.append((f"Exp 17 {key} net count", True, f"{abs(both if both < 0 else missing)} of {abs(both + missing)}"))
+        if key == "schedule/gsm8k":
+            checks.append(("Exp 17 GSM net count", True, f"{abs(missing)} of {abs(both + missing)}"))
+
     failed = []
     for name, json_ok, needle in checks:
         if not json_ok:

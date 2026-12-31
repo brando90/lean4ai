@@ -1,6 +1,6 @@
 # Experiment 16. Training duration and learning-rate decay (12-30-2026)
 
-**Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/16_matched_schedule_prefix_start_30Dec2026/results.md>
+**Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/16_matched_schedule_prefix_start_30Dec2026/results.md> · [Companion Doc](https://docs.google.com/document/d/1zxMVJtTL9Sro3XYv_K6G65Sdu_QJ1SavRogLdGtKQ0Q/edit)
 
 **Status:** RUNNING (started 12-30-2026 19:50 CST). **Last updated:** 12-30-2026 19:55 CST.
 

@@ -6,38 +6,36 @@ Lean~\citep{demoura2021lean4} and Mathlib~\citep{mathlib2020} contain hundreds o
 Language models learn mathematics mostly from natural-language text whose reasoning steps are never formally verified.
 Turning verified Lean~4 proofs into natural-language problem--solution text, a process called \emph{informalization}, offers a direct route to convert formal libraries into natural-language training data.
 
-Prior attempts to train language models on informalized proofs rest on two fragile assumptions.
-First, exploratory pipelines assume that prompt-generated English rewrites faithfully preserve the mathematical content of the original Lean statements.
-Second, standard evaluation scripts often treat Lean compilation (\emph{compile pass@k}) as a proxy for semantic translation fidelity, even though a well-typed statement can express a completely unrelated theorem.
+Two questions determine how much confidence to place in this training signal.
+Does the English text preserve the theorem that Lean verified?
+And does training on that text help a model solve mathematical problems in English?
+Even perfect translations might teach proof exposition at the expense of the calculations and final answers these benchmarks reward.
 
-We challenge both assumptions and document the current public record honestly.
-Exploratory fine-tuning runs across earlier course projects and a 2024 industry evaluation yielded mostly negative or confounded results on natural-language mathematics benchmarks, including GSM8K~\citep{cobbe2021gsm8k}, MATH~\citep{hendrycks2021math}, Putnam-AXIOM and Putnam-$\lambda$~\citep{gulati2025putnamaxiom}, and MMLU subsets~\citep{hendrycks2021mmlu}.
-Meanwhile, Lean-checked controls show that compile checking accepts 94.5\% of ProofNet gold statements taken from mismatched tasks, confirming that compile rates cannot validate translation quality.
+Compilation alone gives little protection against a change in meaning.
+Lean accepts 94.5\% of ProofNet statements deliberately paired with the wrong problem.
+We therefore ask a second model to reconstruct the statement from its English translation without seeing the original declaration.
+Lean checks whether the reconstruction and the original are definitionally equal or provably equivalent.
+On Mathlib~v4.35.0, 167 of 200 statements pass this check (83.5\%, 95\% Wilson interval 77.7--88.0\%).
+This check leaves the accompanying English proofs unverified.
 
-To replace compile-only heuristics and unverified prose readings, we instantiate a \emph{Lean-checked round-trip fidelity filter} on modern Mathlib~v4.35.0.
-Given a Lean~4 declaration and short surrounding file context, a writer model produces a natural-language statement and proof, and an independent model re-formalizes that natural language back into Lean~4 without seeing the original code.
-Lean then checks whether the original and re-formalized statements are definitionally equal or provably equivalent under automated tactics.
+For the transfer question, we compare informalized Lean, natural-language math training and the unchanged base model.
+We evaluate competition mathematics on MATH-500~\citep{hendrycks2021math} and grade-school word problems on GSM8K~\citep{cobbe2021gsm8k}.
+A model can lose a point by giving the wrong answer or by producing no answer the grader recognizes.
+We pair outputs by question and training seed to distinguish these outcomes.
 
-In our 200-statement pilot on Mathlib~v4.35.0, 167 statements (83.5\%, 95\% Wilson confidence interval 77.7--88.0\%) survive the Lean-checked round trip.
-Separately, public Qwen3-Base evaluations on ProofNet-v3 (183 test tasks, 100 samples each) reach compile pass@100 rates of 0.967--0.995 while measuring syntax and type-checking rather than semantic equivalence.
-None of these public 2026 measurements use differential testing (no DT).
-We ran controlled fine-tuning on the unfiltered public informalized LeanDojo corpus across both Qwen3-4B-Base and Meta-Llama-3.1-8B (Section~\ref{sec:controlled2026}), together with a mini-scale four-arm factorial bridging our 167 Mathlib~v4.35.0 round-trip survivors to downstream fine-tuning.
-
-\anon{This manuscript records the public-safe state of our joint investigation across two separate tracks.
-A prior course technical report remains distinct from this work, and 2024 industry internship benchmark tables---including those for a proprietary 8B model---are withheld from this version pending collaborator release approval.}{This manuscript records the public-safe state of the joint investigation by Brando Miranda (first author), Soonho Kong (Amazon Web Services, AWS), and Zhizhen Qin (AWS), kept distinct from the prior Stanford CS~197 technical report (\path{latex_paper/lean4agi_cs197/}, where Brando Miranda is senior author).
-The 2024 AWS internship benchmark tables sent in archive form on 11-01-2026---including scores for a proprietary 8B model---are intentionally omitted from this public source pending written collaborator approval (Section~\ref{sec:heldback}).}
-
-We make the following contributions:
+% Provenance: Experiments 04, 05b, 11 and 13--17.
+Our main findings are as follows.
 \begin{enumerate}
-\item We separate verified public 2026 Lean-checked measurements from withheld 2024 industry benchmark evaluations and document the exact confounds---missing no-Lean controls, unrecorded recipes, and unresolved corpus licensing---that prevent positive causal claims.
-\item We demonstrate with Lean-checked ProofNet-v3 controls and Qwen3-Base pass@k measurements that compile success does not measure translation fidelity.
-\item We compare informalized Lean with natural-language math in seed-replicated fine-tuning (Section~\ref{sec:controlled2026}).
-On Qwen3-4B-Base, unfiltered Lean trails the natural-language control on MATH-500 by 15.40 points at 2M tokens and 15.73 points at 8M tokens under the same answer instruction.
-The 2M gap persists after we exclude 65 questions with shared eight-word sequences.
-At 63 updates the Lean and Wikipedia mixtures differ by only 0.20 points, so the mixture evidence alone cannot isolate a penalty specific to Lean.
-A three-seed step-matched cross-family replication on Meta-Llama-3.1-8B ($\approx$1.23M Lean vs.\ 2.00M NL tokens) shows inferior generative transfer on GSM8K ($-15.34$ points vs.\ NL, $p = 0.00236$, with 0.15\% unanswered, while $+15.74$ points above base) alongside a format-confounded drop on MATH-500 ($-16.40$ points, $p = 0.00064$, 86.0\% unanswered from a 7.0\% base).
-\item We evaluate the round-trip filter on 200 Mathlib~v4.35.0 declarations alongside an audit of 2023 LeanDojo theorem names.
-Of these declarations, 167 pass the statement check.
-Fine-tuning on all 167 with unchecked informal proofs shows no clear prompt advantage at 60 updates.
-At 11 updates, MATH-500 accuracy recovers to near base and GSM8K accuracy falls relative to 60 updates but remains above base.
+\item On Qwen3-4B-Base, unfiltered Lean trailed natural-language math by 15.40 MATH-500 points at 2M tokens and 15.73 at 8M.
+The 2M gap persisted after removing 65 questions with eight-word overlaps and under matched update counts in a separate control.
+At 2M, pairs with two extracted answers accounted for 154 of 231 net losses across three seeds.
+\item Relative to base, transfer depended on the benchmark.
+On Meta-Llama-3.1-8B, Lean gained 15.74 points on GSM8K but trailed natural-language math by 15.34 points.
+On MATH-500, 86.0\% of the Lean outputs lacked an extractable answer, limiting the cross-model comparison.
+\item With the 167 filtered statements and their unchecked proofs, the shorter schedule gained 9.80 MATH-500 points and lost 7.15 on GSM8K.
+Missing answers were involved in 110 of 147 net gains on MATH-500 but only 3 of 283 net losses on GSM8K.
 \end{enumerate}
+
+These comparisons test specific training recipes (Section~\ref{sec:controlled2026}).
+The filtered pilot and unfiltered study differ in corpus, scale and exposure, so their difference cannot establish the effect of filtering.
+We exclude unpublished industry scores from the evidence (Section~\ref{sec:heldback}).

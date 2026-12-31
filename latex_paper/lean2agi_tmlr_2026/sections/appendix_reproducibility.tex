@@ -18,7 +18,7 @@ Measurement & Evidence label & Denominator / Split & Toolchain / Source \\
 Mismatched-task compile control & Lean-checked (no DT) & ProofNet / MiniF2F & \anon{Prior autoformalization control~\citep{chan2025leaning}}{\path{brando90/agi4lean} (\path{03_passk_small_models})} \\
 Qwen3-Base compile pass@$k$ & Lean-checked (no DT) & 183 tasks ($N=100$) & Lean~4.15 + Mathlib (\anon{public runner}{\path{experiments/qwen3_repro_2026_11_01/}}) \\
 Mathlib round-trip fidelity filter & Lean-checked (no DT) & 200 statements & Lean~v4.35.0 + Mathlib (\anon{pilot}{\path{experiments/lean_to_nl_modern_pilot_2026/}}) \\
-Controlled 2026 fine-tuning (Exp.~01--13) & Benchmark score (no DT) & MATH-500 (500), GSM8K (1,319), MMLU Math (470) & Qwen3-4B-Base \& Meta-Llama-3.1-8B, LoRA (\anon{experiment folders}{\path{experiments/01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/} through \path{experiments/13_unconfounded_wave2_and_mix_controls_start_28Dec2026/}}) \\
+Controlled fine-tuning and diagnostics (Exp.~01--17) & Benchmark score (no DT) & MATH-500 (500), GSM8K (1,319), MMLU Math (470) & Qwen3-4B-Base \& Meta-Llama-3.1-8B, LoRA (\anon{experiment folders}{\path{experiments/01_controlled_informalized_lean_sft_qwen3_start_29Nov2026/} through \path{experiments/17_paired_answer_transitions_start_30Dec2026/}}) \\
 Course Llama~3~8B QLoRA pilot & Benchmark score (prelim.) & MATH / MMLU subset & \anon{June 2024 course report on public informalized LeanDojo}{06-14-2024 CS~197 PDF on \path{AI4M/leandojo-informalized}} \\
 \bottomrule
 \end{tabular}
@@ -37,3 +37,14 @@ Before selecting the 200 pilot statements, we audited theorem-name survival from
 Across the 50,021 legacy rows, 40,149 (80.3\%) still exist, 742 (1.5\%) exist as deprecated symbols, and 9,130 (18.3\%; 9,129 of 50,020 distinct names) have been renamed or removed.
 Conversely, 80,469 of the 264,717 public non-deprecated theorems in Mathlib~\texttt{v4.35.0} (30.4\%) share a name in the full 2023 benchmark list, leaving 184,248 (69.6\%) unseen and motivating direct sampling from modern Mathlib rather than legacy dumps.
 Of 299 stratified candidates sampled across 27 Mathlib areas, 245 (81.9\%) compiled as standalone declarations with \texttt{sorry}, from which the first 200 compiling declarations formed the round-trip pilot.
+
+\subsection{Paired answer accounting}
+% Provenance: experiments/17_paired_answer_transitions_start_30Dec2026/PREREG.md and transitions.json.
+We classify outputs as correct, extracted but incorrect, or missing using the same grader throughout each paired comparison.
+A pair contributes $+1$ if only the first model is correct, $-1$ if only the second is correct and zero otherwise.
+For the both-extracted contribution we also set every pair with a missing answer to zero.
+We average over seeds 42--44 within each question before resampling 500 MATH-500 or 1,319 GSM8K questions with replacement.
+We use 100,000 paired draws per comparison and percentile endpoints at 0.00625 and 0.99375.
+A direction requires the adjusted interval to exclude zero and all three seeds to have the same strict sign.
+This criterion holds for both unfiltered comparisons and the GSM8K schedule comparison.
+The intervals condition on the fitted models and assume exchangeable questions.
