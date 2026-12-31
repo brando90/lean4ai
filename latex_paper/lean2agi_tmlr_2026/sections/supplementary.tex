@@ -23,7 +23,8 @@ The paired analyses use compact question-level scores.
 
 \subsection*{S2. Replaying the paired comparisons}
 From the corresponding experiment directory, run \path{verify_numbers.py} for Exp.~14 and \path{paired_items.py} for Exp.~15.
-For the historical part of Exp.~16 use \texttt{python3 verify\_numbers.py --historical}.
+For Exp.~16, run \texttt{python3 verify\_numbers.py} for the new trajectories.
+For the historical bounds use \texttt{python3 verify\_numbers.py --historical}.
 A score of 1 denotes a correct extracted answer, 0 an incorrect extracted answer and a question mark a missing answer.
 For Exp.~17, \path{transitions.py} reconstructs each joint table and the adjusted intervals.
 The joint tables use the full test set in every comparison and keep all three seed outcomes together when resampling a question.

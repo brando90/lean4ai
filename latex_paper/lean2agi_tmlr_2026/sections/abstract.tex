@@ -1,6 +1,6 @@
 % !TEX root = ../main.tex
 \begin{abstract}
-% Provenance: Experiments 04, 05b, 13, 14 and 17, plus the compilation control and Mathlib pilot.
+% Provenance: Experiments 04, 05b, 13, 14, 16 and 17, plus the compilation control and Mathlib pilot.
 % CS197 move 1: problem motivation (failure mode) -- language models learn math from unverified natural language while formal proof libraries contain machine-checked mathematics.
 Lean checks formal proofs, but language models trained on English translations see only the text those translations preserve.
 % CS197 move 2: assumption (setup bit) -- prior informalization pipelines assume that translating formal proofs into English text and checking compilation yields faithful, beneficial training data.
@@ -17,9 +17,10 @@ The filter leaves the informal proof steps unchecked.
 Across three seeds, Qwen3-4B-Base trained on unfiltered informalized Lean trailed token-matched natural-language math on MATH-500.
 The deficit averaged 15.40 percentage points at two million tokens and 15.73 points at eight million.
 At two million tokens, pairs with extractable answers on both sides accounted for 10.27 points of the deficit.
-The pattern differed in a pilot using the 167 filtered statements.
-Shortening training from 60 to 11 updates gained 9.80 MATH-500 points but cost 7.15 points on GSM8K.
-Pairs with a missing answer accounted for 7.33 points of the MATH-500 gain.
+On the 167 filtered examples, we compared checkpoints from the same training run.
+Stopping at update 11 instead of 60 gained 9.87 points on MATH-500 and lost 6.62 on GSM8K.
+Changing the learning-rate schedule at fixed exposure gave inconclusive differences on both tasks.
+Unextracted answers could account for the MATH-500 gain but cannot explain the GSM8K loss.
 % CS197 move 6: implication (north star) -- shifting informalization from unverified heuristics to machine-checked fidelity filtering and controlled license-clean ablations.
 The unfiltered deficit extends beyond missing answers, while the filtered pilot leaves the benefit of statement verification unresolved.
 \end{abstract}

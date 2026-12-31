@@ -13,8 +13,8 @@
 9 & 12-28-2026 & 13 & Exact 167/167 resp-match removes Exp 12 NL-prompt jump (-2.13 pp, p=0.396, -10.33 pp vs base); mix 63steps - nl 373k = -5.27 pp (p=0.0234, Welch p=0.0200). \\
 10 & 12-30-2026 & 14 & On MATH-500 the Lean mixture scores 0.20 points above Wikipedia. Shorter training gains 9.80 points but loses 7.15 on GSM8K. \\
 11 & 12-30-2026 & 15 & The screened 2M deficit and opposite effects of training duration persist under paired question resampling. \\
-12 & 12-30-2026 & 16 & Missing answers could erase the earlier MATH-500 gain, but cannot explain the GSM8K loss. \\
-13 & 12-30-2026 & 17 & Two thirds of the unfiltered MATH-500 deficit involved two extracted answers. \\
+12 & 12-30-2026 & 17 & Two thirds of the unfiltered MATH-500 deficit involved two extracted answers. \\
+13 & 12-30-2026 & 16 & Within a single run, the early checkpoint gained 9.87 MATH-500 points and lost 6.62 on GSM8K. \\
 \bottomrule
 \end{longtable}
 
@@ -74,11 +74,11 @@
 \input{results/15_exp15_paired_items}
 
 \clearpage
-\section{Exp 16. How much could unextracted answers change the schedule comparison? (12-30-2026)}
-\ResultMeta{12}{16}{12-30-2026 19:55}{16_matched_schedule_prefix_start_30Dec2026}
-\input{results/16_exp16_schedule}
+\section{Exp 17. Which answer pairs account for the math gaps? (12-30-2026)}
+\ResultMeta{12}{17}{12-30-2026 20:00}{17_paired_answer_transitions_start_30Dec2026}
+\input{results/17_exp17_transitions}
 
 \clearpage
-\section{Exp 17. Which answer pairs account for the math gaps? (12-30-2026)}
-\ResultMeta{13}{17}{12-30-2026 20:00}{17_paired_answer_transitions_start_30Dec2026}
-\input{results/17_exp17_transitions}
+\section{Exp 16. Stopping at 11 versus 60 updates (12-30-2026)}
+\ResultMeta{13}{16}{12-30-2026 20:36}{16_matched_schedule_prefix_start_30Dec2026}
+\input{results/16_exp16_schedule}

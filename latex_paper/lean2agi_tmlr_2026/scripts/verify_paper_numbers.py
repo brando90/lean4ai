@@ -119,6 +119,27 @@ def main() -> None:
         if key == "schedule/gsm8k":
             checks.append(("Exp 17 GSM net count", True, f"{abs(missing)} of {abs(both + missing)}"))
 
+    fresh = load_json("experiments/16_matched_schedule_prefix_start_30Dec2026/results/summary.json")
+    grades = load_json("experiments/16_matched_schedule_prefix_start_30Dec2026/results/new.json")
+    for key, task, n in [("math500", "MATH-500", 500), ("gsm8k", "GSM8K", 1319)]:
+        assert fresh[key]["n"] == n
+        assert len(grades[key]["cells"]) == 9
+        totals = {}
+        for arm in "SPL":
+            seq = [grades[key]["cells"][arm+str(seed)]["codes"] for seed in (42, 43, 44)]
+            assert all(len(s) == n and set(s) <= set("01?") for s in seq)
+            assert fresh[key][arm]["correct"] == [s.count("1") for s in seq]
+            assert fresh[key][arm]["missing"] == [s.count("?") for s in seq]
+            totals[arm] = sum(s.count("1") for s in seq)
+        for pair in ("PL", "SP"):
+            values = fresh[key][pair]
+            delta = (totals[pair[0]] - totals[pair[1]]) * 100 / (3*n)
+            lo, hi = values["adjusted"]
+            x, y = values["seed95"]
+            row = (f"{task} & ${pair[0]}-{pair[1]}$ & ${delta:+.2f}$ & "
+                   f"$[{lo:.2f},{hi:.2f}]$ & $[{x:.2f},{y:.2f}]$")
+            checks.append((f"Exp 16 {task} {pair}", abs(delta - values["delta_pp"]) < 1e-6, row))
+
     failed = []
     for name, json_ok, needle in checks:
         if not json_ok:

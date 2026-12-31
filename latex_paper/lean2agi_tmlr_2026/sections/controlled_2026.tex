@@ -4,7 +4,7 @@
 \subsection{Controlled 2026 fine-tuning on public informalized Lean}
 \label{sec:controlled2026}
 
-\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, 08a, 10, 11, 12, 13, 14A and 14B), together with diagnostic and audit analyses (Exp.~02, 06, 07, 09, 15 and 17) on \texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} with LoRA, using the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})}, our 167 Mathlib~v4.35.0 round-trip survivors, and token-matched natural-language mathematics controls (\texttt{AI-MO/NuminaMath-CoT}).
+\anon{In our controlled 2026 evaluation, we}{After the 11-29-2026 draft, we} ran controlled supervised fine-tuning experiments with preregistered decision rules (Exp.~01, 03, 04, 05, 08a, 10, 11, 12, 13, 14A, 14B and 16), together with diagnostic and audit analyses (Exp.~02, 06, 07, 09, 15 and 17) on \texttt{Qwen3-4B-Base} and \texttt{Meta-Llama-3.1-8B} with LoRA, using the public DeepSeekMath-informalized LeanDojo corpus\anon{}{ (\path{AI4M/leandojo-informalized})}, our 167 Mathlib~v4.35.0 round-trip survivors, and token-matched natural-language mathematics controls (\texttt{AI-MO/NuminaMath-CoT}).
 Every run uses seeds 42, 43, and 44 unless noted, greedy decoding, and the same LoRA recipe.
 All accuracies in this subsection are \textbf{benchmark scores} (no Lean check, no differential testing).
 From Exp.~03 onward, evaluation appends the instruction ``Put your final answer within \verb|\boxed{}|.'' and, from Exp.~04 onward, grades with a tuple- and percent-aware grader (v2.1); the instruction removes about half of the answer-format penalty described below.
@@ -214,8 +214,45 @@ On GSM8K, only 7 of 3,957 responses at 11 updates and none at 60 lacked an answe
 Even the most favorable reassignment leaves the shorter schedule behind ($[-7.15,-6.97]$ points).
 These are bounds on possible regradings, not confidence intervals.
 
+\paragraph{Exp.~16. Does the tradeoff persist along one training trajectory?}
+% Provenance: experiments/16_matched_schedule_prefix_start_30Dec2026/results/summary.json.
+The earlier comparison changed stopping time and learning-rate decay together.
+For each seed, we trained two Qwen3-4B-Base adapters on the same 167 examples.
+S denotes the end of an 11-update run.
+P and L denote updates 11 and 60 of a second run.
+Both runs started with identical adapters and saw the same first 352 presentations.
+S and P differ in learning-rate schedule, including warmup.
+P and L compare two stopping points along one trajectory, which combines repeated examples with further optimization.
+We predicted that stopping early on the long trajectory would improve MATH-500 and reduce GSM8K accuracy.
+We evaluated 500 and 1,319 questions, respectively, with seeds 42--44.
+Entries are accuracy differences in percentage points.
+The 98.75\% paired question intervals adjust for four comparisons and condition on the fitted models.
+The descriptive 95\% paired seed intervals instead use two degrees of freedom.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Task & Difference & Mean & Adjusted question interval & Seed interval \\
+\midrule
+MATH-500 & $P-L$ & $+9.87$ & $[5.27,14.53]$ & $[6.14,13.60]$ \\
+MATH-500 & $S-P$ & $+1.13$ & $[-2.07,4.40]$ & $[-1.90,4.17]$ \\
+GSM8K & $P-L$ & $-6.62$ & $[-9.15,-4.12]$ & $[-8.31,-4.93]$ \\
+GSM8K & $S-P$ & $-0.94$ & $[-2.60,0.73]$ & $[-2.35,0.48]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+All three seeds showed the predicted tradeoff on a single training trajectory.
+The point estimates for changing the schedule at fixed exposure were smaller, and both adjusted intervals included zero.
+This does not establish equivalence.
+On MATH-500, P gave 791 correct grades out of 1,500 and L gave 643.
+Missing answers increased from 168 to 314.
+Allowing only missing grades to change puts the P minus L difference between $-11.07$ and $+21.07$ points.
+On GSM8K, P gave 3,119 correct grades out of 3,957 and L gave 3,381.
+Even crediting all five missing answers to P leaves a loss of 6.49 points.
+
 \paragraph{Exp.~17. Which answer pairs account for the gaps?}
 % Provenance: experiments/17_paired_answer_transitions_start_30Dec2026/transitions.json.
+We return to the original runs from Exp.~04, 13 and 14.
 For each seed and question, we split the observed score difference according to whether the grader extracted both answers or only one.
 Two missing answers contribute zero.
 Both contributions use the full task denominator, so they add to the original gap before rounding.

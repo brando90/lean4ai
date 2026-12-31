@@ -13,4 +13,6 @@ The Mathlib pilot illustrates why statement fidelity, answer format and transfer
 Lean verified an equivalent reconstructed statement for 167 of 200 declarations, but the English proof steps remain unchecked.
 Most of the earlier MATH-500 gain from shortening training involved a missing answer.
 On GSM8K the shorter schedule lost accuracy even when both answers were extractable.
+On the same training trajectory, early stopping again increased MATH-500 accuracy and reduced GSM8K accuracy.
+Neither task showed a clear effect of the learning-rate schedule at fixed exposure.
 A test of filtering itself needs a comparison drawn from the same source corpus with matched training exposure.

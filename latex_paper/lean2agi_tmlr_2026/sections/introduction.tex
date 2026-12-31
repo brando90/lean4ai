@@ -32,8 +32,9 @@ At 2M, pairs with two extracted answers accounted for 154 of 231 net losses acro
 \item Relative to base, transfer depended on the benchmark.
 On Meta-Llama-3.1-8B, Lean gained 15.74 points on GSM8K but trailed natural-language math by 15.34 points.
 On MATH-500, 86.0\% of the Lean outputs lacked an extractable answer, limiting the cross-model comparison.
-\item With the 167 filtered statements and their unchecked proofs, the shorter schedule gained 9.80 MATH-500 points and lost 7.15 on GSM8K.
+\item With the 167 filtered statements and their unchecked proofs, the earlier short run gained 9.80 MATH-500 points and lost 7.15 on GSM8K.
 Missing answers were involved in 110 of 147 net gains on MATH-500 but only 3 of 283 net losses on GSM8K.
+The tradeoff persisted when we held the training trajectory fixed and compared updates 11 and 60 ($+9.87$ and $-6.62$ points, respectively).
 \end{enumerate}
 
 These comparisons test specific training recipes (Section~\ref{sec:controlled2026}).

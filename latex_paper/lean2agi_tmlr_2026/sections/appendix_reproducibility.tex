@@ -50,17 +50,12 @@ This criterion holds for both unfiltered comparisons and the GSM8K schedule comp
 The intervals condition on the fitted models and assume exchangeable questions.
 
 \subsection{Matched learning-rate schedules and stopping points}
-We fixed the comparison after observing the earlier schedule results and before training the new models.
-The evaluation reuses both benchmarks.
-We drew consecutive random permutations of all 167 examples and batched across epoch boundaries, which need not reproduce the earlier Trainer batches.
-Each update averaged response and end-token loss over four microbatches of eight examples.
-For zero-based update $t$, the learning rate equals $2\times10^{-5}$ times $t/w$ during warmup and $(1+\cos(\pi(t-w)/(H-w)))/2$ thereafter.
-The short run uses horizon $H=11$ and warmup $w=1$.
-The long run uses $H=60$ and $w=3$.
-S and L denote the short and long endpoints, respectively.
-P uses the weights after update 11 of the long run with no restart.
-The full runs saw 352 and 1,920 presentations.
-The identity $S-L=(S-P)+(P-L)$ separates the two comparisons on the accuracy scale.
-We use the same question resampling procedure as for the answer contributions, with an independent random stream and a separate family of four contrasts.
-The joint prediction requires both adjusted $P-L$ intervals to exclude zero in the predicted directions (positive on MATH-500, negative on GSM8K), with concordant signs on all seeds.
-We apply the same interval and sign requirements to each two-sided $S-P$ comparison.
+We fixed the four contrasts after the earlier comparison and before training on the same 167 examples.
+We batched across consecutive random permutations of the data, which can change exposure relative to earlier runs.
+Each update averaged response and end-token loss over four groups of eight examples.
+For zero-based step $t$, multiply $2\times10^{-5}$ by $t/w$ for $t<w$ and $(1+\cos(\pi(t-w)/(H-w)))/2$ thereafter.
+The horizon and warmup $(H,w)$ were $(11,1)$ for S and $(60,3)$ for L, with 352 and 1,920 presentations.
+P is update 11 of L, so $S-L=(S-P)+(P-L)$.
+We reused the benchmarks and the paired bootstrap above with a separate random stream and four new comparisons.
+The joint prediction requires strictly positive $P-L$ on MATH-500 and negative $P-L$ on GSM8K in every seed and throughout each adjusted interval.
+We applied the same sign and interval rule to each two-sided $S-P$ comparison.
