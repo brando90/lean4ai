@@ -1,6 +1,6 @@
 # Experiment 16 checkpoint (12-30-2026)
 
-**As of 12-30-2026 20:29 CST.** Sole owner and notifier Codex (personal-codex). Budget $0.00. Started 19:44:10 CST. Stop polling by 20:29:10 CST. End wrapper by 21:14:10 CST.
+**As of 12-30-2026 20:36 CST.** Sole owner and notifier Codex (personal-codex). Budget $0.00. Started 19:44:10 CST. Stop polling by 20:29:10 CST. End wrapper by 21:14:10 CST.
 
 ## Goal and allocation
 
@@ -8,7 +8,7 @@ Run the [frozen design](PREREG.md) with one empty H200 on skampere2 (candidate 6
 
 ## Status
 
-All nine training checkpoints verified. Evaluation running. See [live results](results.md). Do not repeat Experiments 14 or 15.
+Completed 9/9 checkpoints and 16,371/16,371 predictions. No active jobs. See [live results](results.md). Do not repeat Experiments 14 or 15.
 
 ## Brando to-do
 
@@ -25,8 +25,14 @@ None.
 
 ## Minute-45 snapshot
 
-At the minute-45 snapshot (12-30-2026 20:29 CST), all nine adapters were saved, with 0/18 benchmark files and 0/16,371 generations archived. The first engine (2225470, parent 2214730) failed during the FlashInfer sampling kernel build before generating any answers. Its exit trap showed 0 MiB. The direct retry on skampere2 GPU 6 started at 20:28:57 CST (shell 2256117, no Slurm job, generate2.log), disabling the optional FlashInfer sampler under unchanged greedy decoding. No further polling. [Snapshot](results/minute45.json). The next harvest command after the foreground process exits is below. Copy only output metadata and predictions, then run `python3 pack.py ./runs` here for a complete archive or add `--partial` for an incomplete one.
+At the minute-45 snapshot (12-30-2026 20:29 CST), all nine adapters were saved, with 0/18 benchmark files and 0/16,371 generations archived. The first engine (2225470, parent 2214730) failed during the FlashInfer sampling kernel build before generating any answers. Its exit trap showed 0 MiB. The direct retry on skampere2 GPU 6 started at 20:28:57 CST (shell 2256117, no Slurm job, generate2.log), disabling the optional FlashInfer sampler under unchanged greedy decoding. No further polling. [Snapshot](results/minute45.json). The harvest command for this snapshot is below. Copy only output metadata and predictions, then run `python3 pack.py ./runs` here for a complete archive or add `--partial` for an incomplete one.
 
 ```bash
 rsync -a --include='*/' --include='receipt.json' --include='environment.json' --include='engine.json' --include='preds_*.jsonl' --exclude='*' skampere2:/lfs/skampere2/0/brando9/lean4ai_exp16_30Dec2026/runs/ ./runs/
 ```
+
+## Final harvest
+
+12-30-2026 20:36 CST -- First engine startup failed because nvcc did not recognize --compress-mode=size. No predictions were created. The infrastructure retry used VLLM_USE_FLASHINFER_SAMPLER=0, the same nine adapters, one offline engine and identical greedy settings. It finished at 20:35:21 CST with exit 0. Engine 2263010 reported request completion. The process manager reaped a remaining worker during teardown and nvidia-smi confirmed 0 MiB on device 6. No active job or persistent service. All 18 files, 16,371 IDs and references verified. Frozen grader v2.1 with SymPy 1.14.0. Initial status was archived in 40e784a. No stopping based on accuracy. Total new paid spend $0.00.
+
+The P−L contrasts were +9.87 on MATH-500 and −6.62 on GSM8K, both supported. Neither fixed-exposure S−P contrast met the criterion. See [results](results.md) for intervals and missing-answer sensitivity. Replay from this directory with the two verify_numbers.py commands there. No GPU needed.
