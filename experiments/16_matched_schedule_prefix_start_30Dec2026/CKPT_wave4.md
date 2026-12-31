@@ -1,6 +1,6 @@
 # Experiment 16 checkpoint (12-30-2026)
 
-**As of 12-30-2026 20:36 CST.** Sole owner and notifier Codex (personal-codex). Budget $0.00. Started 19:44:10 CST. Stop polling by 20:29:10 CST. End wrapper by 21:14:10 CST.
+**As of 12-30-2026 20:42 CST.** Sole owner and notifier Codex (personal-codex). Budget $0.00. Started 19:44:10 CST. Stop polling by 20:29:10 CST. End wrapper by 21:14:10 CST.
 
 ## Goal and allocation
 
@@ -36,3 +36,5 @@ rsync -a --include='*/' --include='receipt.json' --include='environment.json' --
 12-30-2026 20:36 CST -- First engine startup failed because nvcc did not recognize --compress-mode=size. No predictions were created. The infrastructure retry used VLLM_USE_FLASHINFER_SAMPLER=0, the same nine adapters, one offline engine and identical greedy settings. It finished at 20:35:21 CST with exit 0. Engine 2263010 reported request completion. The process manager reaped a remaining worker during teardown and nvidia-smi confirmed 0 MiB on device 6. No active job or persistent service. All 18 files, 16,371 IDs and references verified. Frozen grader v2.1 with SymPy 1.14.0. Initial status was archived in 40e784a. No stopping based on accuracy. Total new paid spend $0.00.
 
 The P−L contrasts were +9.87 on MATH-500 and −6.62 on GSM8K, both supported. Neither fixed-exposure S−P contrast met the criterion. See [results](results.md) for intervals and missing-answer sensitivity. Replay from this directory with the two verify_numbers.py commands there. No GPU needed.
+
+12-30-2026 20:42 CST -- [Light QA](light_qa.md) passed on 80f6dcf. The requested fallback reviewed Experiments 16 and 17 once. Final transcript in the preassigned local log. Replay launcher records the native sampling setting from the successful batch. No new model calls.

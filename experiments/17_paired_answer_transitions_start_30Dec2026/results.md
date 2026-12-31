@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/17_paired_answer_transitions_start_30Dec2026/results.md> · [Companion Doc](https://docs.google.com/document/d/1zxMVJtTL9Sro3XYv_K6G65Sdu_QJ1SavRogLdGtKQ0Q/edit)
 
-**Status:** DONE. **Last updated:** 12-30-2026 20:00 CST.
+**Status:** DONE. **Last updated:** 12-30-2026 20:42 CST.
 
 Of the 231 net correct answers lost by unfiltered Lean against math on MATH-500, 154 came from pairs with answers on both sides. The earlier 11-update pilot gained 147 net correct answers over 60 updates, but 110 involved a missing answer. The apparent recovery gives weaker evidence of a change in solving performance than the unfiltered deficit does.
 
@@ -33,5 +33,7 @@ We used 100,000 paired bootstrap draws per comparison over 500 or 1,319 question
 ## Replay
 
 Run `python3 transitions.py | diff -u transitions.json -` in this folder with NumPy 2.2.6 and SymPy 1.14.0. The [joint tables](transitions.json) use rows for the first arm, columns for the second and the order correct, extracted wrong, missing on each axis. The [earlier codes](../16_matched_schedule_prefix_start_30Dec2026/results/historical.json) use 1, 0 and ? respectively. The code reconciles every bit with [Experiment 14](../14_neutral_filler_low_epoch_and_decontam_start_29Dec2026/results/scores.json).
+
+The [Wave 4 Light QA](../16_matched_schedule_prefix_start_30Dec2026/light_qa.md) covered this analysis and Experiment 16 in one review.
 
 **TLDR-end:** [lean4ai: Experiment 17] The unfiltered deficit persists in the contribution from pairs with two extracted answers. The 167-pair MATH-500 recovery is less clear.

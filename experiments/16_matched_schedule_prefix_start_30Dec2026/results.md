@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/16_matched_schedule_prefix_start_30Dec2026/results.md> · [Companion Doc](https://docs.google.com/document/d/1zxMVJtTL9Sro3XYv_K6G65Sdu_QJ1SavRogLdGtKQ0Q/edit)
 
-**Status:** DONE. **Last updated:** 12-30-2026 20:36 CST.
+**Status:** DONE. **Last updated:** 12-30-2026 20:42 CST.
 
 The [plan](PREREG.md) at [1106a7e](https://github.com/brando90/lean4ai/commit/1106a7ead50a195f2a8b93e61ec0d823ba019405) separates the effect of changing the schedule at 11 updates from continuing the same run to 60 updates.
 
@@ -82,5 +82,7 @@ rsync -a --include='*/' --include='receipt.json' --include='environment.json' --
 The [receipts](results/receipts.json) record the model revision, environment, adapter hashes, step sizes, supervised token counts, losses and gradient norms. Within each seed the two runs started with identical adapters. Training order matched the frozen stream and the 11-step prefix of the longer run. The [aligned grades](results/new.json) follow sorted benchmark IDs. The code uses 1 for correct, 0 for an extracted wrong answer and ? for missing. Raw generations stay on cluster scratch.
 
 Run `python3 verify_numbers.py | diff -u results/summary.json -` and `python3 verify_numbers.py --historical | diff -u results/historical_summary.json -` here using NumPy 2.2.6. The [full summary](results/summary.json) includes every seed and missing-answer bound. See the [checkpoint](CKPT_wave4.md) for execution details.
+
+[Light QA](light_qa.md) passed for both experiments. The minute-45 snapshot precedes the final results. No additional training or scoring jobs are active.
 
 **TLDR-end:** [lean4ai: Experiment 16] All nine checkpoints evaluated. Earlier stopping gained 9.87 MATH-500 points and lost 6.62 on GSM8K. The schedule-only test was inconclusive.
