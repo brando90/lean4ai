@@ -2,6 +2,8 @@
 
 **Active Joint Paper:** *"Does Training on Informalized Lean Proofs Improve Natural-Language Math in LLMs? Mostly Negative Results, and a Lean-Checked Fidelity Filter"* ([`00_main_tmlr_2026.pdf`](latex_paper/lean2agi_tmlr_2026/00_main_tmlr_2026.pdf) double-blind TMLR | [`main.pdf`](latex_paper/lean2agi_tmlr_2026/main.pdf) Stanford Library | [`00_main_arxiv.pdf`](latex_paper/lean2agi_tmlr_2026/00_main_arxiv.pdf) preprint + supplement)
 
+[Experiment 16](experiments/16_matched_schedule_prefix_start_30Dec2026/PREREG.md) tests whether the math transfer tradeoff persists when the two checkpoints share a learning-rate schedule.
+
 ## Submission assessment as of 12-30-2026
 
 **Transactions on Machine Learning Research (TMLR).** The results support submission as a bounded negative-transfer study after a manuscript and release review. Unfiltered Lean trails math and base on MATH-500 even after the overlap screen. The evidence does not establish general harm from Lean, a benefit from statement filtering or equivalence between fillers. Keep the unapproved industry scores out.
