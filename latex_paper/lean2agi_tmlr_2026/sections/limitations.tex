@@ -2,11 +2,7 @@
 \section{Limitations and confounds}
 \label{sec:limitations}
 
-Several structural limitations govern both the withheld 2024 evaluations and the public 2026 Lean-checked measurements.
-
 \begin{itemize}
-\item \textbf{Missing no-Lean and seed controls.} No 2024 fine-tuning run included a matched-recipe control without Lean-derived text, and no run repeated a random seed to quantify training variance.
-\item \textbf{Unrecorded optimization recipes.} Hyperparameters (learning rates, batch sizes, and epoch counts) for the main 2024 Qwen2-1.5B and Llama~3.1~8B runs were not preserved, preventing separation of data effects from optimization effects.
 \item \textbf{Filtered data and training duration.} We tested only 167 filtered statements with unchecked informal proofs and 30,215 response tokens.
 Experiments 13 and 14 changed repetition and the cosine learning-rate schedule together.
 An unextracted answer can reflect truncation, an unfinished solution or a format mismatch.
@@ -15,8 +11,6 @@ The 11-update comparison with base allows both gains and losses.
 A large-scale test of filtered data remains open.
 \item \textbf{In-domain proximity of the NL control corpus.} \texttt{AI-MO/NuminaMath-CoT} contains competition-style computational problems and boxed chain-of-thought solutions much closer to the MATH-500 and GSM8K evaluation distribution than Mathlib theorems, so Lean trailing NL is partly expected on computational benchmarks.
 Lean-versus-base contrasts therefore carry the primary test of absolute degradation (MATH-500: $-6.20$ pp in Exp.~04, $-5.53$ pp in Exp.~05b, $-10.33$ pp in Exp.~13A), whereas on GSM8K Lean improves $+10.4$ to $+15.7$ pp over base across both model families despite trailing NL.
-\item \textbf{Unresolved corpus terms.} Three of the four corpora in the 2024 evaluation were informalized using Claude models, requiring a terms review before any public corpus release or further training outside prior boundaries.
-\item \textbf{Proprietary 8B confound.} The omitted proprietary 8B evaluation lacked a control omitting informalized Lean data, so its curves remain excluded pending both collaborator approval and causal isolation.
 \item \textbf{Toolchain and scope gaps.} The ProofNet-v3 compile evaluation used Lean~4.15, whereas the round-trip fidelity pilot used Lean and Mathlib~v4.35.0; moreover, the round-trip filter checks statements rather than informal proof steps and used a single re-formalization attempt with optional one-step compile repair.
 \item \textbf{No human audit and named-predicate bypass on pilot survivors.} The 167 surviving pairs on Mathlib~v4.35.0 have not undergone human mathematical review, and shared Mathlib predicate names in file context can hide natural-language definition errors during blind re-formalization (such as survivor \texttt{p167}, identified by reading).
 \item \textbf{Format and token counts on Llama.} Exp.~11 completes all seven cells (three seeds) on \texttt{Meta-Llama-3.1-8B}, but Llama-3.1-8B MATH-500 starts from a low 7.00\% base floor and suffers severe extraction failure (86.0\% unanswered under Lean versus 21.0\% under NL).

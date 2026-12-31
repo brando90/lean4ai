@@ -16,4 +16,4 @@ Back-translation builds parallel corpora from monolingual text in machine transl
 Large and diverse natural-language math corpora improve mathematical reasoning through web math pretraining~\citep{paster2024openwebmath}, math-specialized continued pretraining~\citep{azerbayev2024llemma,shao2024deepseekmath}, and synthetic or rewritten instruction data~\citep{yu2024metamath,yue2024mammoth,gunasekar2023textbooks}.
 By contrast, informalized Lean corpora span a narrower theorem-library distribution.
 Fine-tuning on a narrow distribution can degrade previously learned capabilities~\citep{kirkpatrick2017ewc}, and low-rank adaptation~\citep{hu2022lora,dettmers2023qlora} restricts weight updates relative to full-parameter fine-tuning.
-Unrecorded learning rates, batch sizes, and epoch counts in exploratory 2024 runs therefore prevent isolating data effects from optimization effects.
+We therefore compare corpora under matched token or update budgets and include the unchanged model as a reference.

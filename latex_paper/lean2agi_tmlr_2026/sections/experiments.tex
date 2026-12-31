@@ -5,30 +5,22 @@
 \subsection{Evidence labels and evaluation scope}
 \label{sec:labels}
 
-Every result reported below carries its evidence label: \textbf{Lean-checked} (Lean~4 verified compilation or proof equivalence), \textbf{benchmark score} (answer accuracy against a reference key), or \textbf{reading} (human or language-model inspection).
-None of the reported evaluations use differential testing (no DT).
-% Provenance: experiments/RESULTS.md and experiments/lean2agi_tmlr_2026/qa.md.
-The 2024 industry internship runs evaluated GSM8K~\citep{cobbe2021gsm8k}, MATH~\citep{hendrycks2021math}, OlympiadBench~\citep{he2024olympiadbench}, Putnam-AXIOM and Putnam-$\lambda$~\citep{gulati2025putnamaxiom}, and MMLU subsets~\citep{hendrycks2021mmlu}.
-Those 2024 runs covered Qwen2-1.5B~\citep{yang2024qwen2}, Llama~3.1~8B~\citep{grattafiori2024llama3}, InternLM2.5-1.8B~\citep{cai2024internlm2}, DeepSeek-Coder-7B~\citep{guo2024deepseekcoder}, Llama~3~8B, and a proprietary 8B decoder-only model.
-Earlier exploratory course experiments trained Gemma-7B~\citep{mesnard2024gemma}, Mistral-7B~\citep{jiang2023mistral}, and GPT-3.5.
-Optimization hyperparameters for the main Qwen2-1.5B and Llama~3.1~8B corpus runs were not recorded, and no random seed was repeated.
-
-\subsection{Withheld 2024 industry evaluation}
 \label{sec:heldback}
-
-We exclude the 2024 industry evaluations from all quantitative comparisons.
-Missing controls, incomplete optimization records and single runs would prevent attributing changes to the training corpus.
-The underlying tables remain withheld pending written release approval.
+Our primary outcomes are benchmark scores on MATH-500 and GSM8K~\citep{hendrycks2021math,cobbe2021gsm8k}.
+We also evaluate multiple-choice math questions from MMLU~\citep{hendrycks2021mmlu}.
+We distinguish these scores from compilation and equivalence checks in Lean.
+We exclude unpublished industry evaluations because they lack matched controls, complete optimization records and repeated seeds.
+The course reports below provide historical context only.
 
 \subsection{Public historical course experiments}
 \label{sec:cs197}
 
-\anon{Two distinct earlier course writeups exist in the public record and are kept separate here.}{Two distinct Stanford CS~197 student writeups exist in the public record and are kept separate here (\path{experiments/lean2agi_tmlr_2026/qa.md}).} \anon{The first course report fine-tuned Gemma-7B and Mistral-7B on a Mistral-7B informalization of LeanDojo proofs (about 251k tokens) and GPT-3.5 on a Claude-3 informalization (about 101k tokens).}{The in-repository CS~197 paper (\path{latex_paper/lean4agi_cs197/}, Ameya Jadhav, Shane Mion, Rishi Padmanabhan, and Brando Miranda) fine-tuned Gemma-7B and Mistral-7B on a Mistral-7B informalization of LeanDojo proofs (250,991 tokens in \path{src/lean4agi/}) and GPT-3.5 on a Claude-3 informalization (101,256 tokens in \path{src/lean4agi/}).} Although category-level MATH tables appear in that report, per-category sample counts are small (on the order of 6 to 26 tasks), so category differences are not reliable.
+\anon{Two distinct earlier course writeups exist in the public record and are kept separate here.}{Two distinct Stanford CS~197 student writeups exist in the public record and are kept separate here (\path{experiments/lean2agi_tmlr_2026/qa.md}).} \anon{The first course report fine-tuned Gemma-7B~\citep{mesnard2024gemma} and Mistral-7B~\citep{jiang2023mistral} on a Mistral-7B informalization of LeanDojo proofs (about 251k tokens) and GPT-3.5 on a Claude-3 informalization (about 101k tokens).}{The in-repository CS~197 paper (\path{latex_paper/lean4agi_cs197/}, Ameya Jadhav, Shane Mion, Rishi Padmanabhan, and Brando Miranda) fine-tuned Gemma-7B~\citep{mesnard2024gemma} and Mistral-7B~\citep{jiang2023mistral} on a Mistral-7B informalization of LeanDojo proofs (250,991 tokens in \path{src/lean4agi/}) and GPT-3.5 on a Claude-3 informalization (101,256 tokens in \path{src/lean4agi/}).} Although category-level MATH tables appear in that report, per-category sample counts are small (on the order of 6 to 26 tasks), so category differences are not reliable.
 
 \anon{A second preliminary course report (June 2024) fine-tuned Llama~3~8B with QLoRA~\citep{dettmers2023qlora} on a public DeepSeekMath-7B-Instruct informalization~\citep{shao2024deepseekmath} of LeanDojo.}{A second CS~197 PDF dated 06-14-2024 (Iddah Mlauzi, Nicolas Reinoza, Irfan Nafi, and Vedant Singh) fine-tuned Llama~3~8B with QLoRA~\citep{dettmers2023qlora} on the public DeepSeekMath-7B-Instruct informalization (\path{AI4M/leandojo-informalized}).}
 % Provenance: experiments/lean2agi_tmlr_2026/mega_prompt.md and qa.md (benchmark score, preliminary).
 On Hendrycks MATH (benchmark score, labeled preliminary by its authors), that report lists 15.2\% baseline, 18.3\% after informalized training, and 10.4\% on raw formal traces; on MMLU college mathematics (benchmark score), it lists 38\% baseline, 41\% informalized, and 34\% formal.
-These course results use a different evaluation split from the omitted industry runs.
+We do not pool these scores with the controlled experiments.
 
 \subsection{Public 2026 Lean-checked measurements}
 \label{sec:public}

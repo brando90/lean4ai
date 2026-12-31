@@ -13,11 +13,10 @@ Three proof representations were explored across earlier drafts: a tactic script
 Strict instructions forbid emitting Lean syntax in the English solution because early prompts leaked formal code into natural-language outputs.
 We do not claim that these informalization prompts were systematically tuned.
 
-Four corpora appear in the private 2024 evaluation record.
-Three were informalized with Claude models from Lean Workbook~\citep{ying2024leanworkbook}, Mathlib, and a combined formal collection.
-\anon{One is a public LeanDojo proof-step dataset informalized with DeepSeekMath~\citep{shao2024deepseekmath}}{One is the public LeanDojo proof-step dataset informalized with DeepSeekMath~\citep{shao2024deepseekmath} and released publicly as \path{AI4M/leandojo-informalized}}.
-Pair counts and token counts for the three private Claude-informalized corpora are omitted from this public manuscript.
-\anon{Because terms constraints prevent using Claude outputs to train certain proprietary models, a formal licensing check is required before any public release or new training run on those three corpora.}{On 01-09-2025 the team learned that Claude outputs cannot be used to train Amazon models, so a terms check is required before any release or further training on those three corpora.}
+The controlled experiments use two Lean sources.
+For the unfiltered runs, we use public LeanDojo proof steps translated by DeepSeekMath~\citep{shao2024deepseekmath}\anon{}{ (\path{AI4M/leandojo-informalized})}.
+The filtered pilot instead uses new translations from Mathlib~v4.35.0.
+Source, task distribution and training volume all differ between these studies.
 
 \subsection{Lean-checked round-trip fidelity filter}
 \label{sec:filter}
