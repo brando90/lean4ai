@@ -8,7 +8,7 @@ import pytest
 from generate import prompt
 from pack import g2, read_rows
 from train import SEEDS, rate, stream
-from verify_numbers import RESULTS, analyze, contrast, vectors
+from verify_numbers import RESULTS, analyze, contrast, vectors, verify_training
 
 
 def test_exposure() -> None:
@@ -78,3 +78,19 @@ def test_incomplete_archive(tmp_path) -> None:
         pack(tmp_path, False)
     with pytest.raises(FileNotFoundError):
         receipts(tmp_path)
+
+
+def test_matched_receipts(tmp_path) -> None:
+    verify_training()
+    info = json.loads((RESULTS / "receipts.json").read_text())
+    path = tmp_path / "bad.json"
+    for field in ("init_sha256", "adapter_sha256"):
+        bad = json.loads(json.dumps(info))
+        bad["runs"]["S43"][field] = bad["runs"]["P42"][field]
+        path.write_text(json.dumps(bad))
+        with pytest.raises(AssertionError):
+            verify_training(path)
+    info["runs"]["S42"]["trace"][0][2] += 1
+    path.write_text(json.dumps(info))
+    with pytest.raises(AssertionError):
+        verify_training(path)

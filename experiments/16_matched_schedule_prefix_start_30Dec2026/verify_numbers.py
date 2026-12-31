@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -44,12 +45,18 @@ def contrast(a: np.ndarray, b: np.ndarray, rng: np.random.Generator | None = Non
     return out
 
 
-def verify_training() -> None:
-    info = json.loads((RESULTS / "receipts.json").read_text())
+def verify_training(path: Path = RESULTS / "receipts.json") -> None:
+    info = json.loads(path.read_text())
+    pairs = next(ROOT.parent.glob("lean_to*/file_context_roundtrip/pairs_v2_survivors.jsonl"))
+    assert info["environment"]["pairs_sha256"] == hashlib.sha256(pairs.read_bytes()).hexdigest()
+    engine = info["engine"]
+    assert engine["tokenizer_revision"] == REV and engine["dtype"] == "bfloat16"
+    assert engine["enable_lora"] and engine["max_lora_rank"] == 16
     for record in (info["environment"], info["engine"]):
         assert (record["model"], record["revision"]) == (MODEL, REV)
     runs = info["runs"]
     assert len(runs) == len({r["adapter_sha256"] for r in runs.values()}) == 9
+    assert len({r["init_sha256"] for r in runs.values()}) == len(SEEDS)
     for seed in SEEDS:
         s, p, l = [runs[f"{a}{seed}"] for a in "SPL"]
         assert s["init_sha256"] == p["init_sha256"] == l["init_sha256"]
@@ -61,6 +68,8 @@ def verify_training() -> None:
             assert (record["seed"], record["arm"], record["horizon"]) == (seed, arm, h)
             logs = np.array(record["trace"])
             assert logs.shape == (length, 5) and np.isfinite(logs).all()
+            assert np.all(logs[:, 2] > 0) and np.all(logs[:, 2] == logs[:, 2].astype(int))
+            assert np.all(logs[:, 3:] >= 0)
             assert np.array_equal(logs[:, 0], np.arange(1, length + 1))
             assert np.allclose(logs[:, 1], [rate(i, h) for i in range(length)], rtol=1e-12, atol=1e-18)
 
