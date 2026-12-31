@@ -13,3 +13,7 @@ No new scores. See [live results](results.md). Do not repeat Experiments 14 or 1
 ## Brando to-do
 
 None.
+
+## Log
+
+12-30-2026 19:50 CST -- Plan 1106a7e verified on main. skampere2 GPU 6 empty, Slurm queue empty on ilc. Single local-disk job under /lfs/skampere2/0/brando9/lean4ai_exp16_30Dec2026, run.sh with process-group cleanup and absolute timeout. No shared-filesystem job. Training log train.log, then generate.log. One subscription review reserved, allowance unknown, Stanford Claude then authorized fallback only.
