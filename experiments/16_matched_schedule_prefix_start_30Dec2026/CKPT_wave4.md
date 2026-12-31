@@ -1,6 +1,6 @@
 # Experiment 16 checkpoint (12-30-2026)
 
-**As of 12-30-2026 20:27 CST.** Sole owner and notifier Codex (personal-codex). Budget $0.00. Started 19:44:10 CST. Stop polling by 20:29:10 CST. End wrapper by 21:14:10 CST.
+**As of 12-30-2026 20:29 CST.** Sole owner and notifier Codex (personal-codex). Budget $0.00. Started 19:44:10 CST. Stop polling by 20:29:10 CST. End wrapper by 21:14:10 CST.
 
 ## Goal and allocation
 
@@ -22,3 +22,11 @@ None.
 12-30-2026 20:17 CST -- Guard verified empty H200 device 6 before launch at 20:17:26. Direct process 2049491 on skampere2, no Slurm ID. Observed 98% utilization and 104,457 MiB reserved. Local and remote SHA-256 checks agree for train.py, generate.py and run.sh.
 12-30-2026 20:19 CST -- S42 and P42 saved. Observed about 2.4 seconds per update, implying training through about 20:26. Before any generation, set the queued evaluation phase to finish by 20:42:15 CST (minute 58) so it can complete normally without polling. The training cap stays at 20:28:15. The remote next-phase launcher requires nine receipts and runs the identical committed run.sh (local copy named wave4_batch.sh) with the evaluation deadline. No schedule, data, analysis or device changes. Snapshot at minute 45, then no polling. Use the single foreground command's exit receipt and GPU cleanup output for final accounting.
 12-30-2026 20:27 CST -- Training completed and device 6 returned to 0 MiB at 20:26:32 CST. Verified 9/9 distinct adapter hashes, full streams and schedules. Target tokens including end tokens matched at 63,692, 64,071 and 64,332 for the three S/P pairs. Direct generation batch 2214730 started on the same empty device at 20:26:32, log generate.log.
+
+## Minute-45 snapshot
+
+At the minute-45 snapshot (12-30-2026 20:29 CST), all nine adapters were saved, with 0/18 benchmark files and 0/16,371 generations archived. The first engine (2225470, parent 2214730) failed during the FlashInfer sampling kernel build before generating any answers. Its exit trap showed 0 MiB. The direct retry on skampere2 GPU 6 started at 20:28:57 CST (shell 2256117, no Slurm job, generate2.log), disabling the optional FlashInfer sampler under unchanged greedy decoding. No further polling. [Snapshot](results/minute45.json). The next harvest command after the foreground process exits is below. Copy only output metadata and predictions, then run `python3 pack.py ./runs` here for a complete archive or add `--partial` for an incomplete one.
+
+```bash
+rsync -a --include='*/' --include='receipt.json' --include='environment.json' --include='engine.json' --include='preds_*.jsonl' --exclude='*' skampere2:/lfs/skampere2/0/brando9/lean4ai_exp16_30Dec2026/runs/ ./runs/
+```
