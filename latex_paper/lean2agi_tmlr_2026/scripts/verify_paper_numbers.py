@@ -138,7 +138,13 @@ def main() -> None:
         # Scan both main body (before References) AND Appendix (after References), excluding only bib entries
         before_refs, _, after_refs = txt.partition("\nReferences\n")
         appendix_part = after_refs.split("\nA\n", 1)[1] if "\nA\n" in after_refs else (after_refs.split("\nAppendix", 1)[1] if "\nAppendix" in after_refs else "")
-        scan_text = before_refs + "\n" + appendix_part
+        if not appendix_part or "Anonymous authors" not in before_refs or "Paired answer accounting" not in appendix_part:
+            failed.append("Could not verify the complete anonymous body and appendix.")
+        meta = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+        links = subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
+        if re.search(r"^Author:[ \t]*\S", meta, re.M):
+            failed.append("Nonempty PDF author field in the anonymous edition.")
+        scan_text = "\n".join((before_refs, appendix_part, meta, links))
         leak_re = re.compile(r"soonho|zhizhen|rotella|stanford|amazon|\baws\b|ai4m|udaca|brando|miranda|sanmi|leonardo de moura|cs ?197|github\.com|sherlock|mercury2|skampere|11-01-2026", re.I)
         m = leak_re.search(scan_text)
         if m:
