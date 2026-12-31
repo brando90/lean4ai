@@ -18,7 +18,7 @@
 | Path | Purpose | Status |
 |---|---|---|
 | [`17_paired_answer_transitions_start_30Dec2026/`](17_paired_answer_transitions_start_30Dec2026/results.md) | Decompose historical score differences by answer availability | Done (12-30-2026) |
-| [`16_matched_schedule_prefix_start_30Dec2026/`](16_matched_schedule_prefix_start_30Dec2026/results.md) | Separate the schedule from continued training on 167 filtered pairs | Historical check complete, training pending (12-30-2026) |
+| [`16_matched_schedule_prefix_start_30Dec2026/`](16_matched_schedule_prefix_start_30Dec2026/results.md) | Separate the schedule from continued training on 167 filtered pairs | Historical check complete, training started (12-30-2026) |
 | [`RESULTS.md`](RESULTS.md) | Public consolidated metrics (`Lean-checked`, `benchmark score`, `reading`, `no DT`) | Active (`12-30-2026`) |
 | [`ISSUES.md`](ISSUES.md) | Inventory of folded PRs (`#2`–`#6`), branches, and closed GitHub Issue `#1` | Active (`0` open PRs/issues) |
 | [`lean2agi_tmlr_2026/`](lean2agi_tmlr_2026/) | Joint paper governance (`qa.md`, `mega_prompt.md`, `HYPOTHESIS_CRITICAL_AUDIT_11-29-2026.md`) | Active |
