@@ -17,6 +17,7 @@
 
 | Path | Purpose | Status |
 |---|---|---|
+| [`17_paired_answer_transitions_start_30Dec2026/`](17_paired_answer_transitions_start_30Dec2026/results.md) | Decompose historical score differences by answer availability | Planned (12-30-2026) |
 | [`16_matched_schedule_prefix_start_30Dec2026/`](16_matched_schedule_prefix_start_30Dec2026/results.md) | Separate the schedule from continued training on 167 filtered pairs | Planned (12-30-2026) |
 | [`RESULTS.md`](RESULTS.md) | Public consolidated metrics (`Lean-checked`, `benchmark score`, `reading`, `no DT`) | Active (`12-30-2026`) |
 | [`ISSUES.md`](ISSUES.md) | Inventory of folded PRs (`#2`–`#6`), branches, and closed GitHub Issue `#1` | Active (`0` open PRs/issues) |
