@@ -17,6 +17,7 @@
 
 | Path | Purpose | Status |
 |---|---|---|
+| [`18_mathlib_filter_token_feasibility_start_31Dec2026/`](18_mathlib_filter_token_feasibility_start_31Dec2026/results.md) | Check whether one Mathlib pool supports two matched two-million-token arms without repetition | WIP (12-31-2026). Real-pool gate pending. |
 | [`17_paired_answer_transitions_start_30Dec2026/`](17_paired_answer_transitions_start_30Dec2026/results.md) | Decompose historical score differences by answer availability | Done (12-30-2026) |
 | [`16_matched_schedule_prefix_start_30Dec2026/`](16_matched_schedule_prefix_start_30Dec2026/results.md) | Separate the schedule from continued training on 167 filtered pairs | Done, 9/9 checkpoints and 16,371 predictions (12-30-2026) |
 | [`RESULTS.md`](RESULTS.md) | Public consolidated metrics (`Lean-checked`, `benchmark score`, `reading`, `no DT`) | Active (`12-30-2026`) |
