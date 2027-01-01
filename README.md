@@ -12,6 +12,8 @@
 
 [Experiment 18](experiments/18_mathlib_filter_token_feasibility_start_31Dec2026/PREREG.md) checks whether Mathlib can supply a fair training comparison to test whether filtering Lean informalizations improves natural-language math reasoning.
 
+[Experiment 19](experiments/19_roundtrip_filter_composition_start_01Jan2027/PREREG.md) checks whether that Lean-checked round-trip filter changes which mathematics survives among the 200 public Mathlib informalizations, a composition threat to interpreting a later filtered-versus-random comparison of natural-language math.
+
 [Experiment 16](experiments/16_matched_schedule_prefix_start_30Dec2026/results.md) finds the tradeoff within each run. Neither schedule comparison at equal exposure was conclusive. [Experiment 17](experiments/17_paired_answer_transitions_start_30Dec2026/results.md) counts answer transitions. See the [combined technical report](latex_paper/mega_tech_report/mega_tech_report.pdf).
 
 ## Ranked evidence as of 12-30-2026
