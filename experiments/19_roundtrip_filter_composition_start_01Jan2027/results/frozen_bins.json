@@ -1,0 +1,9 @@
+{
+  "field": "example_chars",
+  "frozen_before_survival_comparison": true,
+  "n_rows": 200,
+  "q25": 984.75,
+  "q50": 1254.0,
+  "q75": 1632.5,
+  "rule": "hyndman_fan_type7_on_all_joined_rows_before_survival_comparison"
+}

@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/19_roundtrip_filter_composition_start_01Jan2027/README.md>
 
-**As of 01-01-2027.** This offline check asks whether the published Mathlib v4.35.0 statement round-trip filter changes which mathematics survives among the 200 historical pilot declarations. It supports the project question of whether Lean-checked informalizations can improve language-model math by testing a composition threat to the planned filtered-versus-random comparison. See the [preregistration](PREREG.md).
+**As of 01-01-2027.** This offline check asks whether the published Mathlib v4.35.0 statement round-trip filter changes which mathematics survives among the 200 historical pilot declarations. It supports the project question of whether Lean-checked informalizations can improve language-model math by testing a composition threat to the planned filtered-versus-random comparison. See the [preregistration](PREREG.md) and [results](results.md).
 
 ## Inputs
 

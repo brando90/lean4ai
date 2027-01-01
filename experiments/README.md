@@ -17,7 +17,7 @@
 
 | Path | Purpose | Status |
 |---|---|---|
-| [`19_roundtrip_filter_composition_start_01Jan2027/`](19_roundtrip_filter_composition_start_01Jan2027/PREREG.md) | Check whether round-trip filtering changes topic mix or length among the 200 public Mathlib pilot declarations | WIP (01-01-2027). Protocol frozen; measurements pending. |
+| [`19_roundtrip_filter_composition_start_01Jan2027/`](19_roundtrip_filter_composition_start_01Jan2027/results.md) | Check whether round-trip filtering changes topic mix or length among the 200 public Mathlib pilot declarations | Retrospective (01-01-2027). 167/200 reproduced; length shifts compatible with a size-matched random subset; topic distance elevated. |
 | [`18_mathlib_filter_token_feasibility_start_31Dec2026/`](18_mathlib_filter_token_feasibility_start_31Dec2026/results.md) | Check whether one Mathlib pool supports two matched two-million-token arms without repetition | WIP (12-31-2026). Real-pool gate pending. |
 | [`17_paired_answer_transitions_start_30Dec2026/`](17_paired_answer_transitions_start_30Dec2026/results.md) | Decompose historical score differences by answer availability | Done (12-30-2026) |
 | [`16_matched_schedule_prefix_start_30Dec2026/`](16_matched_schedule_prefix_start_30Dec2026/results.md) | Separate the schedule from continued training on 167 filtered pairs | Done, 9/9 checkpoints and 16,371 predictions (12-30-2026) |

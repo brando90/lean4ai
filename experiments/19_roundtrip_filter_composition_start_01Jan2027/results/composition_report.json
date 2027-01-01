@@ -1,0 +1,432 @@
+{
+  "character_versus_tokenizer": "Character counts are Unicode code points. Per-row tokenizer counts are unmeasured because the pinned Qwen/Qwen3-4B-Base tokenizer is not present locally and this assignment does not download it. Published Experiment 13 aggregates for the 167 survivors remain 71941 total tokens and 30215 response tokens before end tokens; those aggregates do not cover the 33 non-survivors.",
+  "cluster_bootstrap": {
+    "example_chars_surv_minus_pool_interval95": [
+      -60.459966774716754,
+      11.44752578547623
+    ],
+    "example_chars_surv_minus_pool_mean": -24.405112796794672,
+    "n_draws": 10000,
+    "n_groups": 27,
+    "retention_interval95": [
+      0.7687430726600986,
+      0.8935185185185185
+    ],
+    "retention_mean": 0.8341092311592518,
+    "seed": 190102
+  },
+  "common_support": {
+    "exact_example_chars_surv_vs_nonsurv": 7,
+    "exact_example_chars_surv_vs_nonsurv_fraction_of_167": 0.041916167664670656,
+    "exact_example_chars_surv_vs_random_fraction_of_167": 0.840648502994012,
+    "exact_example_chars_surv_vs_random_interval95": [
+      137.0,
+      144.0
+    ],
+    "exact_example_chars_surv_vs_random_mean": 140.3883,
+    "quartile_surv_vs_nonsurv": 33,
+    "quartile_surv_vs_nonsurv_fraction_of_167": 0.19760479041916168,
+    "quartile_surv_vs_random_fraction_of_167": 0.9617239520958084,
+    "quartile_surv_vs_random_interval95": [
+      156.0,
+      165.0
+    ],
+    "quartile_surv_vs_random_mean": 160.6079
+  },
+  "example_chars_shift": {
+    "observed_surv_minus_random_mean": -25.1036083832335,
+    "random_interval95": [
+      -55.19850299401188,
+      6.28772455089814
+    ],
+    "randomization_p_two_sided": 0.5030496950304969
+  },
+  "frozen_bins": {
+    "field": "example_chars",
+    "q25": 984.75,
+    "q50": 1254.0,
+    "q75": 1632.5,
+    "rule": "hyndman_fan_type7_on_all_joined_rows_before_survival_comparison"
+  },
+  "length_means": {
+    "nonsurvivors": {
+      "example_chars": 1455.3030303030303,
+      "lean_chars": 243.15151515151516,
+      "proof_chars": 626.9090909090909,
+      "stmt_chars": 828.3939393939394
+    },
+    "pool": {
+      "example_chars": 1328.84,
+      "lean_chars": 218.985,
+      "proof_chars": 571.995,
+      "stmt_chars": 756.845
+    },
+    "survivors": {
+      "example_chars": 1303.8502994011976,
+      "lean_chars": 214.20958083832335,
+      "proof_chars": 561.1437125748503,
+      "stmt_chars": 742.7065868263473
+    }
+  },
+  "n_joined": 200,
+  "n_module_groups": 27,
+  "n_modules_exact": 189,
+  "n_nonsurvivors": 33,
+  "n_random_draws": 10000,
+  "n_survivors": 167,
+  "proof_chars_shift": {
+    "observed_surv_minus_random_mean": -10.917340718562928,
+    "random_interval95": [
+      -25.754640718562943,
+      4.6052395209580474
+    ],
+    "randomization_p_two_sided": 0.5102489751024898
+  },
+  "published_survivor_token_aggregates": {
+    "response_tokens_before_eos": 30215,
+    "rows": 167,
+    "source": "experiments/13_unconfounded_wave2_and_mix_controls_start_28Dec2026/results/manifest_exp13.json",
+    "total_tokens_before_eos": 71941
+  },
+  "retention_by_module_group": [
+    {
+      "n": 16,
+      "rate": 0.9375,
+      "stratum": "Algebra",
+      "survived": 15,
+      "wilson95": [
+        0.7167126242970107,
+        0.9888806552353575
+      ]
+    },
+    {
+      "n": 11,
+      "rate": 0.7272727272727273,
+      "stratum": "AlgebraicGeometry",
+      "survived": 8,
+      "wilson95": [
+        0.43435469882387095,
+        0.9025394070997511
+      ]
+    },
+    {
+      "n": 9,
+      "rate": 1.0,
+      "stratum": "AlgebraicTopology",
+      "survived": 9,
+      "wilson95": [
+        0.700854951580456,
+        1.0
+      ]
+    },
+    {
+      "n": 15,
+      "rate": 0.7333333333333333,
+      "stratum": "Analysis",
+      "survived": 11,
+      "wilson95": [
+        0.48049565944019434,
+        0.8910254667430763
+      ]
+    },
+    {
+      "n": 4,
+      "rate": 0.5,
+      "stratum": "Basic",
+      "survived": 2,
+      "wilson95": [
+        0.15003898915214947,
+        0.8499610108478506
+      ]
+    },
+    {
+      "n": 14,
+      "rate": 1.0,
+      "stratum": "CategoryTheory",
+      "survived": 14,
+      "wilson95": [
+        0.7846891972623642,
+        1.0
+      ]
+    },
+    {
+      "n": 7,
+      "rate": 0.7142857142857143,
+      "stratum": "Combinatorics",
+      "survived": 5,
+      "wilson95": [
+        0.35893445183261935,
+        0.9177810759959434
+      ]
+    },
+    {
+      "n": 2,
+      "rate": 1.0,
+      "stratum": "Computability",
+      "survived": 2,
+      "wilson95": [
+        0.3423802275066531,
+        1.0
+      ]
+    },
+    {
+      "n": 2,
+      "rate": 0.5,
+      "stratum": "Condensed",
+      "survived": 1,
+      "wilson95": [
+        0.09453120573423071,
+        0.9054687942657693
+      ]
+    },
+    {
+      "n": 1,
+      "rate": 1.0,
+      "stratum": "Control",
+      "survived": 1,
+      "wilson95": [
+        0.20654931437723742,
+        1.0
+      ]
+    },
+    {
+      "n": 10,
+      "rate": 1.0,
+      "stratum": "Data",
+      "survived": 10,
+      "wilson95": [
+        0.7224672001371106,
+        0.9999999999999999
+      ]
+    },
+    {
+      "n": 2,
+      "rate": 1.0,
+      "stratum": "Dynamics",
+      "survived": 2,
+      "wilson95": [
+        0.3423802275066531,
+        1.0
+      ]
+    },
+    {
+      "n": 5,
+      "rate": 0.6,
+      "stratum": "FieldTheory",
+      "survived": 3,
+      "wilson95": [
+        0.23072428127601285,
+        0.8823792257673521
+      ]
+    },
+    {
+      "n": 4,
+      "rate": 0.75,
+      "stratum": "Geometry",
+      "survived": 3,
+      "wilson95": [
+        0.3006418425824019,
+        0.9544127391902995
+      ]
+    },
+    {
+      "n": 7,
+      "rate": 0.8571428571428571,
+      "stratum": "GroupTheory",
+      "survived": 6,
+      "wilson95": [
+        0.48687217072568106,
+        0.9743203756552565
+      ]
+    },
+    {
+      "n": 7,
+      "rate": 0.7142857142857143,
+      "stratum": "LinearAlgebra",
+      "survived": 5,
+      "wilson95": [
+        0.35893445183261935,
+        0.9177810759959434
+      ]
+    },
+    {
+      "n": 2,
+      "rate": 1.0,
+      "stratum": "Logic",
+      "survived": 2,
+      "wilson95": [
+        0.3423802275066531,
+        1.0
+      ]
+    },
+    {
+      "n": 10,
+      "rate": 0.9,
+      "stratum": "MeasureTheory",
+      "survived": 9,
+      "wilson95": [
+        0.5958499732047616,
+        0.9821237869049271
+      ]
+    },
+    {
+      "n": 2,
+      "rate": 1.0,
+      "stratum": "ModelTheory",
+      "survived": 2,
+      "wilson95": [
+        0.3423802275066531,
+        1.0
+      ]
+    },
+    {
+      "n": 9,
+      "rate": 0.7777777777777778,
+      "stratum": "NumberTheory",
+      "survived": 7,
+      "wilson95": [
+        0.45258896910698887,
+        0.9367748928821533
+      ]
+    },
+    {
+      "n": 12,
+      "rate": 0.8333333333333334,
+      "stratum": "Order",
+      "survived": 10,
+      "wilson95": [
+        0.5519691377470266,
+        0.9530348578161463
+      ]
+    },
+    {
+      "n": 8,
+      "rate": 0.5,
+      "stratum": "Probability",
+      "survived": 4,
+      "wilson95": [
+        0.2152160622138776,
+        0.7847839377861224
+      ]
+    },
+    {
+      "n": 3,
+      "rate": 1.0,
+      "stratum": "RepresentationTheory",
+      "survived": 3,
+      "wilson95": [
+        0.4385029682449545,
+        1.0
+      ]
+    },
+    {
+      "n": 14,
+      "rate": 0.8571428571428571,
+      "stratum": "RingTheory",
+      "survived": 12,
+      "wilson95": [
+        0.6005862050302965,
+        0.9599060787285351
+      ]
+    },
+    {
+      "n": 6,
+      "rate": 1.0,
+      "stratum": "SetTheory",
+      "survived": 6,
+      "wilson95": [
+        0.6096657120978346,
+        1.0
+      ]
+    },
+    {
+      "n": 6,
+      "rate": 0.5,
+      "stratum": "Tactic",
+      "survived": 3,
+      "wilson95": [
+        0.1876163064826505,
+        0.8123836935173495
+      ]
+    },
+    {
+      "n": 12,
+      "rate": 1.0,
+      "stratum": "Topology",
+      "survived": 12,
+      "wilson95": [
+        0.7575059933447591,
+        1.0
+      ]
+    }
+  ],
+  "retention_by_quartile": [
+    {
+      "n": 50,
+      "rate": 0.84,
+      "stratum": "q1",
+      "survived": 42,
+      "wilson95": [
+        0.7148578393696501,
+        0.916625793219666
+      ]
+    },
+    {
+      "n": 51,
+      "rate": 0.9215686274509803,
+      "stratum": "q2",
+      "survived": 47,
+      "wilson95": [
+        0.8150005368740411,
+        0.9690778032115108
+      ]
+    },
+    {
+      "n": 49,
+      "rate": 0.8367346938775511,
+      "stratum": "q3",
+      "survived": 41,
+      "wilson95": [
+        0.7096366156608317,
+        0.9148730162927116
+      ]
+    },
+    {
+      "n": 50,
+      "rate": 0.74,
+      "stratum": "q4",
+      "survived": 37,
+      "wilson95": [
+        0.6044684273515116,
+        0.8412847250644762
+      ]
+    }
+  ],
+  "seed_random": 190101,
+  "status_counts": {
+    "fail": 29,
+    "tier1": 116,
+    "tier2": 51,
+    "timeout": 3,
+    "x_not_compiled": 1
+  },
+  "stmt_chars_shift": {
+    "observed_surv_minus_random_mean": -14.186267664670645,
+    "random_interval95": [
+      -34.31736526946099,
+      7.335479041916245
+    ],
+    "randomization_p_two_sided": 0.5126487351264873
+  },
+  "survival_rate": 0.835,
+  "survival_wilson95": [
+    0.7773421846094044,
+    0.8800314467178268
+  ],
+  "topic_tvd_random_interval95": [
+    0.04520958083832335,
+    0.07967065868263472
+  ],
+  "topic_tvd_randomization_p": 0.031096890310968902,
+  "topic_tvd_surv_vs_pool": 0.07874251497005985
+}
