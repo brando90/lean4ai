@@ -2,10 +2,9 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/19_roundtrip_filter_composition_start_01Jan2027/results.md>
 
-**Status:** retrospective analysis complete on the reused 200-row pilot (01-01-2027). Coordinator QA pending.
-**Last updated:** 01-01-2027 13:04 CST
+**As of 01-01-2027.** Retrospective analysis complete on the reused 200-row pilot. Independent quality review completed with 1 model, 1 stage.
 
-The historical join reproduces 167/200 survivors. On this reused pilot, survivor statement and proof character lengths are compatible with a size-matched random 167-subset. Topic mix is farther from the 200-row pool than most random subsets. Quartile matching keeps most of a random subset; exact character matching keeps less. These are descriptive composition measurements, not a reasoning result.
+The historical join reproduces 167/200 survivors. Their topic mix is farther from the 200-row pool than most random subsets of size 167. The statement and proof character-length shifts fall within the corresponding random-subset reference ranges. Quartile matching yields about 161 pairs and exact character matching yields about 140 pairs against a random subset, including declarations shared by both sets. The analysis describes composition in this pilot.
 
 ## Phase table
 
@@ -39,7 +38,7 @@ The longest quartile has the lowest point retention. This table is descriptive. 
 
 ### Topic composition versus a size-matched random subset
 
-Total variation distance between the survivor module-group distribution and the 200-row pool is 0.0787. On 10,000 random 167-subsets the same distance has interval [0.0452, 0.0797] and one-sided randomization p-val=0.0311 (plus-one correction; null: survival independent of module group). The observed distance lies inside that 95% interval and above most random draws.
+Total variation distance between the survivor module-group distribution and the 200-row pool is 0.0787. This distance is half the sum of absolute differences in group shares. The central 95% range across 10,000 random 167-subsets is [0.0452, 0.0797]. The upper-tail randomization p-value is 0.0311 with the plus-one correction, under the null that survival is independent of module group. The observed distance falls near the upper end of the central reference range.
 
 Largest descriptive share shifts, survivors versus the pool: CategoryTheory 14/167 = 8.4% versus 14/200 = 7.0%; Topology 12/167 = 7.2% versus 12/200 = 6.0%; Probability 4/167 = 2.4% versus 8/200 = 4.0%; Tactic 3/167 = 1.8% versus 6/200 = 3.0%. Several groups have n < 8, so group-level rates are unstable. Retention by group is in the JSON report.
 
@@ -47,19 +46,19 @@ Largest descriptive share shifts, survivors versus the pool: CategoryTheory 14/1
 
 Character counts are Unicode code points of `theorem_in_words_v2`, `faithful_informal_proof`, and their sum. They are not tokenizer counts.
 
-| Length | Survivor mean | Pool mean | Non-survivor mean | Survivor minus random-subset mean [random 95%] | Randomization p |
+| Length | Survivor mean | Pool mean | Non-survivor mean | Survivor minus expected random-subset mean [95% comparison range] | Randomization p |
 |---|---:|---:|---:|---|---|
-| Statement characters | 742.71 | 756.85 | 828.39 | -14.19 [-34.32, 7.34] | 0.513 |
-| Proof characters | 561.14 | 572.00 | 626.91 | -10.92 [-25.75, 4.61] | 0.510 |
-| Example characters | 1303.85 | 1328.84 | 1455.30 | -25.10 [-55.20, 6.29] | 0.503 |
+| Statement characters | 742.71 | 756.85 | 828.39 | -14.14 [-34.32, 7.34] | 0.181 |
+| Proof characters | 561.14 | 572.00 | 626.91 | -10.85 [-25.75, 4.61] | 0.166 |
+| Example characters | 1303.85 | 1328.84 | 1455.30 | -24.99 [-55.20, 6.29] | 0.109 |
 
-All three length-shift intervals include zero. Non-survivors are longer on average, but the size-matched comparison does not separate the survivor means from random 167-subsets of this reused pool.
+The expected mean of a uniform size-matched subset equals the full-pool mean. The comparison range holds the survivor mean fixed and varies the random subset. For the two-sided p-value, the null is that survival is independent of the measured length. It compares the absolute survivor-minus-pool shift with absolute random-subset-minus-pool shifts and applies the plus-one correction. All three comparison ranges include zero. Non-survivors are longer on average, and the randomization contrasts leave the length association uncertain.
 
-Published Experiment 13 aggregates for the same 167 survivors remain 71,941 total tokens and 30,215 response tokens before end tokens, or 430.78 total and 180.93 response tokens per survivor row. Those token aggregates cannot be compared with the 33 non-survivors here. Per-row tokenizer counts for all 200 rows are unmeasured: the pinned `Qwen/Qwen3-4B-Base` revision `906bfd4b4dc7f14ee4320094d8b41684abff8539` tokenizer is not present locally, and this assignment did not download it.
+Published Experiment 13 aggregates for the same 167 survivors are 71,941 total tokens and 30,215 response tokens before end tokens, or 430.78 total and 180.93 response tokens per survivor row. Per-row counts under the pinned tokenizer and aggregate counts for the 33 non-survivors are unmeasured.
 
 ### Module-cluster sensitivity
 
-Resampling the 27 module groups with replacement gives retention 0.834 [0.769, 0.894] and survivor-minus-pool mean example-character difference -24.41 [-60.46, 11.45]. The length-shift interval includes zero. Exact-module clustering is weak: 189 modules cover 200 declarations. The cluster interval addresses Mathlib-area grouping inside this pilot. It does not create a new Mathlib sample.
+Resampling the 27 Mathlib-area groups with replacement gives a retention point estimate of 0.835 with a 95% percentile interval of [0.769, 0.894] and an example-length shift of -24.99 characters with an interval of [-60.46, 11.45]. All 10,000 draws had survivors. These intervals show sensitivity to resampling areas within this pilot. The topic-distance p-value uses declaration-level randomization, so cluster robustness of the topic association is unmeasured.
 
 ### Common support after length matching
 
@@ -70,15 +69,21 @@ Resampling the 27 module groups with replacement gives retention 0.834 [0.769, 0
 | Quartile, survivors vs random 167-subsets | mean 160.61 [156, 165] | 0.962 |
 | Exact `example_chars`, survivors vs random 167-subsets | mean 140.39 [137, 144] | 0.841 |
 
-A filtered-versus-random comparison on this 200-row pilot would keep most rows after quartile matching and about 140 of 167 after exact character matching. Matching survivors to non-survivors leaves little exact-length support because only 33 rows failed the filter. Experiment 18 still excludes all 200 of these declarations from any later training pool.
+The random reference can contain the same declarations as the survivor set. Their expected identity overlap is `167 × 167 / 200 = 139.45` rows, close to the mean exact-character support of 140.39. Two size-167 sets cannot be disjoint in this pool. Against the 33 distinct non-survivors, quartile matching supports all 33 and exact character matching supports 7 of 33 (21.2%). The Wave 6 support counts do not establish support for Experiment 18's disjoint, exact tokenizer-length match.
 
 ## Failed assumptions and unmeasured dependencies
 
-Declaration-level randomization treats the 200 rows as exchangeable. Shared module, writer batch, or missing definition can break that assumption; the module-group bootstrap is the planned sensitivity check. "Not proved" remains distinct from "wrong". Informal proofs were not Lean-checked. Character length is a proxy for token length. The sample is the reused public pilot, so no confirmatory claim is made about filtering or natural-language math. Held-out MATH-500 and GSM8K items were not read.
+Declaration-level randomization treats the 200 rows as exchangeable. Shared module, writer batch, or missing definition can break that assumption. The recorded status measures whether the pipeline established statement equivalence. It leaves fidelity of unproved statements and of the informal proofs unresolved. Character length is a proxy for token length. This reused public pilot gives descriptive evidence only, with no training or held-out access.
+
+## Review corrections
+
+The review reproduced the join, retention, topic distance, length distributions, cluster intervals and matching support directly from the pinned inputs. It corrected the length randomization test to use a pool-centered null and the exact expected random-subset mean. The topic-tail rule in the preregistration is an upper-tail test, despite being labeled two-sided there. The review kept the preregistration intact and confirmed that the executable writes the frozen edges before computing the comparisons.
 
 ## Implementation tests
 
-`python3 -B -m unittest discover -s experiments/19_roundtrip_filter_composition_start_01Jan2027 -p 'test_*.py' -v` passed 11/11 tests on Python 3.11. The tests cover module grouping, character-versus-token distinction, type-7 quartile edges, join failure on status mismatch, the tier1+tier2 survivor rule, total variation and common support, Wilson intervals, deterministic size-matched draws, loss of exact-length support on a separated fixture, fail-closed digest mismatch, and the historical 167/200 join with pinned digests.
+`python3 -B -m unittest discover -s experiments/19_roundtrip_filter_composition_start_01Jan2027 -p 'test_*.py' -v` passed 14/14 tests on Python 3.11.6. The tests cover the historical 167/200 join, rejection of a digest mismatch, Unicode character counts, the length null on an enumerable fixture, writing the bins before comparison, and cluster draws with no survivors.
+
+Two full reproductions with different Python hash seeds each matched both JSON artifacts byte-for-byte. A regression check using the frozen Experiment 18 exclusion code rejected 200/200 synthetic candidates carrying the pilot declarations and retained an unrelated synthetic control. The check used no held-out prompts.
 
 ## Remaining gate
 

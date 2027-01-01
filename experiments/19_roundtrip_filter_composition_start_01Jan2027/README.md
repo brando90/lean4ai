@@ -6,7 +6,7 @@
 
 ## Inputs
 
-Read the public pilot files named in the preregistration. The analysis joins `pairs_v2.jsonl` to `roundtrip_status.json` and requires 167 survivors. Character lengths come from the natural-language statement, informal proof and Lean statement fields. Tokenizer counts stay unmeasured unless the pinned local tokenizer is already installed. The 200 pilot declarations remain excluded from Experiment 18.
+Read the public pilot files named in the preregistration. The analysis verifies all three input digests, joins `pairs_v2.jsonl` to `roundtrip_status.json` and requires 167 survivors. Character lengths come from the natural-language statement, informal proof and Lean statement fields. The script uses characters for every per-row length comparison. The 200 pilot declarations remain excluded from Experiment 18.
 
 ## Commands
 

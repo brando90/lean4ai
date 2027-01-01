@@ -1,5 +1,5 @@
 {
-  "character_versus_tokenizer": "Character counts are Unicode code points. Per-row tokenizer counts are unmeasured because the pinned Qwen/Qwen3-4B-Base tokenizer is not present locally and this assignment does not download it. Published Experiment 13 aggregates for the 167 survivors remain 71941 total tokens and 30215 response tokens before end tokens; those aggregates do not cover the 33 non-survivors.",
+  "character_versus_tokenizer": "Character counts are Unicode code points. This analysis did not measure per-row tokenizer counts. Published Experiment 13 aggregates for the 167 survivors remain 71941 total tokens and 30215 response tokens before end tokens; those aggregates do not cover the 33 non-survivors.",
   "cluster_bootstrap": {
     "example_chars_surv_minus_pool_interval95": [
       -60.459966774716754,
@@ -8,6 +8,7 @@
     "example_chars_surv_minus_pool_mean": -24.405112796794672,
     "n_draws": 10000,
     "n_groups": 27,
+    "n_length_draws": 10000,
     "retention_interval95": [
       0.7687430726600986,
       0.8935185185185185
@@ -34,12 +35,16 @@
     "quartile_surv_vs_random_mean": 160.6079
   },
   "example_chars_shift": {
-    "observed_surv_minus_random_mean": -25.1036083832335,
+    "observed_surv_minus_random_mean": -24.989700598802393,
     "random_interval95": [
-      -55.19850299401188,
-      6.28772455089814
+      -55.198502994011974,
+      6.287724550898199
     ],
-    "randomization_p_two_sided": 0.5030496950304969
+    "random_null_interval95": [
+      -31.277425149700598,
+      30.208802395209567
+    ],
+    "randomization_p_two_sided": 0.10888911108889111
   },
   "frozen_bins": {
     "field": "example_chars",
@@ -75,12 +80,16 @@
   "n_random_draws": 10000,
   "n_survivors": 167,
   "proof_chars_shift": {
-    "observed_surv_minus_random_mean": -10.917340718562928,
+    "observed_surv_minus_random_mean": -10.851287425149701,
     "random_interval95": [
-      -25.754640718562943,
-      4.6052395209580474
+      -25.75464071856287,
+      4.605239520958077
     ],
-    "randomization_p_two_sided": 0.5102489751024898
+    "random_null_interval95": [
+      -15.456526946107784,
+      14.903353293413172
+    ],
+    "randomization_p_two_sided": 0.16628337166283372
   },
   "published_survivor_token_aggregates": {
     "response_tokens_before_eos": 30215,
@@ -411,12 +420,16 @@
     "x_not_compiled": 1
   },
   "stmt_chars_shift": {
-    "observed_surv_minus_random_mean": -14.186267664670645,
+    "observed_surv_minus_random_mean": -14.138413173652694,
     "random_interval95": [
-      -34.31736526946099,
-      7.335479041916245
+      -34.31736526946108,
+      7.335479041916165
     ],
-    "randomization_p_two_sided": 0.5126487351264873
+    "random_null_interval95": [
+      -21.47389221556886,
+      20.178952095808384
+    ],
+    "randomization_p_two_sided": 0.18098190180981902
   },
   "survival_rate": 0.835,
   "survival_wilson95": [

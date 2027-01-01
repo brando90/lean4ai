@@ -17,15 +17,19 @@ EXPECTED_SURVIVORS = 167
 N_RANDOM = 10_000
 SEED_RANDOM = 190101
 SEED_CLUSTER = 190102
+BIN_METADATA = {
+    "rule": "hyndman_fan_type7_on_all_joined_rows_before_survival_comparison",
+    "field": "example_chars",
+}
+LENGTH_FIELDS = ("stmt_chars", "proof_chars", "example_chars", "lean_chars")
 PINNED_HASHES = {
     "pairs": "442d11a80702b80363fe8ff1c8811faa265771252fcee360a05d1dc45184daea",
     "status": "e284681814a76fc1fb868a1f2ff5dbd094e6be8bf74c1c216e4ad5175ec69075",
     "survivors": "b175b27e346592cc2cd563ae7279fa71d7e675cd44ed16f8c034feb40301b067",
 }
 TOKENIZER_NOTE = (
-    "Character counts are Unicode code points. Per-row tokenizer counts are "
-    "unmeasured because the pinned Qwen/Qwen3-4B-Base tokenizer is not present "
-    "locally and this assignment does not download it. Published Experiment 13 "
+    "Character counts are Unicode code points. This analysis did not measure "
+    "per-row tokenizer counts. Published Experiment 13 "
     "aggregates for the 167 survivors remain 71941 total tokens and 30215 "
     "response tokens before end tokens; those aggregates do not cover the 33 "
     "non-survivors."
@@ -81,8 +85,6 @@ def freeze_quartile_edges(example_chars: list[int]) -> dict[str, float]:
         "q25": percentile_type7(values, 0.25),
         "q50": percentile_type7(values, 0.50),
         "q75": percentile_type7(values, 0.75),
-        "rule": "hyndman_fan_type7_on_all_joined_rows_before_survival_comparison",
-        "field": "example_chars",
     }
 
 
@@ -203,24 +205,30 @@ def subset_stats(rows_by_id: dict[str, dict], ids: list[str]) -> dict:
         "module_counts": Counter(row["module_group"] for row in chosen),
         "quartile_counts": Counter(row["quartile"] for row in chosen),
         "example_char_counts": Counter(row["example_chars"] for row in chosen),
-        "stmt_chars": mean(row["stmt_chars"] for row in chosen),
-        "proof_chars": mean(row["proof_chars"] for row in chosen),
-        "example_chars": mean(row["example_chars"] for row in chosen),
-        "lean_chars": mean(row["lean_chars"] for row in chosen),
+        "length_totals": {field: sum(row[field] for row in chosen) for field in LENGTH_FIELDS},
     }
 
 
-def randomization_p(observed: float, draws: list[float], larger_is_extreme: bool) -> float:
-    if larger_is_extreme:
-        extreme = sum(1 for value in draws if value >= observed - 1e-15)
-    else:
-        extreme = sum(1 for value in draws if abs(value) >= abs(observed) - 1e-15)
-    return (extreme + 1) / (len(draws) + 1)
-
-
 def percentile_interval(draws: list[float]) -> list[float]:
-    ordered = sorted(draws)
-    return [percentile_type7(ordered, 0.025), percentile_type7(ordered, 0.975)]
+    return [percentile_type7(draws, 0.025), percentile_type7(draws, 0.975)]
+
+
+def length_shift(
+    survivor_total: int, pool_total: int, random_totals: list[int], subset_n: int, pool_n: int
+) -> dict:
+    # A uniform size-matched subset has expected mean equal to the pool mean.
+    # Use integer numerators for the tail comparison so ties count as extreme.
+    denominator = pool_n * subset_n
+    pool_scaled = subset_n * pool_total
+    observed = pool_n * survivor_total - pool_scaled
+    null = [pool_n * total - pool_scaled for total in random_totals]
+    extreme = sum(abs(value) >= abs(observed) for value in null)
+    return {
+        "observed_surv_minus_random_mean": observed / denominator,
+        "random_interval95": percentile_interval([(observed - value) / denominator for value in null]),
+        "random_null_interval95": percentile_interval([value / denominator for value in null]),
+        "randomization_p_two_sided": (extreme + 1) / (len(null) + 1),
+    }
 
 
 def cluster_bootstrap(rows: list[dict], n_draws: int, seed: int) -> dict:
@@ -239,11 +247,10 @@ def cluster_bootstrap(rows: list[dict], n_draws: int, seed: int) -> dict:
         rates.append(len(survived) / len(sampled))
         if survived:
             length_diffs.append(mean(row["example_chars"] for row in survived) - mean(row["example_chars"] for row in sampled))
-        else:
-            length_diffs.append(0.0)
     return {
         "n_groups": len(names),
         "n_draws": n_draws,
+        "n_length_draws": len(length_diffs),
         "seed": seed,
         "retention_interval95": percentile_interval(rates),
         "example_chars_surv_minus_pool_interval95": percentile_interval(length_diffs),
@@ -252,8 +259,13 @@ def cluster_bootstrap(rows: list[dict], n_draws: int, seed: int) -> dict:
     }
 
 
-def analyze(joined: list[dict], n_random: int = N_RANDOM, seed_random: int = SEED_RANDOM, seed_cluster: int = SEED_CLUSTER) -> dict:
-    edges = freeze_quartile_edges([row["example_chars"] for row in joined])
+def analyze(
+    joined: list[dict],
+    edges: dict[str, float],
+    n_random: int = N_RANDOM,
+    seed_random: int = SEED_RANDOM,
+    seed_cluster: int = SEED_CLUSTER,
+) -> dict:
     for row in joined:
         row["quartile"] = assign_quartile(row["example_chars"], edges)
     survivors = [row for row in joined if row["survived"]]
@@ -265,24 +277,19 @@ def analyze(joined: list[dict], n_random: int = N_RANDOM, seed_random: int = SEE
     surv_modules = Counter(row["module_group"] for row in survivors)
     observed_tvd = total_variation(surv_modules, pool_modules)
     surv_stats = subset_stats(rows_by_id, surv_ids)
-    pool_example = mean(row["example_chars"] for row in joined)
-    pool_stmt = mean(row["stmt_chars"] for row in joined)
-    pool_proof = mean(row["proof_chars"] for row in joined)
+    pool_totals = {field: sum(row[field] for row in joined) for field in LENGTH_FIELDS}
 
     rng = random.Random(seed_random)
     tvd_draws = []
-    stmt_diffs = []
-    proof_diffs = []
-    example_diffs = []
+    random_totals: dict[str, list[int]] = {field: [] for field in LENGTH_FIELDS if field != "lean_chars"}
     quartile_support = []
     exact_support = []
     for _ in range(n_random):
         draw_ids = rng.sample(all_ids, EXPECTED_SURVIVORS)
         stats = subset_stats(rows_by_id, draw_ids)
         tvd_draws.append(total_variation(stats["module_counts"], pool_modules))
-        stmt_diffs.append(surv_stats["stmt_chars"] - stats["stmt_chars"])
-        proof_diffs.append(surv_stats["proof_chars"] - stats["proof_chars"])
-        example_diffs.append(surv_stats["example_chars"] - stats["example_chars"])
+        for field, totals in random_totals.items():
+            totals.append(stats["length_totals"][field])
         quartile_support.append(common_support(surv_stats["quartile_counts"], stats["quartile_counts"]))
         exact_support.append(common_support(surv_stats["example_char_counts"], stats["example_char_counts"]))
 
@@ -294,13 +301,7 @@ def analyze(joined: list[dict], n_random: int = N_RANDOM, seed_random: int = SEE
     survived_n = len(survivors)
     lo, hi = wilson_interval(survived_n, len(joined))
     cluster = cluster_bootstrap(joined, n_random, seed_cluster)
-
-    def shift_block(observed: float, draws: list[float]) -> dict:
-        return {
-            "observed_surv_minus_random_mean": observed,
-            "random_interval95": percentile_interval(draws),
-            "randomization_p_two_sided": randomization_p(observed, draws, larger_is_extreme=False),
-        }
+    topic_extreme = sum(value >= observed_tvd - 1e-15 for value in tvd_draws)
 
     return {
         "n_joined": len(joined),
@@ -311,35 +312,29 @@ def analyze(joined: list[dict], n_random: int = N_RANDOM, seed_random: int = SEE
         "status_counts": dict(status_counts),
         "survival_rate": survived_n / len(joined),
         "survival_wilson95": [lo, hi],
-        "frozen_bins": edges,
+        "frozen_bins": {**BIN_METADATA, **edges},
         "retention_by_module_group": retention_table(joined, "module_group"),
         "retention_by_quartile": retention_table(joined, "quartile"),
         "topic_tvd_surv_vs_pool": observed_tvd,
         "topic_tvd_random_interval95": percentile_interval(tvd_draws),
-        "topic_tvd_randomization_p": randomization_p(observed_tvd, tvd_draws, larger_is_extreme=True),
+        "topic_tvd_randomization_p": (topic_extreme + 1) / (n_random + 1),
         "length_means": {
             "survivors": {
-                "stmt_chars": surv_stats["stmt_chars"],
-                "proof_chars": surv_stats["proof_chars"],
-                "example_chars": surv_stats["example_chars"],
-                "lean_chars": surv_stats["lean_chars"],
+                field: surv_stats["length_totals"][field] / survived_n for field in LENGTH_FIELDS
             },
             "pool": {
-                "stmt_chars": pool_stmt,
-                "proof_chars": pool_proof,
-                "example_chars": pool_example,
-                "lean_chars": mean(row["lean_chars"] for row in joined),
+                field: pool_totals[field] / len(joined) for field in LENGTH_FIELDS
             },
             "nonsurvivors": {
-                "stmt_chars": mean(row["stmt_chars"] for row in nonsurvivors),
-                "proof_chars": mean(row["proof_chars"] for row in nonsurvivors),
-                "example_chars": mean(row["example_chars"] for row in nonsurvivors),
-                "lean_chars": mean(row["lean_chars"] for row in nonsurvivors),
+                field: mean(row[field] for row in nonsurvivors) for field in LENGTH_FIELDS
             },
         },
-        "stmt_chars_shift": shift_block(mean(stmt_diffs), stmt_diffs),
-        "proof_chars_shift": shift_block(mean(proof_diffs), proof_diffs),
-        "example_chars_shift": shift_block(mean(example_diffs), example_diffs),
+        **{
+            f"{field}_shift": length_shift(
+                surv_stats["length_totals"][field], pool_totals[field], totals, survived_n, len(joined)
+            )
+            for field, totals in random_totals.items()
+        },
         "cluster_bootstrap": cluster,
         "common_support": {
             "quartile_surv_vs_nonsurv": quartile_vs_fail,
@@ -372,36 +367,39 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--survivors", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--bins-out", type=Path)
-    parser.add_argument("--skip-hash-check", action="store_true")
     parser.add_argument("--n-random", type=int, default=N_RANDOM)
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.n_random < 1:
+        parser.error("--n-random must be positive")
+    return args
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
-        if not args.skip_hash_check:
-            got = {
-                "pairs": sha256_file(args.pairs),
-                "status": sha256_file(args.status),
-                "survivors": sha256_file(args.survivors),
-            }
-            if got != PINNED_HASHES:
-                raise InputError(f"input digest mismatch: {got}")
+        got = {
+            "pairs": sha256_file(args.pairs),
+            "status": sha256_file(args.status),
+            "survivors": sha256_file(args.survivors),
+        }
+        if got != PINNED_HASHES:
+            raise InputError(f"input digest mismatch: {got}")
         pairs = load_jsonl(args.pairs)
         status = json.loads(args.status.read_text(encoding="utf-8"))
         survivors = load_jsonl(args.survivors)
         joined = join_rows(pairs, status)
         require_published_survivors(joined, survivors)
-        report = analyze(joined, n_random=args.n_random)
+        edges = freeze_quartile_edges([row["example_chars"] for row in joined])
         bins_out = args.bins_out or args.out.with_name("frozen_bins.json")
         bins_out.parent.mkdir(parents=True, exist_ok=True)
         bins_payload = {
             "n_rows": EXPECTED_N,
             "frozen_before_survival_comparison": True,
-            **report["frozen_bins"],
+            **BIN_METADATA,
+            **edges,
         }
         bins_out.write_text(json.dumps(bins_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        report = analyze(joined, edges, n_random=args.n_random)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     except (InputError, OSError, json.JSONDecodeError, KeyError) as exc:
