@@ -26,4 +26,4 @@ python3 -B experiments/19_roundtrip_filter_composition_start_01Jan2027/analyze_c
   --out experiments/19_roundtrip_filter_composition_start_01Jan2027/results/composition_report.json
 ```
 
-The command writes frozen length-bin edges, then the composition report. It does not train a model or read held-out tasks.
+The command writes frozen length-bin edges, then the composition report. Use distinct paths for both outputs and all three inputs. By default, the script writes `frozen_bins.json` beside the report. Set `--bins-out` to choose another path. It does not train a model or read held-out tasks.

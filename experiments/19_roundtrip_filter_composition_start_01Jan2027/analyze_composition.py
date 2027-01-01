@@ -374,6 +374,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return args
 
 
+def validate_outputs(inputs: list[Path], report: Path, bins: Path) -> None:
+    # Resolve relative paths and symlinks, then check for hard-linked aliases.
+    protected = [path.resolve() for path in inputs]
+    for output in (report, bins):
+        target = output.resolve()
+        for other in protected:
+            if target == other or (target.exists() and other.exists() and target.samefile(other)):
+                raise InputError("output paths must be distinct from all inputs and each other")
+        protected.append(target)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
@@ -391,6 +402,7 @@ def main(argv: list[str] | None = None) -> int:
         require_published_survivors(joined, survivors)
         edges = freeze_quartile_edges([row["example_chars"] for row in joined])
         bins_out = args.bins_out or args.out.with_name("frozen_bins.json")
+        validate_outputs([args.pairs, args.status, args.survivors], args.out, bins_out)
         bins_out.parent.mkdir(parents=True, exist_ok=True)
         bins_payload = {
             "n_rows": EXPECTED_N,

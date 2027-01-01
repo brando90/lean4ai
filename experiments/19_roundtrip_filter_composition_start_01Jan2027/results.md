@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/lean4ai/blob/main/experiments/19_roundtrip_filter_composition_start_01Jan2027/results.md>
 
-**As of 01-01-2027.** Retrospective analysis complete on the reused 200-row pilot. Independent quality review completed with 1 model, 1 stage.
+**As of 01-01-2027.** Retrospective analysis complete on the reused 200-row pilot. The initial review was followed by four independent Codex reviews of [060a629](https://github.com/brando90/lean4ai/commit/060a629a192700e5d7373d8e5cba291f3d4278a8).
 
 The historical join reproduces 167/200 survivors. Their topic mix is farther from the 200-row pool than most random subsets of size 167. The statement and proof character-length shifts fall within the corresponding random-subset reference ranges. Quartile matching yields about 161 pairs and exact character matching yields about 140 pairs against a random subset, including declarations shared by both sets. The analysis describes composition in this pilot.
 
@@ -38,7 +38,11 @@ The longest quartile has the lowest point retention. This table is descriptive. 
 
 ### Topic composition versus a size-matched random subset
 
-Total variation distance between the survivor module-group distribution and the 200-row pool is 0.0787. This distance is half the sum of absolute differences in group shares. The central 95% range across 10,000 random 167-subsets is [0.0452, 0.0797]. The upper-tail randomization p-value is 0.0311 with the plus-one correction, under the null that survival is independent of module group. The observed distance falls near the upper end of the central reference range.
+Total variation distance between the survivor module-group distribution and the 200-row pool is 0.0787. This distance is half the sum of absolute differences in group shares. The central 95% range across 10,000 random 167-subsets is [0.0452, 0.0797]. The upper-tail randomization p-value is 0.0311 with the plus-one correction, under the null that survival is independent of module group. The observed distance falls inside the central reference range. Its upper-tail probability is between 2.5% and 5%, so these two observations agree.
+
+**Decision clarification, 01-01-2027.** The [original decision rule](PREREG.md#decision-rule-for-this-retrospective-check) mentions including the null without specifying a value for topic distance. Under random selection, group counts must be integers. The smallest attainable distance across the 27 groups is 739/33,400, about 0.02213. Even a random sample cannot yield zero. We therefore report both the central reference range and the prespecified share of distances at least as large as observed. Neither inclusion in this range nor an inconclusive length test establishes equivalence. We did not specify an equivalence margin and make no claim of composition neutrality.
+
+**Post hoc check, 01-01-2027.** [An exact count](test_composition.py) of all size-167 subsets gives an upper-tail probability of 0.03139. It weights each allocation by the number of subsets with those group counts. Excluding the 14 CategoryTheory declarations, all of which survived, gives 153 survivors among 186 and an upper-tail probability of 0.08133. This sensitivity to the group composition limits the interpretation of the association.
 
 Largest descriptive share shifts, survivors versus the pool: CategoryTheory 14/167 = 8.4% versus 14/200 = 7.0%; Topology 12/167 = 7.2% versus 12/200 = 6.0%; Probability 4/167 = 2.4% versus 8/200 = 4.0%; Tactic 3/167 = 1.8% versus 6/200 = 3.0%. Several groups have n < 8, so group-level rates are unstable. Retention by group is in the JSON report.
 
@@ -77,16 +81,18 @@ Declaration-level randomization treats the 200 rows as exchangeable. Shared modu
 
 ## Review corrections
 
-The review reproduced the join, retention, topic distance, length distributions, cluster intervals and matching support directly from the pinned inputs. It corrected the length randomization test to use a pool-centered null and the exact expected random-subset mean. The topic-tail rule in the preregistration is an upper-tail test, despite being labeled two-sided there. The review kept the preregistration intact and confirmed that the executable writes the frozen edges before computing the comparisons.
+The review reproduced the join, retention, topic distance, length distributions, cluster intervals and matching support directly from the pinned inputs. It corrected the length randomization test to use a pool-centered null and the exact expected random-subset mean. The topic-tail rule in the preregistration is an upper-tail test, despite being labeled two-sided there. The preregistration remains unchanged.
+
+**Write-order deviation, 01-01-2027.** [The initial run](https://github.com/brando90/lean4ai/blob/473d35a303dd009a7d1780c4d57ac4596cca6582/experiments/19_roundtrip_filter_composition_start_01Jan2027/analyze_composition.py#L396-L404) computed the edges in memory before comparison but wrote `frozen_bins.json` afterward, contrary to the plan. Its metadata flag alone cannot verify the write order. [The corrected implementation](https://github.com/brando90/lean4ai/blob/060a629a192700e5d7373d8e5cba291f3d4278a8/experiments/19_roundtrip_filter_composition_start_01Jan2027/analyze_composition.py#L401-L402) writes the file first. Its bytes and all three edges (984.75, 1254.0 and 1632.5 characters) are unchanged from the initial run. The write-order correction leaves the estimates unchanged.
 
 ## Implementation tests
 
-`python3 -B -m unittest discover -s experiments/19_roundtrip_filter_composition_start_01Jan2027 -p 'test_*.py' -v` passed 14/14 tests on Python 3.11.6. The tests cover the historical 167/200 join, rejection of a digest mismatch, Unicode character counts, the length null on an enumerable fixture, writing the bins before comparison, and cluster draws with no survivors.
+`python3 -B -m unittest discover -s experiments/19_roundtrip_filter_composition_start_01Jan2027 -p 'test_*.py' -v` passed 16/16 tests on Python 3.11.6. The tests cover the historical 167/200 join, rejection of a digest mismatch, Unicode character counts, the length null on an enumerable fixture, writing the bins before comparison, rejection of aliased output paths, exact topic-distance probabilities and cluster draws with no survivors.
 
-Two full reproductions with different Python hash seeds each matched both JSON artifacts byte-for-byte. A regression check using the frozen Experiment 18 exclusion code rejected 200/200 synthetic candidates carrying the pilot declarations and retained an unrelated synthetic control. The check used no held-out prompts.
+Two full reproductions with Python hash seeds 1 and 808 each matched both JSON artifacts byte-for-byte. A regression check using the frozen Experiment 18 exclusion code rejected 200/200 synthetic candidates carrying the pilot declarations and retained an unrelated synthetic control. The check used no held-out prompts.
 
 ## Remaining gate
 
 This composition check does not supply the enlarged Mathlib pool required by Experiment 18. The next training comparison still needs an authorized v4.35.0 export, a frozen round-trip receipt, independently verified pinned tokenizer counts, and verified question-only exports, with these 200 pilot declarations excluded. No eligibility gate was relaxed.
 
-**TLDR-end:** [lean4ai: exp19_filter_composition] Reproduced 167/200; length shifts match a size-matched random subset; topic distance is elevated on this reused pilot; Experiment 18's pool gate remains.
+**TLDR-end:** [lean4ai: exp19_filter_composition] The join reproduced 167/200 survivors. Length shifts are compatible with random selection. Topic distance is near the upper end of the random reference range on this reused pilot. Experiment 18 still needs an independent pool.

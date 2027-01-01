@@ -1,7 +1,10 @@
 """Synthetic fixtures and the historical 167/200 join gate."""
 
-from collections import Counter
+from collections import Counter, defaultdict
+import contextlib
+import io
 import json
+from math import comb
 from pathlib import Path
 import tempfile
 import unittest
@@ -155,6 +158,38 @@ class CompositionTests(unittest.TestCase):
             self.assertEqual(code, 2)
             self.assertFalse(out.exists())
 
+    def test_cli_rejects_output_aliases_before_writing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs = []
+            for name in ("pairs_v2.jsonl", "roundtrip_status.json", "pairs_v2_survivors.jsonl"):
+                copy = root / name
+                copy.write_bytes((PILOT / name).read_bytes())
+                inputs.append(copy)
+            argv = ["--pairs", str(inputs[0]), "--status", str(inputs[1]),
+                    "--survivors", str(inputs[2]), "--n-random", "1"]
+            report = root / "report.json"
+            bins = root / "frozen_bins.json"
+            link = root / "linked.json"
+            link.symlink_to(inputs[1])
+            hard = root / "hard.json"
+            hard.hardlink_to(inputs[0])
+            collisions = [(bins, None), (report, root / "nested" / ".." / report.name)]
+            for target in [*inputs, link, hard]:
+                collisions.extend([(target, bins), (report, target)])
+            for out, edges in collisions:
+                with self.subTest(out=out, edges=edges), contextlib.redirect_stderr(io.StringIO()) as err:
+                    command = [*argv, "--out", str(out)]
+                    if edges is not None:
+                        command += ["--bins-out", str(edges)]
+                    self.assertEqual(ac.main(command), 2)
+                    self.assertIn("output paths must be distinct", err.getvalue())
+                    self.assertFalse(report.exists())
+                    self.assertFalse(bins.exists())
+                    self.assertFalse((root / "nested").exists())
+                    for copy in inputs:
+                        self.assertEqual(copy.read_bytes(), (PILOT / copy.name).read_bytes())
+
     def test_cli_writes_frozen_bins_before_comparing_survivors(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "report.json"
@@ -177,6 +212,35 @@ class CompositionTests(unittest.TestCase):
             self.assertEqual(code, 0)
             compare.assert_called_once()
             self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["n_survivors"], 167)
+
+    def test_exact_topic_reference_on_archived_groups(self) -> None:
+        # Count subsets by excluded rows and integer numerator of total variation.
+        # Each choice of i exclusions in a group of m has comb(m, i) realizations.
+        path = Path(__file__).parent / "results" / "composition_report.json"
+        report = json.loads(path.read_text(encoding="utf-8"))
+        groups = report["retention_by_module_group"]
+        self.assertEqual(len(groups), 27)
+        for omit, expected_p in [(None, 0.03139413482), ("CategoryTheory", 0.08132766167)]:
+            rows = [r for r in groups if r["stratum"] != omit]
+            n = sum(r["n"] for r in rows)
+            k = sum(r["survived"] for r in rows)
+            observed = sum(abs(n * r["survived"] - k * r["n"]) for r in rows)
+            counts = {(0, 0): 1}
+            for row in rows:
+                m = row["n"]
+                next_counts: dict[tuple[int, int], int] = defaultdict(int)
+                for (excluded, distance), weight in counts.items():
+                    for i in range(min(m, n - k - excluded) + 1):
+                        delta = abs(n * i - (n - k) * m)
+                        next_counts[excluded + i, distance + delta] += weight * comb(m, i)
+                counts = next_counts
+            mass = {d: w for (excluded, d), w in counts.items() if excluded == n - k}
+            self.assertEqual(sum(mass.values()), comb(n, k))
+            tail = sum(w for d, w in mass.items() if d >= observed)
+            self.assertAlmostEqual(tail / comb(n, k), expected_p, places=10)
+            if omit is None:
+                self.assertEqual((n, k, min(mass)), (200, 167, 1478))
+                self.assertAlmostEqual(observed / (2 * n * k), report["topic_tvd_surv_vs_pool"])
 
     def test_historical_join_reproduces_167_survivors(self) -> None:
         pairs_path = PILOT / "pairs_v2.jsonl"
