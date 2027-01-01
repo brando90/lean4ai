@@ -73,6 +73,7 @@ class CompositionTests(unittest.TestCase):
         left = Counter({"a": 3, "b": 1})
         right = Counter({"a": 1, "b": 3})
         self.assertAlmostEqual(ac.total_variation(left, right), 0.5)
+        self.assertEqual(ac.total_variation(left, right), ac.total_variation(right, left))
         self.assertEqual(ac.common_support(left, right), 2)
 
     def test_wilson_interval_contains_rate(self) -> None:

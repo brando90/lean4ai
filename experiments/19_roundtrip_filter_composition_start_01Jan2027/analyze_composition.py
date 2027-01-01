@@ -110,7 +110,7 @@ def wilson_interval(successes: int, n: int, z: float = 1.959963984540054) -> tup
 
 
 def total_variation(counts_a: Counter, counts_b: Counter) -> float:
-    keys = set(counts_a) | set(counts_b)
+    keys = sorted(set(counts_a) | set(counts_b))
     na = sum(counts_a.values())
     nb = sum(counts_b.values())
     if na == 0 or nb == 0:
@@ -126,7 +126,7 @@ def mean(values: Iterable[float]) -> float:
 
 
 def common_support(counts_a: Counter, counts_b: Counter) -> int:
-    return sum(min(counts_a[k], counts_b[k]) for k in set(counts_a) | set(counts_b))
+    return sum(min(counts_a[k], counts_b[k]) for k in sorted(set(counts_a) | set(counts_b)))
 
 
 def join_rows(pairs: list[dict], status: dict) -> list[dict]:
